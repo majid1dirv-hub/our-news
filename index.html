@@ -8,7 +8,6 @@
 <title>Our News — Trusted News, Always | USA, Canada, UK &amp; World News, AI News</title>
 <meta name="description" content="Our News delivers trusted international news for readers in the USA, Canada and the UK — led by artificial intelligence coverage, plus politics, business, technology, sport and trending world stories." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
-<link rel="canonical" href="https://ournews.pages.dev/" />
 <meta name="author" content="Our News" />
 <meta name="monetag" content="eadb71a5d1741a7780c9880af51bdb66" />
 <script src="https://quge5.com/88/tag.min.js" data-zone="321706" async data-cfasync="false"></script>
@@ -223,6 +222,9 @@ main{padding:22px 0 40px}
 .sharebar a{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center}
 .sharebar a svg{width:16px;height:16px;fill:#fff}
 .sharebar a.x{background:#000}.sharebar a.fb{background:#1877f2}.sharebar a.wa{background:#25d366}.sharebar a.in{background:#0a66c2}
+.sharebar button{width:38px;height:38px;border-radius:50%;background:var(--ink-2);color:#fff;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.sharebar button svg{width:16px;height:16px;fill:#fff}
+.sharebar button:hover{background:var(--navy)}
 .article figure{margin:20px 0}
 .article figure img{border-radius:var(--radius);width:100%}
 .article figure figcaption{font-size:.8rem;color:var(--muted);margin-top:8px}
@@ -467,7 +469,7 @@ header{display:contents}               /* lets the nav bar stay sticky for the w
   .article .standfirst{font-size:1.02rem;line-height:1.55}
   .byline{flex-direction:column;align-items:flex-start;gap:6px;padding:12px 0}
   .sharebar{margin-left:0;margin-top:6px;gap:10px}
-  .sharebar a{width:44px;height:44px}
+  .sharebar a,.sharebar button{width:44px;height:44px}
   .article figure{margin:16px -16px}
   .article figure img{border-radius:0}
   .article figure figcaption{padding:0 16px}
@@ -647,7 +649,7 @@ a:active .nav-icon,button:active .nav-icon{transform:scale(.85)}
 <header>
   <div class="topstrip">
     <div class="wrap">
-      <span id="todayLine">Sunday, 6 December 2026</span>
+      <span id="todayLine"></span>
       <span class="hideS">London · New York · Washington · Ottawa · Toronto</span>
       <span class="spacer"></span>
       <span class="socials" aria-label="Follow Our News">
@@ -729,7 +731,7 @@ a:active .nav-icon,button:active .nav-icon{transform:scale(.85)}
       </div>
     </div>
     <div class="bottom">
-      <span>© 2026 Our News. All rights reserved.</span>
+      <span>© <span id="copyYear">2026</span> Our News. All rights reserved.</span>
       <span id="sampleNote">Sample stories are shown to present the layout of each section ahead of full news publishing.</span>
     </div>
   </div>
@@ -1081,6 +1083,7 @@ function mapSbArticle(row, idx){
     author: (authRow && authRow.name) || row.author_name || "Our News Wire",
     authorPhoto: (authRow && authRow.photo_url) || "",
     date: pub ? String(pub).slice(0,10) : "",
+    pubAt: pub,
     dateLabel: sbDateLabel(pub),
     updated: sbDateLabel(row.updated_at || pub),
     img: row.hero_image_url || SB_CAT_IMG[cat] || IMG_NYC,
@@ -1205,12 +1208,60 @@ function toast(msg){
 }
 
 /* ================= Rendering helpers ================= */
+/* Live dates — every header, footer, dashboard and editor timestamp is
+   generated from the reader's clock at view time, never hardcoded. */
+var DAY_NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+function todayLong(){
+  var n = new Date();
+  return DAY_NAMES[n.getDay()] + ", " + n.getDate() + " " + MONTH_NAMES[n.getMonth()] + " " + n.getFullYear();
+}
+function todayISO(){
+  var n = new Date(), p = function(x){ return (x < 10 ? "0" : "") + x; };
+  return n.getFullYear() + "-" + p(n.getMonth() + 1) + "-" + p(n.getDate());
+}
+function stampNow(){
+  var n = new Date();
+  var d = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var p = function(x){ return (x < 10 ? "0" : "") + x; };
+  return d[n.getDay()] + " " + n.getDate() + " " + m[n.getMonth()] + " " + n.getFullYear() + ", " + p(n.getHours()) + ":" + p(n.getMinutes());
+}
+/* Relative timestamp for story cards, from the story's real published_at
+   (backend stories). Anything older than a week — or without a full
+   timestamp — falls back to the full date label. */
+function relTime(a){
+  if(!a.pubAt) return a.dateLabel || "";
+  var d = new Date(a.pubAt);
+  if(isNaN(d.getTime())) return a.dateLabel || "";
+  var diff = Date.now() - d.getTime();
+  if(diff < 0) return a.dateLabel || "";
+  var mins = Math.floor(diff / 60000);
+  if(mins < 1) return "Just now";
+  if(mins < 60) return mins + (mins === 1 ? " minute ago" : " minutes ago");
+  var hrs = Math.floor(mins / 60);
+  if(hrs < 24) return hrs + (hrs === 1 ? " hour ago" : " hours ago");
+  var days = Math.floor(hrs / 24);
+  if(days < 7) return days + (days === 1 ? " day ago" : " days ago");
+  return a.dateLabel || "";
+}
+/* Section colour-coding — one consistent accent colour per category,
+   used on the category badge of every card, hero and article. */
+var CAT_COLORS = {
+  ai:"#7c3aed", usa:"#1d4ed8", canada:"#dc2626", uk:"#0a2a5e", china:"#be123c",
+  world:"#0e7490", pakistan:"#15803d", politics:"#57534e", business:"#b45309",
+  technology:"#0369a1", sports:"#65a30d", entertainment:"#db2777", health:"#0d9488",
+  lifestyle:"#ea580c", science:"#4f46e5", education:"#9333ea", travel:"#0f766e",
+  trending:"#d92323", latest:"#0a2a5e"
+};
+function catColor(slug){ return CAT_COLORS[slug] || "#d92323"; }
+var SITE_URL = "https://ournews.pages.dev/";
+function articleUrl(a){ return SITE_URL + "#/article/" + a.id; }
 function metaLine(a){
-  return '<div class="meta"><span>' + esc(a.dateLabel) + '</span><span>By ' + esc(a.author) + '</span>' +
+  return '<div class="meta"><span title="' + esc(a.dateLabel) + '">' + esc(relTime(a)) + '</span><span>By ' + esc(a.author) + '</span>' +
     (a.status==="Developing" ? '<span class="status-tag dev">Developing</span>' : (a.status==="Reported" ? '<span class="status-tag">Reported</span>' : '')) + '</div>';
 }
 function cardHTML(a, navy){
-  return '<article class="card"><a class="thumb" href="#/article/' + a.id + '"><img loading="lazy" decoding="async" src="' + a.img + '" alt="' + esc(a.imgAlt) + '"><span class="cat-tag' + (a.cat==="ai" ? " ai" : (navy ? " navy" : "")) + '">' + esc(catName(a.cat)) + '</span></a>' +
+  return '<article class="card"><a class="thumb" href="#/article/' + a.id + '"><img loading="lazy" decoding="async" src="' + a.img + '" alt="' + esc(a.imgAlt) + '"><span class="cat-tag" style="background:' + catColor(a.cat) + '">' + esc(catName(a.cat)) + '</span></a>' +
     '<div class="body"><h3><a href="#/article/' + a.id + '">' + a.title + '</a></h3><p>' + esc(a.excerpt).slice(0,150) + '\u2026</p>' + metaLine(a) + '</div></article>';
 }
 function rowHTML(a){
@@ -1274,7 +1325,7 @@ function viewHome(){
   var popular = published().filter(function(a){ return a.id !== lead.id; }).sort(function(x,y){ return y.trend - x.trend; });
   var h = '';
   h += '<section class="hero" style="margin-top:6px"><article class="hero-main"><img class="bg" fetchpriority="high" decoding="async" src="' + lead.img + '" alt="' + esc(lead.imgAlt) + '">' +
-    '<div class="overlay"><span class="kicker"><span class="cat-tag' + (lead.cat==="ai" ? " ai" : "") + '" style="position:static">' + esc(catName(lead.cat)) + '</span><span class="status-tag">Lead Story</span></span>' +
+    '<div class="overlay"><span class="kicker"><span class="cat-tag" style="position:static;background:' + catColor(lead.cat) + '">' + esc(catName(lead.cat)) + '</span><span class="status-tag">Lead Story</span></span>' +
     '<h1><a href="#/article/' + lead.id + '">' + lead.title + '</a></h1><p>' + esc(lead.excerpt).slice(0,220) + '\u2026</p>' + metaLine(lead) + '</div></article>' +
     '<div class="hero-side">' + side.map(function(a){ return cardHTML(a, true); }).join("") + '</div></section>';
   /* The three doors: Latest, AI News, Explore */
@@ -1359,26 +1410,30 @@ function viewArticle(id){
   if(rel.length < 3) rel = rel.concat(published().filter(function(x){ return x.id !== a.id && rel.indexOf(x)<0; }).slice(0, 3-rel.length));
   var h = '<div class="crumbs"><a href="#/">Home</a> \u203a <a href="#/category/' + a.cat + '">' + esc(catName(a.cat)) + '</a> \u203a ' + esc(a.title).slice(0,60) + '\u2026</div>';
   h += '<div class="split"><article class="article">' +
-    '<span class="kicker"><span class="cat-tag" style="position:static">' + esc(catName(a.cat)) + '</span>' +
+    '<span class="kicker"><span class="cat-tag" style="position:static;background:' + catColor(a.cat) + '">' + esc(catName(a.cat)) + '</span>' +
     (a.status==="Developing" ? '<span class="status-tag dev">Developing story</span>' : (a.status==="Reported" ? '<span class="status-tag">Reported \u2014 awaiting confirmation</span>' : '<span class="status-tag" style="background:#dcf5e3;color:#11652c">Verified reporting</span>')) + '</span>' +
     '<h1>' + a.title + '</h1><p class="standfirst serif">' + a.excerpt + '</p>' +
     '<div class="byline"><span style="display:inline-flex;align-items:center;gap:9px">' + (a.authorPhoto ? '<img src="' + esc(a.authorPhoto) + '" alt="" loading="lazy" decoding="async" style="width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none">' : '') + '<span>By <span class="who">' + esc(a.author) + '</span>, ' + esc(authorRole(a.author)) + '</span></span><span>Published: ' + esc(a.dateLabel) + '</span><span>Updated: ' + esc(a.updated) + '</span>' +
     '<span class="sharebar">' +
-    '<a class="x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=' + encodeURIComponent(a.title.replace(/<[^>]+>/g,"") + " \u2014 via Our News") + '" aria-label="Share on X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.3 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.5l4.4 5.9L18.9 2z"/></svg></a>' +
-    '<a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php" aria-label="Share on Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.7-1.6h1.5V4.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.7H7.8V14h2.7v8h3z"/></svg></a>' +
-    '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(a.title.replace(/<[^>]+>/g,"")) + '" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .4-.1.8z"/></svg></a>' +
-    '<a class="in" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg></a>' +
+    '<a class="x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=' + encodeURIComponent(plain(a.title) + " \u2014 via Our News") + '&url=' + encodeURIComponent(articleUrl(a)) + '" aria-label="Share on X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.3 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.5l4.4 5.9L18.9 2z"/></svg></a>' +
+    '<a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(articleUrl(a)) + '" aria-label="Share on Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.7-1.6h1.5V4.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.7H7.8V14h2.7v8h3z"/></svg></a>' +
+    '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(plain(a.title) + " " + articleUrl(a)) + '" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .4-.1.8z"/></svg></a>' +
+    '<a class="in" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(articleUrl(a)) + '" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg></a>' +
     '</span></div>' +
-    '<figure><img fetchpriority="high" decoding="async" src="' + a.img + '" alt="' + esc(a.imgAlt) + '"><figcaption>' + esc(a.imgCaption) + ' (Our News)</figcaption></figure>' +
     '<div class="keypoints"><h3>Key points</h3><ul>' + a.keypoints.map(function(k){ return '<li>' + k + '</li>'; }).join("") + '</ul></div>' +
+    '<figure><img fetchpriority="high" decoding="async" src="' + a.img + '" alt="' + esc(a.imgAlt) + '"><figcaption>' + esc(a.imgCaption) + ' (Our News)</figcaption></figure>' +
     '<div class="prose">' + a.body.map(function(p){ return '<p>' + p + '</p>'; }).join("") + '</div>' +
     '<div class="sourcebox"><strong>Sources &amp; attribution.</strong> This article was written by the Our News newsroom from verified reporting by: ' +
       a.sources.map(function(s){ return '<a href="' + s.url + '" target="_blank" rel="noopener">' + esc(s.name) + '</a>'; }).join(", ") +
       '. Facts are cross-checked against at least two reputable sources before publication; see our <a href="#/editorial">Editorial Policy</a> and <a href="#/corrections">Corrections Policy</a>.</div>' +
     '<div class="tagrow">' + a.tags.map(function(t){ return '<a href="#/search?q=' + encodeURIComponent(t) + '">' + esc(t) + '</a>'; }).join("") + '</div>' +
     '</article>' +
-    '<div>' + trendingPanel() +
-    '<aside class="panel" style="margin-top:18px"><h3>Related Articles</h3>' + rel.map(rowHTML).join("") + '</aside></div></div>';
+    '<div>' + trendingPanel() + '</div></div>';
+  /* Related stories — a full-width row of cards at the end of the article */
+  if(rel.length){
+    h += sectionHead("Related Stories", a.cat, "More " + catName(a.cat));
+    h += '<div class="grid c3">' + rel.map(function(x){ return cardHTML(x); }).join("") + '</div>';
+  }
   /* JSON-LD NewsArticle */
   var ld = {"@context":"https://schema.org","@type":"NewsArticle","headline":a.title.replace(/<[^>]+>/g,""),"datePublished":a.date,"dateModified":a.date,"author":{"@type":"Person","name":a.author,"jobTitle":authorRole(a.author)},"publisher":{"@type":"NewsMediaOrganization","name":"Our News","logo":{"@type":"ImageObject","url":LOGO_URL}},"image":[a.img],"description":(a.seoDesc || a.excerpt || ""),"articleSection":catName(a.cat),"keywords":a.tags.join(", ")};
   h += '<script type="application/ld+json">' + JSON.stringify(ld).replace(/<\/script/g,"<\\/script") + '<\/script>';
@@ -1502,7 +1557,7 @@ function viewAdmin(){
     var pub = published().length, drafts = ARTICLES.filter(function(a){ return a.statusPub==="draft"; }).length;
     var rev = ARTICLES.filter(function(a){ return a.statusPub==="review"; }).length;
     var aiCount = ARTICLES.filter(function(a){ return a.cat==="ai"; }).length;
-    main = '<h1>Dashboard</h1><div class="sub">Welcome back, Admin \u2014 here is the state of the newsroom today, Sunday 6 December 2026.</div>' +
+    main = '<h1>Dashboard</h1><div class="sub">Welcome back, Admin \u2014 here is the state of the newsroom today, ' + todayLong() + '.</div>' +
     '<div class="statgrid"><div class="stat"><div class="n">' + ARTICLES.length + '</div><div class="l">Total Articles</div></div>' +
     '<div class="stat"><div class="n">' + pub + '</div><div class="l">Published</div></div>' +
     '<div class="stat"><div class="n">' + aiCount + '</div><div class="l">AI Stories (lead desk)</div></div>' +
@@ -1641,13 +1696,13 @@ function bindAdmin(){
       if(editingId){
         var a = byId(editingId);
         for(var k in data) a[k] = data[k];
-        a.updated = "Sunday, 6 December 2026";
+        a.updated = todayLong();
         log("Edited \u201c" + title.slice(0,60) + "\u201d");
         toast("Changes saved.");
         editingId = null;
       } else {
         data.id = "story-" + Date.now();
-        data.date = "2026-12-06"; data.dateLabel = "Sunday, 6 December 2026"; data.updated = "Sunday, 6 December 2026";
+        data.date = todayISO(); data.dateLabel = todayLong(); data.updated = todayLong(); data.pubAt = new Date().toISOString();
         data.status = "Confirmed"; data.trend = 50; data.also = [];
         if(!data.keypoints.length) data.keypoints = [data.excerpt.slice(0,120)];
         ARTICLES.unshift(data);
@@ -1659,7 +1714,7 @@ function bindAdmin(){
   }
 }
 function plain(s){ return String(s).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&"); }
-function log(what){ historyLog.unshift({when:"Sun 6 Dec 2026", what: what}); }
+function log(what){ historyLog.unshift({when:stampNow(), what: what}); }
 
 /* ================= Router ================= */
 var app = document.getElementById("app");
@@ -1774,12 +1829,9 @@ function setActiveNav(route){
   refreshChrome = buildChrome;
   buildChrome();
   var tl = document.getElementById("todayLine");
-  if(tl){
-    var now = new Date();
-    var dNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-    var mNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-    tl.textContent = dNames[now.getDay()] + ", " + now.getDate() + " " + mNames[now.getMonth()] + " " + now.getFullYear();
-  }
+  if(tl) tl.textContent = todayLong();
+  var cy = document.getElementById("copyYear");
+  if(cy) cy.textContent = String(new Date().getFullYear());
   var navMore = document.getElementById("navMore");
   var navMoreBtn = document.getElementById("navMoreBtn");
   function closeMore(){ navMore.classList.remove("open"); navMoreBtn.setAttribute("aria-expanded", "false"); }
@@ -1863,45 +1915,5 @@ function setActiveNav(route){
   loadFromSupabase();
 })();
 </script>
-    <!-- Our News visitor beacon: anonymous visit counting for the admin
-         Reports section. Random per-tab session id only; no IP, name or
-         email is collected. -->
-    <script data-on-beacon="1">
-      (function () {
-        if (window.__onBeacon) return;
-        window.__onBeacon = 1;
-        try {
-          if (typeof SB_URL === "undefined" || typeof SB_ANON_KEY === "undefined") return;
-          var sid = null;
-          try { sid = sessionStorage.getItem("on_sid"); } catch (e) {}
-          if (!sid) {
-            sid = Math.random().toString(36).slice(2) + Date.now().toString(36);
-            try { sessionStorage.setItem("on_sid", sid); } catch (e) {}
-          }
-          function send(type) {
-            fetch(SB_URL + "/rest/v1/site_visits", {
-              method: "POST",
-              keepalive: true,
-              headers: {
-                "apikey": SB_ANON_KEY,
-                "Authorization": "Bearer " + SB_ANON_KEY,
-                "Content-Type": "application/json",
-                "Prefer": "return=minimal"
-              },
-              body: JSON.stringify({
-                session_id: sid,
-                event_type: type,
-                path: location.pathname + location.hash,
-                referrer: document.referrer || null,
-                user_agent: navigator.userAgent.slice(0, 200)
-              })
-            }).catch(function () {});
-          }
-          send("pageview");
-          window.addEventListener("hashchange", function () { send("pageview"); });
-          setInterval(function () { if (!document.hidden) send("heartbeat"); }, 60000);
-        } catch (e) {}
-      })();
-    </script>
-  </body>
+</body>
 </html>
