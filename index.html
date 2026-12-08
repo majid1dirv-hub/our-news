@@ -8,6 +8,7 @@
 <title>Our News — Trusted News, Always | USA, Canada, UK &amp; World News, AI News</title>
 <meta name="description" content="Our News delivers trusted international news for readers in the USA, Canada and the UK — led by artificial intelligence coverage, plus politics, business, technology, sport and trending world stories." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://ournews.pages.dev/" />
 <meta name="author" content="Our News" />
 <meta name="monetag" content="eadb71a5d1741a7780c9880af51bdb66" />
 <script src="https://quge5.com/88/tag.min.js" data-zone="321706" async data-cfasync="false"></script>
@@ -1862,5 +1863,45 @@ function setActiveNav(route){
   loadFromSupabase();
 })();
 </script>
-</body>
+    <!-- Our News visitor beacon: anonymous visit counting for the admin
+         Reports section. Random per-tab session id only; no IP, name or
+         email is collected. -->
+    <script data-on-beacon="1">
+      (function () {
+        if (window.__onBeacon) return;
+        window.__onBeacon = 1;
+        try {
+          if (typeof SB_URL === "undefined" || typeof SB_ANON_KEY === "undefined") return;
+          var sid = null;
+          try { sid = sessionStorage.getItem("on_sid"); } catch (e) {}
+          if (!sid) {
+            sid = Math.random().toString(36).slice(2) + Date.now().toString(36);
+            try { sessionStorage.setItem("on_sid", sid); } catch (e) {}
+          }
+          function send(type) {
+            fetch(SB_URL + "/rest/v1/site_visits", {
+              method: "POST",
+              keepalive: true,
+              headers: {
+                "apikey": SB_ANON_KEY,
+                "Authorization": "Bearer " + SB_ANON_KEY,
+                "Content-Type": "application/json",
+                "Prefer": "return=minimal"
+              },
+              body: JSON.stringify({
+                session_id: sid,
+                event_type: type,
+                path: location.pathname + location.hash,
+                referrer: document.referrer || null,
+                user_agent: navigator.userAgent.slice(0, 200)
+              })
+            }).catch(function () {});
+          }
+          send("pageview");
+          window.addEventListener("hashchange", function () { send("pageview"); });
+          setInterval(function () { if (!document.hidden) send("heartbeat"); }, 60000);
+        } catch (e) {}
+      })();
+    </script>
+  </body>
 </html>
