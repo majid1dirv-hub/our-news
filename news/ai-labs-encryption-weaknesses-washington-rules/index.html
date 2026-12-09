@@ -10,6 +10,14 @@
 <meta name="robots" id="robotsMeta" content="index, follow, max-image-preview:large" />
 <meta name="author" content="Our News" />
 <meta name="monetag" content="eadb71a5d1741a7780c9880af51bdb66" />
+<!-- Google tag (gtag.js) — GA4 property for https://ournews.pages.dev, Measurement ID G-3JPBH7CYBG -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3JPBH7CYBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-3JPBH7CYBG');
+</script>
 <script src="https://quge5.com/88/tag.min.js" data-zone="321706" async data-cfasync="false"></script>
 <link rel="canonical" id="canonicalLink" href="https://ournews.pages.dev/" />
 <meta property="og:type" id="ogType" content="website" />
@@ -799,6 +807,7 @@ var ICON_PATHS={
   editor:'<path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.05a1 1 0 0 0 0-1.42l-2.33-2.33a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>',
   authors:'<path d="M12 11.6a4.8 4.8 0 1 0-4.8-4.8 4.8 4.8 0 0 0 4.8 4.8zm0 2.15c-3.45 0-9.6 1.73-9.6 5.2V21h19.2v-2.05c0-3.47-6.15-5.2-9.6-5.2z"/>',
   seo:'<path fill-rule="evenodd" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19 15.5 14zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/>',
+  reports:'<path d="M4 20V11h3.2v9H4zm6.4 0V4h3.2v16h-3.2zM16.8 20V7.5h3.2V20h-3.2z"/><path d="M2.5 21.5h19v-2h-19v2z"/>',
   history:'<path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.77 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>',
   external:'<path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/>'
 };
@@ -1111,6 +1120,134 @@ function sbFetch(path){
     if(timer) clearTimeout(timer);
     if(!r.ok) throw new Error("Supabase HTTP " + r.status);
     return r.json();
+  });
+}
+/* ================= Visitor beacon (site_visits) =================
+   Lightweight first-party tracking restored: on first load and on
+   every clean-URL route change, one pageview row is inserted into
+   the Supabase site_visits table via the anon REST API.
+   Fire-and-forget — it never blocks rendering, never retries in a
+   loop, and a failed insert is silently dropped. The session id
+   lives only in sessionStorage (this tab session), never in a
+   cookie and never in localStorage. Admin > Reports reads the
+   same table back and shows the real totals. */
+var _lastTrackedPath = null;
+var _lastTrackedAt = 0;
+var _gaInitialSeen = false;
+function trackPageview(){
+  try {
+    var path = location.pathname || "/";
+    var now = Date.now();
+    if(path === _lastTrackedPath && now - _lastTrackedAt < 3000) return;
+    _lastTrackedPath = path;
+    _lastTrackedAt = now;
+    /* GA4 (G-3JPBH7CYBG): the gtag config in the head already sends
+       the first page_view for the full page load, so only in-site
+       (SPA) route changes are forwarded here — no double-counting
+       of the initial view in either system. */
+    if(typeof window.gtag === "function"){
+      if(_gaInitialSeen){
+        try { window.gtag("event", "page_view", {page_path: path, page_location: location.href, page_title: document.title}); } catch(e){}
+      }
+      _gaInitialSeen = true;
+    }
+    var sid = null;
+    try {
+      sid = sessionStorage.getItem("on_sid");
+      if(!sid){
+        sid = (window.crypto && typeof crypto.randomUUID === "function")
+          ? crypto.randomUUID()
+          : ("s-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12));
+        sessionStorage.setItem("on_sid", sid);
+      }
+    } catch(e){ sid = "tab-" + Date.now().toString(36); }
+    var payload = {
+      session_id: sid,
+      event_type: "pageview",
+      path: path,
+      referrer: document.referrer || null,
+      user_agent: navigator.userAgent || ""
+    };
+    fetch(SB_URL + "/rest/v1/site_visits", {
+      method: "POST",
+      headers: {"apikey": SB_ANON_KEY, "Authorization": "Bearer " + SB_ANON_KEY, "Content-Type": "application/json", "Prefer": "return=minimal"},
+      body: JSON.stringify(payload),
+      keepalive: true
+    }).catch(function(){});
+  } catch(e){}
+}
+/* Reports loader — reads site_visits back (newest 5,000 rows) and
+   computes real totals in the browser: total views, distinct
+   sessions, today, last 7 days, top pages, top referrers and the
+   most recent visits. No number is shown until the table answers;
+   on failure an honest error is shown instead of invented data. */
+function loadVisitorReports(){
+  var statusEl = document.getElementById("repStatus");
+  var setN = function(id, v){ var el = document.getElementById(id); if(el) el.textContent = v; };
+  if(statusEl) statusEl.textContent = "Loading visitor data from Supabase (site_visits)…";
+  sbFetch("/rest/v1/site_visits?select=session_id,event_type,path,referrer,user_agent,created_at&order=created_at.desc&limit=5000").then(function(rows){
+    rows = rows || [];
+    var sessions = {};
+    var todayCount = 0, weekCount = 0;
+    var now = new Date();
+    var startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    var startWeek = now.getTime() - 7 * 24 * 60 * 60 * 1000;
+    var byPath = {}, byRef = {};
+    rows.forEach(function(r){
+      if(r.session_id) sessions[r.session_id] = 1;
+      var t = r.created_at ? new Date(r.created_at).getTime() : NaN;
+      if(!isNaN(t)){
+        if(t >= startToday) todayCount++;
+        if(t >= startWeek) weekCount++;
+      }
+      var p = r.path || "/";
+      byPath[p] = (byPath[p] || 0) + 1;
+      var ref = (r.referrer || "").trim();
+      var refLabel = "Direct / no referrer";
+      if(ref){ try { refLabel = new URL(ref).hostname || ref; } catch(e){ refLabel = ref.slice(0, 60); } }
+      byRef[refLabel] = (byRef[refLabel] || 0) + 1;
+    });
+    var sessionCount = Object.keys(sessions).length;
+    setN("repTotal", String(rows.length >= 5000 ? "5,000+" : rows.length));
+    setN("repSessions", String(sessionCount));
+    setN("repToday", String(todayCount));
+    setN("repWeek", String(weekCount));
+    var topPages = Object.keys(byPath).map(function(k){ return [k, byPath[k]]; }).sort(function(a,b){ return b[1]-a[1]; }).slice(0,10);
+    var topEl = document.getElementById("repTopPages");
+    if(topEl){
+      topEl.innerHTML = topPages.length
+        ? topPages.map(function(x, i){ return '<tr><td>' + (i+1) + '</td><td><a href="' + esc(x[0]) + '" style="text-decoration:underline">' + esc(x[0]) + '</a></td><td><strong>' + x[1] + '</strong></td><td>' + (rows.length ? Math.round(x[1]*100/rows.length) + '%' : '—') + '</td></tr>'; }).join("")
+        : '<tr><td colspan="4" class="mini">No visits recorded yet. Visits appear here as readers open pages — the beacon on this page has already recorded this visit.</td></tr>';
+    }
+    var refPages = Object.keys(byRef).map(function(k){ return [k, byRef[k]]; }).sort(function(a,b){ return b[1]-a[1]; }).slice(0,8);
+    var refEl = document.getElementById("repReferrers");
+    if(refEl){
+      refEl.innerHTML = refPages.length
+        ? refPages.map(function(x){ return '<div class="row-item" style="display:flex;justify-content:space-between;gap:12px"><span>' + esc(x[0]) + '</span><strong>' + x[1] + '</strong></div>'; }).join("")
+        : '<p class="mini">No referrer data yet.</p>';
+    }
+    var recEl = document.getElementById("repRecent");
+    if(recEl){
+      var recent = rows.slice(0,15);
+      recEl.innerHTML = recent.length
+        ? recent.map(function(r){
+            var when = r.created_at ? new Date(r.created_at) : null;
+            var whenTxt = when && !isNaN(when.getTime()) ? when.toLocaleString() : "—";
+            var ua = (r.user_agent || "").slice(0, 90);
+            return '<tr><td>' + esc(whenTxt) + '</td><td>' + esc(r.path || "/") + '</td><td class="mini">' + esc((r.referrer || "Direct").slice(0,50)) + '</td><td class="mini">' + esc(ua) + (ua.length >= 90 ? "…" : "") + '</td></tr>';
+          }).join("")
+        : '<tr><td colspan="4" class="mini">No visits recorded yet.</td></tr>';
+    }
+    if(statusEl){
+      statusEl.innerHTML = rows.length
+        ? "Live data from Supabase table <strong>site_visits</strong> — " + rows.length + " pageview(s) loaded, updated " + new Date().toLocaleTimeString() + ". Refresh any time with the button above."
+        : "Connected to Supabase table <strong>site_visits</strong> — no visits recorded yet. The beacon is active: this admin visit itself is recorded as a pageview of /admin, and reader visits will appear here as they happen.";
+    }
+  }).catch(function(err){
+    setN("repTotal", "—"); setN("repSessions", "—"); setN("repToday", "—"); setN("repWeek", "—");
+    if(statusEl) statusEl.innerHTML = "Could not load visitor data from Supabase right now (" + esc(String(err && err.message ? err.message : err)) + "). No numbers are shown rather than invented ones — check the connection and press Refresh.";
+    var topEl2 = document.getElementById("repTopPages");
+    if(topEl2) topEl2.innerHTML = '<tr><td colspan="4" class="mini">Visitor data unavailable — see the note above.</td></tr>';
   });
 }
 function mergeSbCategories(rows){
@@ -1606,6 +1743,8 @@ var STATIC_PAGES = {
     '<p>Our News is a news website. This policy explains, in plain language, what information is involved when you read it.</p>' +
     '<h2>Reading the site</h2>' +
     '<p>You can read every story on Our News without an account and without giving us your name or email address. Stories and images load from our publishing systems and hosted image services; those services necessarily receive the technical requests your browser makes (such as your IP address and device type) in order to deliver the page.</p>' +
+    '<h2>Counting readers</h2>' +
+    '<p>To know whether anyone is reading, each page view records the page address, the referring page (where you arrived from, if your browser shares it), your browser type, and a random session number that exists only in this browser tab and is deleted when the tab closes. No name, email address or account is attached to it, and it is used only to count total visits, visits per page and visits per day. The site also uses Google Analytics (GA4), which measures visits and engagement under Google\u2019s own privacy policy.</p>' +
     '<h2>Contacting us</h2>' +
     '<p>The contact form and the newsletter signup open your own email app with a pre-addressed message \u2014 nothing is sent until you press send in your email app, and the message then reaches us as an ordinary email from you.</p>' +
     '<h2>Sharing buttons</h2>' +
@@ -1648,7 +1787,7 @@ function view404(){
 }
 
 function viewAdmin(){
-  var tabs = [["dashboard","Dashboard"],["articles","Manage Articles"],["editor","Add / Edit Article"],["categories","Categories & Tags"],["authors","Authors"],["seo","SEO & Metadata"],["history","Publishing History"]];
+  var tabs = [["dashboard","Dashboard"],["reports","Reports"],["articles","Manage Articles"],["editor","Add / Edit Article"],["categories","Categories & Tags"],["authors","Authors"],["seo","SEO & Metadata"],["history","Publishing History"]];
   var side = '<div class="admin-side"><div class="brandline"><img src="' + LOGO_URL + '" alt=""><b>Our News<br><span style="font-weight:600;font-size:.75rem;color:#9db0d4">Admin Panel</span></b></div><nav>' +
     tabs.map(function(t){ return '<button type="button" data-tab="' + t[0] + '" class="' + (adminTab===t[0] ? "active" : "") + '">' + navIcon(t[0]) + '<span>' + t[1] + '</span></button>'; }).join("") +
     '<button type="button" data-tab="__site">' + navIcon("external") + '<span>View Website</span></button></nav>' +
@@ -1667,7 +1806,22 @@ function viewAdmin(){
       (drafts + rev === 0 ? '<p class="mini">No drafts or stories waiting in review. The desk is clear.</p>' :
         '<p>' + drafts + ' draft(s), ' + rev + ' in review.</p><p><button class="btn small" data-goto="articles" type="button">Review articles</button></p>') +
       '<h3 style="margin-top:16px">Quick actions</h3><p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small red" data-goto="editor" type="button">+ Add New Article</button><button class="btn small" data-goto="categories" type="button">Manage Categories</button><button class="btn small ghost" data-goto="seo" type="button">SEO Overview</button></p></div>' +
-    '<div class="panel"><h3>Recent publishing activity</h3>' + historyLog.slice(0,5).map(function(h){ return '<div class="row-item" style="display:block"><div class="mini">' + esc(h.when) + '</div><div>' + esc(h.what) + '</div></div>'; }).join("") + '</div></div>';
+    '<div class="panel"><h3>Recent publishing activity</h3>' + historyLog.slice(0,5).map(function(h){ return '<div class="row-item" style="display:block"><div class="mini">' + esc(h.when) + '</div><div>' + esc(h.what) + '</div></div>'; }).join("") + '</div></div>' +
+    '<div class="panel" style="margin-top:18px"><h3>Visitors — at a glance</h3><p class="mini" style="line-height:1.6">Live visitor totals from the site_visits table are in Reports — total pageviews, distinct sessions, today and the last 7 days, plus the pages readers open most.</p><p><button class="btn small" data-goto="reports" type="button">Open Reports</button></p></div>';
+  }
+  if(adminTab==="reports"){
+    main = '<h1>Reports — Visitors</h1><div class="sub">Who is actually coming to Our News: real pageviews recorded by the site beacon into Supabase (table site_visits). If nobody has visited, the totals honestly read zero — nothing here is estimated.</div>' +
+    '<p style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn small" id="repRefresh" type="button">Refresh visitor data</button><span class="mini" id="repStatus">Loading visitor data…</span></p>' +
+    '<div class="statgrid">' +
+    '<div class="stat"><div class="n" id="repTotal">…</div><div class="l">Total Pageviews</div></div>' +
+    '<div class="stat"><div class="n" id="repSessions">…</div><div class="l">Visitors (Sessions)</div></div>' +
+    '<div class="stat"><div class="n" id="repToday">…</div><div class="l">Views Today</div></div>' +
+    '<div class="stat"><div class="n" id="repWeek">…</div><div class="l">Views — Last 7 Days</div></div></div>' +
+    '<div class="grid c2"><div class="panel"><h3>Top Pages</h3><p class="mini" style="margin-bottom:8px">The pages readers open most, from recorded pageviews.</p><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>#</th><th>Page</th><th>Views</th><th>Share</th></tr></thead><tbody id="repTopPages"><tr><td colspan="4" class="mini">Loading…</td></tr></tbody></table></div></div>' +
+    '<div class="panel"><h3>Where Readers Come From</h3><p class="mini" style="margin-bottom:8px">Top referrers recorded with each visit. “Direct” means the reader typed the address, used a bookmark, or the source did not pass a referrer.</p><div id="repReferrers"><p class="mini">Loading…</p></div>' +
+    '<h3 style="margin-top:18px">Google Analytics &amp; Impressions</h3><p class="mini" style="line-height:1.65">Status: <strong>GA4 connected</strong> — the standard Google tag (gtag.js) with Measurement ID <strong>G-3JPBH7CYBG</strong> for ournews.pages.dev is installed in the page head, and in-site navigation is forwarded to GA4 as page views alongside the beacon above. GA4 reports users, sessions and engagement in the Google Analytics console (data starts accumulating from installation; the Realtime report confirms it first). The totals in this Reports tab are the separate first-party site_visits count, so the two systems can be cross-checked. <strong>Impressions</strong> (how often Our News appears in Google results) are a Google Search Console figure, not a GA4 one: they appear in Search Console, Performance, for the verified ournews.pages.dev property.</p></div></div>' +
+    '<div class="panel" style="margin-top:18px"><h3>Most Recent Visits</h3><p class="mini" style="margin-bottom:8px">Newest recorded pageviews first — time, page, where the reader came from, and their browser.</p><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Time</th><th>Page</th><th>Referrer</th><th>Browser / Device</th></tr></thead><tbody id="repRecent"><tr><td colspan="4" class="mini">Loading…</td></tr></tbody></table></div></div>' +
+    '<div class="notice" style="margin-top:18px">How counting works: every page load and every in-site navigation records one pageview with a per-tab session id (sessionStorage only — no account, no name, no email). “Visitors (Sessions)” counts distinct session ids, so one person reading three stories counts as 1 visitor and 3 pageviews. Visits before the beacon was restored on 9 December 2026 were not recorded and cannot be recovered.</div>';
   }
   if(adminTab==="articles"){
     main = '<h1>Manage Articles</h1><div class="sub">Publish, unpublish, feature, send for review or delete. Published stories appear on the site immediately.</div>' +
@@ -1735,6 +1889,9 @@ function allTags(){
   return out;
 }
 function bindAdmin(){
+  var repBtn = document.getElementById("repRefresh");
+  if(repBtn) repBtn.addEventListener("click", function(){ loadVisitorReports(); });
+  if(adminTab === "reports") loadVisitorReports();
   document.querySelectorAll("[data-tab]").forEach(function(b){
     b.addEventListener("click", function(){
       if(b.getAttribute("data-tab")==="__site"){ navigateTo("/"); return; }
@@ -1813,6 +1970,13 @@ function bindAdmin(){
       adminTab = "articles"; render();
     });
   }
+}
+function statusPill(a){
+  if(!a || !a.statusPub) return '<span class="pill pub">Published</span>';
+  if(a.statusPub==="draft") return '<span class="pill draft">Draft</span>';
+  if(a.statusPub==="review") return '<span class="pill rev">In Review</span>';
+  if(a.statusPub==="scheduled") return '<span class="pill sched">Scheduled</span>';
+  return '<span class="pill pub">Published</span>';
 }
 function plain(s){ return String(s).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&"); }
 function log(what){ historyLog.unshift({when:stampNow(), what: what}); }
@@ -1911,6 +2075,10 @@ function render(keepScroll){
   setActiveNav(route);
   bindNewsletter();
   if(route.type === "admin") bindAdmin();
+  /* Visitor beacon: one pageview per load / route change. Soft
+     refreshes (keepScroll, e.g. after the backend stories arrive)
+     are not new pageviews and are not counted again. */
+  if(!keepScroll) trackPageview();
   var cf = document.getElementById("contactForm");
   if(cf) cf.addEventListener("submit", function(e){
     e.preventDefault();
