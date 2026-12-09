@@ -1,20 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ournews.pages.dev/</loc><changefreq>hourly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://ournews.pages.dev/news/microsoft-ai-safety-borrowed-time-mandatory-testing</loc><lastmod>2026-12-09</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/us-bar-canada-military-exercises-arctic</loc><lastmod>2026-12-09</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/google-nano-banana-3-image-model-layers</loc><lastmod>2026-12-09</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/anthropic-bans-claude-cryptography-breaking</loc><lastmod>2026-12-09</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://ournews.pages.dev/news/ai-encryption-scare-bank-account-safe-explained</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://ournews.pages.dev/news/canada-extortion-crackdown-167-removed</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://ournews.pages.dev/news/interoperable-context-openai-nvidia-microsoft-notion</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://ournews.pages.dev/news/uk-under-16-social-media-ban-apps</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://ournews.pages.dev/news/burnham-eu-reset-bill-commons-vote</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://ournews.pages.dev/news/trump-shutdown-ukraine-aid-troops</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ournews.pages.dev/news/altman-washington-will-oversee-ai-cryptography-research</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ournews.pages.dev/news/canada-ai-hack-125000-documents-global-safety-board</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ournews.pages.dev/news/britain-rejects-new-ai-law-frontier-models-access</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://ournews.pages.dev/news/us-china-ai-gap-widen-nvidia-export-curbs</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ournews.pages.dev/news/meta-15-million-teen-accounts-removed-australia-ban</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/altman-washington-will-oversee-ai-cryptography-research</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/britain-rejects-new-ai-law-frontier-models-access</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/canada-ai-hack-125000-documents-global-safety-board</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://ournews.pages.dev/news/china-20000-homegrown-ai-chips-training-cluster</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ournews.pages.dev/news/ai-labs-encryption-weaknesses-washington-rules</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/meta-15-million-teen-accounts-removed-australia-ban</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/britain-ai-tipping-point-global-guardrails</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://ournews.pages.dev/news/sanders-ai-national-emergency-pause-superintelligence</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://ournews.pages.dev/news/china-rejects-ai-slowdown-development-paramount</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ournews.pages.dev/news/britain-ai-tipping-point-global-guardrails</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/ai-labs-encryption-weaknesses-washington-rules</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
 </urlset>
