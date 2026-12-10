@@ -151,9 +151,8 @@ main{padding:22px 0 40px}
 .chiprow a.active{background:var(--navy);color:#fff;border-color:var(--navy)}
 .chiprow a.ai{border-color:var(--red);color:var(--red);font-weight:800}
 .chiprow a.ai.active{background:var(--red);color:#fff}
-/* Homepage pathways — three unmistakable doors from Home to Latest,
-   AI News and Explore, directly under the lead story. */
-.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 4px}
+/* Homepage pathways removed — sections live in the top nav, chips and Explore */
+.paths{display:none!important}
 .paths a{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;box-shadow:var(--shadow);font-weight:800;color:var(--ink)}
 .paths a:hover{border-color:var(--navy-3);text-decoration:none}
 .paths a .nav-icon{width:24px;height:24px;flex:0 0 24px;color:var(--navy-3)}
@@ -643,6 +642,58 @@ a:active .nav-icon,button:active .nav-icon{transform:scale(.85)}
 .search-close svg{width:17px;height:17px;fill:currentColor}
 .search-close:hover{background:var(--line)}
 .search-results{max-height:62vh;overflow-y:auto;padding:8px}
+/* ---------- HERO CAROUSEL — 3 rotating top stories ---------- */
+.hero-carousel{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(10,42,94,.18);background:var(--navy-2);margin-top:6px}
+.hero-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+.hero-track::-webkit-scrollbar{display:none}
+.hero-slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;min-height:440px;display:flex;align-items:flex-end;text-decoration:none}
+.hero-slide img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-slide .overlay{position:relative;width:100%;padding:72px 28px 52px;background:linear-gradient(transparent,rgba(4,16,38,.92) 58%);color:#fff}
+.hero-slide h1,.hero-slide h2{margin:10px 0 8px;font-size:2.05rem;line-height:1.14;font-weight:900;max-width:24ch;color:#fff}
+.hero-slide p{margin:0;color:#d7e0f2;font-size:.97rem;line-height:1.55;max-width:62ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hero-slide .meta{color:#c9d6f2;margin-top:10px}
+.hero-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(7,30,69,.55);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(6px);z-index:3;font-size:20px;line-height:1}
+.hero-nav:hover{background:rgba(7,30,69,.85)}
+.hero-nav.prev{left:14px}.hero-nav.next{right:14px}
+.hero-dots{position:absolute;left:28px;bottom:18px;display:flex;gap:8px;z-index:3}
+.hero-dots button{width:28px;height:4px;border-radius:999px;border:0;background:rgba(255,255,255,.38);padding:0;cursor:pointer;min-height:0;transition:all .25s ease}
+.hero-dots button.active{background:#fff;width:42px}
+.hero-counter{position:absolute;right:18px;bottom:16px;background:rgba(0,0,0,.45);color:#fff;font-size:.72rem;font-weight:700;padding:5px 9px;border-radius:999px;letter-spacing:.06em;z-index:3;backdrop-filter:blur(4px)}
+.hero-read{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--red);color:#fff;font-weight:800;font-size:.88rem;padding:11px 18px;border-radius:999px}
+.hero-read:hover{background:var(--red-dark)}
+@media(max-width:760px){
+  .hero-carousel{border-radius:14px;margin:8px -2px 0}
+  .hero-slide{min-height:360px}
+  .hero-slide .overlay{padding:52px 18px 46px}
+  .hero-slide h1,.hero-slide h2{font-size:1.45rem;line-height:1.22;max-width:none}
+  .hero-slide p{font-size:.88rem;-webkit-line-clamp:2}
+  .hero-nav{display:none}
+  .hero-dots{left:18px;bottom:14px}
+  .hero-counter{right:14px;bottom:12px}
+}
+/* Smooth horizontal rows everywhere */
+.scroller,.grid.scroller,.chiprow,.navscroll,.hero-side,.hero-track{-webkit-overflow-scrolling:touch;scroll-behavior:smooth;overscroll-behavior-x:contain}
+.grid.scroller{scroll-snap-type:x mandatory;scroll-padding:0 16px}
+.grid.scroller>.card{scroll-snap-align:start;scroll-snap-stop:always}
+.chiprow{scroll-snap-type:x proximity}
+/* Read Details button on every card */
+.read-btn{margin-top:12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--navy);color:#fff!important;font-weight:800;font-size:.85rem;padding:10px 16px;border-radius:9px;min-height:42px;transition:background .18s ease,transform .12s ease;width:fit-content}
+.read-btn:hover{background:var(--navy-3);text-decoration:none!important}
+.read-btn:active{transform:scale(.97)}
+.ai-band .read-btn{background:#fff;color:var(--navy)!important}
+.ai-band .read-btn:hover{background:#ffe9e9}
+.grid.stack .read-btn{padding:8px 12px;font-size:.8rem;min-height:36px;margin-top:8px}
+@media(max-width:760px){.read-btn{width:100%}.grid.stack .read-btn{width:auto}}
+/* Article reading polish */
+.read-progress{position:fixed;top:0;left:0;right:0;height:3px;background:transparent;z-index:200}
+.read-progress span{display:block;height:100%;width:0;background:var(--red);transition:width .08s linear}
+.article .prose p:first-of-type::first-letter{font-size:3.2em;float:left;line-height:.82;padding:4px 10px 0 0;font-weight:700;color:var(--navy)}
+@media(prefers-color-scheme:dark){.article .prose p:first-of-type::first-letter{color:#9db9ec}}
+.author-box{display:flex;gap:14px;align-items:flex-start;background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:16px;margin:22px 0}
+.author-box img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;background:var(--card)}
+.author-box .ab-name{font-weight:800}
+.author-box .ab-role{font-size:.82rem;color:var(--muted);font-weight:600}
+.author-box p{margin:6px 0 0;font-size:.9rem;line-height:1.55;color:var(--ink-2)}
 .search-results .sr-head{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 10px 4px}
 .sr-item{display:flex;gap:12px;align-items:center;padding:9px 10px;border-radius:12px}
 .sr-item:hover{background:var(--chip)}
@@ -1496,10 +1547,10 @@ function metaLine(a){
 }
 function cardHTML(a, navy){
   return '<article class="card"><a class="thumb" href="/news/' + a.id + '"><img loading="lazy" decoding="async" src="' + a.img + '" alt="' + esc(a.imgAlt) + '"><span class="cat-tag" style="background:' + catColor(a.cat) + '">' + esc(catName(a.cat)) + '</span></a>' +
-    '<div class="body"><h3><a href="/news/' + a.id + '">' + a.title + '</a></h3><p>' + esc(a.excerpt).slice(0,150) + '\u2026</p>' + metaLine(a) + '</div></article>';
+    '<div class="body"><h3><a href="/news/' + a.id + '">' + a.title + '</a></h3><p>' + esc(a.excerpt).slice(0,140) + '\u2026</p>' + metaLine(a) + '<a class="read-btn" href="/news/' + a.id + '" aria-label="Read details: ' + esc(plain(a.title).slice(0,60)) + '">Read Details <span aria-hidden="true">→</span></a></div></article>';
 }
 function rowHTML(a){
-  return '<div class="row-item"><a href="/news/' + a.id + '"><img loading="lazy" decoding="async" src="' + a.img + '" alt="' + esc(a.imgAlt) + '"></a><div><h4><a href="/news/' + a.id + '">' + a.title + '</a></h4>' + metaLine(a) + '</div></div>';
+  return '<div class="row-item"><a href="/news/' + a.id + '"><img loading="lazy" decoding="async" src="' + a.img + '" alt="' + esc(a.imgAlt) + '"></a><div><h4><a href="/news/' + a.id + '">' + a.title + '</a></h4>' + metaLine(a) + '<a href="/news/' + a.id + '" style="display:inline-block;margin-top:6px;font-weight:800;font-size:.82rem;color:var(--red)">Read Details →</a></div></div>';
 }
 function rankList(list){
   var h = '<ol class="rank-list" style="counter-reset:rank 0">';
@@ -1530,6 +1581,63 @@ function newsletterHTML(){
   return '<section class="newsletter"><div><h3>The Our News Briefing</h3><p>The day\u2019s essential stories \u2014 AI first, then the world \u2014 in one short email. No noise, no spam, unsubscribe any time.</p></div>' +
   '<form id="nlForm"><input type="email" required placeholder="Your email address" aria-label="Email address"><button type="submit">Subscribe</button></form></section>';
 }
+var _heroTimer = null;
+function initHeroCarousel(){
+  var track = document.getElementById("heroTrack");
+  if(!track) return;
+  if(_heroTimer){ clearInterval(_heroTimer); _heroTimer = null; }
+  var slides = track.children.length;
+  if(slides < 2) return;
+  var dotsWrap = document.getElementById("heroDots");
+  var counter = document.getElementById("heroCounter");
+  var idx = 0;
+  function goTo(i, smooth){
+    idx = (i + slides) % slides;
+    track.scrollTo({left: idx * track.clientWidth, behavior: smooth === false ? "auto" : "smooth"});
+    updateDots();
+  }
+  function updateDots(){
+    if(dotsWrap) dotsWrap.querySelectorAll("button").forEach(function(b, bi){ b.classList.toggle("active", bi === idx); });
+    if(counter) counter.textContent = (idx + 1) + " / " + slides;
+  }
+  var scrollTick = false;
+  track.addEventListener("scroll", function(){
+    if(scrollTick) return; scrollTick = true;
+    requestAnimationFrame(function(){
+      scrollTick = false;
+      var w = track.clientWidth || 1;
+      var ni = Math.round(track.scrollLeft / w);
+      if(ni !== idx && ni >= 0 && ni < slides){ idx = ni; updateDots(); }
+    });
+  }, {passive:true});
+  var prev = document.getElementById("heroPrev"), next = document.getElementById("heroNext");
+  if(prev) prev.addEventListener("click", function(){ goTo(idx - 1); restart(); });
+  if(next) next.addEventListener("click", function(){ goTo(idx + 1); restart(); });
+  if(dotsWrap) dotsWrap.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click", function(){ goTo(parseInt(b.getAttribute("data-slide"), 10) || 0); restart(); });
+  });
+  function restart(){ if(_heroTimer) clearInterval(_heroTimer); _heroTimer = setInterval(function(){ goTo(idx + 1); }, 5500); }
+  var carousel = document.getElementById("heroCarousel");
+  if(carousel){
+    carousel.addEventListener("mouseenter", function(){ if(_heroTimer) clearInterval(_heroTimer); });
+    carousel.addEventListener("mouseleave", restart);
+    carousel.addEventListener("touchstart", function(){ if(_heroTimer) clearInterval(_heroTimer); }, {passive:true});
+    carousel.addEventListener("touchend", function(){ setTimeout(restart, 3000); }, {passive:true});
+  }
+  restart();
+}
+function initArticleProgress(){
+  var bar = document.getElementById("readProgressBar");
+  if(!bar) return;
+  function upd(){
+    var doc = document.documentElement;
+    var total = doc.scrollHeight - window.innerHeight;
+    var pct = total > 0 ? Math.min(100, Math.max(0, (window.scrollY / total) * 100)) : 0;
+    bar.style.width = pct + "%";
+  }
+  window.addEventListener("scroll", upd, {passive:true});
+  upd();
+}
 function bindNewsletter(){
   var f = document.getElementById("nlForm");
   if(f) f.addEventListener("submit", function(e){
@@ -1552,21 +1660,28 @@ function viewHome(){
   var lead = null;
   all.forEach(function(a){ if(!lead && a.featured) lead = a; });
   if(!lead) lead = all[0];
-  var side = all.filter(function(a){ return a !== lead && a.featured; }).slice(0,2);
-  if(side.length < 2) side = side.concat(all.filter(function(a){ return a !== lead && side.indexOf(a) < 0; }).slice(0, 2 - side.length));
+  /* Hero carousel: top 3 stories — featured first, then most popular */
+  var heroPool = [];
+  if(lead) heroPool.push(lead);
+  var ranked = published().slice().sort(function(x,y){ return y.trend - x.trend; });
+  ranked.forEach(function(a){ if(heroPool.length < 3 && heroPool.indexOf(a) < 0) heroPool.push(a); });
+  all.forEach(function(a){ if(heroPool.length < 3 && heroPool.indexOf(a) < 0) heroPool.push(a); });
   var aiList = catArticles("ai");
-  /* Most popular = highest reader interest (trend), lead story excluded */
-  var popular = published().filter(function(a){ return a.id !== lead.id; }).sort(function(x,y){ return y.trend - x.trend; });
+  /* Most popular = highest reader interest (trend), hero stories excluded */
+  var popular = published().filter(function(a){ return heroPool.indexOf(a) < 0; }).sort(function(x,y){ return y.trend - x.trend; });
+  if(!popular.length) popular = published().filter(function(a){ return a.id !== lead.id; }).sort(function(x,y){ return y.trend - x.trend; });
   var h = '';
-  h += '<section class="hero" style="margin-top:6px"><article class="hero-main"><img class="bg" fetchpriority="high" decoding="async" src="' + lead.img + '" alt="' + esc(lead.imgAlt) + '">' +
-    '<div class="overlay"><span class="kicker"><span class="cat-tag" style="position:static;background:' + catColor(lead.cat) + '">' + esc(catName(lead.cat)) + '</span><span class="status-tag">Lead Story</span></span>' +
-    '<h1><a href="/news/' + lead.id + '">' + lead.title + '</a></h1><p>' + esc(lead.excerpt).slice(0,220) + '\u2026</p>' + metaLine(lead) + '</div></article>' +
-    '<div class="hero-side">' + side.map(function(a){ return cardHTML(a, true); }).join("") + '</div></section>';
-  /* The three doors: Latest, AI News, Explore */
-  h += '<nav class="paths" aria-label="Go to a section">' +
-    '<a href="/section/latest">' + navIcon("latest") + '<span>Latest News<small>Every new story, newest first</small></span></a>' +
-    '<a class="ai-path" href="/section/ai">' + navIcon("ai") + '<span>AI News<small>Only artificial intelligence stories</small></span></a>' +
-    '<a href="/categories">' + navIcon("categories") + '<span>Explore<small>News from every country &amp; section</small></span></a></nav>';
+  h += '<section class="hero-carousel" id="heroCarousel" aria-label="Top stories" aria-roledescription="carousel">' +
+    '<div class="hero-track" id="heroTrack">' +
+    heroPool.map(function(a, idx){
+      return '<article class="hero-slide"><img class="bg" ' + (idx===0 ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" src="' + a.img + '" alt="' + esc(a.imgAlt) + '">' +
+      '<div class="overlay"><span class="kicker"><span class="cat-tag" style="position:static;background:' + catColor(a.cat) + '">' + esc(catName(a.cat)) + '</span><span class="status-tag">' + (idx===0 ? 'Top Story' : 'Featured') + '</span></span>' +
+      '<h2><a href="/news/' + a.id + '" style="color:#fff">' + a.title + '</a></h2><p>' + esc(a.excerpt).slice(0,200) + '\u2026</p>' + metaLine(a) +
+      '<a class="hero-read" href="/news/' + a.id + '">Read Details →</a></div></article>';
+    }).join("") +
+    '</div>' +
+    (heroPool.length > 1 ? '<button type="button" class="hero-nav prev" id="heroPrev" aria-label="Previous story">‹</button><button type="button" class="hero-nav next" id="heroNext" aria-label="Next story">›</button><div class="hero-dots" id="heroDots" role="tablist" aria-label="Choose story">' + heroPool.map(function(_, i){ return '<button type="button" data-slide="' + i + '" class="' + (i===0 ? 'active' : '') + '" aria-label="Story ' + (i+1) + '"></button>'; }).join("") + '</div><span class="hero-counter" id="heroCounter">1 / ' + heroPool.length + '</span>' : '') +
+    '</section>';
   /* AI band — only when the AI section is visible and has stories */
   if(catVisible("ai") && aiList.length){
     h += '<section class="ai-band">' + sectionHead("AI Spotlight \u2014 the stories shaping the future", "ai", "All AI News") +
@@ -1642,12 +1757,14 @@ function viewArticle(id){
   if(!a || a.statusPub==="draft") return view404();
   var rel = published().filter(function(x){ return x.id !== a.id && (x.cat===a.cat || (x.also && x.also.indexOf(a.cat)>=0)); }).slice(0,3);
   if(rel.length < 3) rel = rel.concat(published().filter(function(x){ return x.id !== a.id && rel.indexOf(x)<0; }).slice(0, 3-rel.length));
-  var h = '<div class="crumbs"><a href="/">Home</a> \u203a <a href="/section/' + a.cat + '">' + esc(catName(a.cat)) + '</a> \u203a ' + esc(a.title).slice(0,60) + '\u2026</div>';
+  var wordCount = (a.body.join(" ") + " " + a.excerpt).split(/\s+/).filter(Boolean).length;
+  var readMins = Math.max(2, Math.round(wordCount / 200));
+  var h = '<div class="read-progress" aria-hidden="true"><span id="readProgressBar"></span></div><div class="crumbs"><a href="/">Home</a> \u203a <a href="/section/' + a.cat + '">' + esc(catName(a.cat)) + '</a> \u203a ' + esc(a.title).slice(0,60) + '\u2026</div>';
   h += '<div class="split"><article class="article">' +
     '<span class="kicker"><span class="cat-tag" style="position:static;background:' + catColor(a.cat) + '">' + esc(catName(a.cat)) + '</span>' +
     (a.status==="Developing" ? '<span class="status-tag dev">Developing story</span>' : (a.status==="Reported" ? '<span class="status-tag">Reported \u2014 awaiting confirmation</span>' : '<span class="status-tag" style="background:#dcf5e3;color:#11652c">Verified reporting</span>')) + '</span>' +
     '<h1>' + a.title + '</h1><p class="standfirst serif">' + a.excerpt + '</p>' +
-    '<div class="byline"><span style="display:inline-flex;align-items:center;gap:9px">' + (a.authorPhoto ? '<img src="' + esc(a.authorPhoto) + '" alt="" loading="lazy" decoding="async" style="width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none">' : '') + '<span>By <span class="who">' + esc(a.author) + '</span>, ' + esc(authorRole(a.author)) + '</span></span><span>Published: ' + esc(a.dateLabel) + '</span><span>Updated: ' + esc(a.updated) + '</span>' +
+    '<div class="byline"><span style="display:inline-flex;align-items:center;gap:9px">' + (a.authorPhoto ? '<img src="' + esc(a.authorPhoto) + '" alt="" loading="lazy" decoding="async" style="width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none">' : '') + '<span>By <span class="who">' + esc(a.author) + '</span>, ' + esc(authorRole(a.author)) + '</span></span><span>Published: ' + esc(a.dateLabel) + '</span><span>Updated: ' + esc(a.updated) + '</span><span>' + readMins + ' min read</span>' +
     '<span class="sharebar">' +
     '<a class="x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=' + encodeURIComponent(plain(a.title) + " \u2014 via Our News") + '&url=' + encodeURIComponent(articleUrl(a)) + '" aria-label="Share on X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.3 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.5l4.4 5.9L18.9 2z"/></svg></a>' +
     '<a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(articleUrl(a)) + '" aria-label="Share on Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.7-1.6h1.5V4.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.7H7.8V14h2.7v8h3z"/></svg></a>' +
@@ -1657,6 +1774,7 @@ function viewArticle(id){
     '<div class="keypoints"><h3>Key points</h3><ul>' + a.keypoints.map(function(k){ return '<li>' + k + '</li>'; }).join("") + '</ul></div>' +
     '<figure><img fetchpriority="high" decoding="async" src="' + a.img + '" alt="' + esc(a.imgAlt) + '"><figcaption>' + esc(a.imgCaption) + ' (Our News)</figcaption></figure>' +
     '<div class="prose">' + a.body.map(function(p){ return '<p>' + p + '</p>'; }).join("") + '</div>' +
+    '<div class="author-box">' + (a.authorPhoto ? '<img src="' + esc(a.authorPhoto) + '" alt="' + esc(a.author) + '" loading="lazy" decoding="async">' : '<span style="width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;flex:none">' + esc(a.author.split(" ").map(function(w){ return w.charAt(0); }).join("").slice(0,2)) + '</span>') + '<div><div class="ab-name">' + esc(a.author) + '</div><div class="ab-role">' + esc(authorRole(a.author)) + ' · Our News</div><p>Reporting for Our News — verified, sourced and updated as this story develops. Follow the ' + esc(catName(a.cat)) + ' desk for the latest coverage.</p></div></div>' +
     '<div class="sourcebox"><strong>Sources &amp; attribution.</strong> This article was written by the Our News newsroom from verified reporting by: ' +
       a.sources.map(function(s){ return '<a href="' + s.url + '" target="_blank" rel="noopener">' + esc(s.name) + '</a>'; }).join(", ") +
       '. Facts are cross-checked against at least two reputable sources before publication; see our <a href="/editorial">Editorial Policy</a> and <a href="/corrections">Corrections Policy</a>.</div>' +
@@ -2074,6 +2192,8 @@ function render(keepScroll){
   setSeoMeta(seo);
   setActiveNav(route);
   bindNewsletter();
+  initHeroCarousel();
+  initArticleProgress();
   if(route.type === "admin") bindAdmin();
   /* Visitor beacon: one pageview per load / route change. Soft
      refreshes (keepScroll, e.g. after the backend stories arrive)
