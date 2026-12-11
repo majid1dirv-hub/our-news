@@ -704,6 +704,51 @@ a:active .nav-icon,button:active .nav-icon{transform:scale(.85)}
 .sr-all{display:block;text-align:center;padding:13px 10px;font-weight:800;color:var(--navy-3);border-top:1px solid var(--line);margin-top:6px}
 @media (prefers-color-scheme: dark){.sr-all{color:#9db9ec}}
 
+/* =====================================================================
+   HOME STORY ROWS — the homepage is a step-by-step stack of horizontal
+   scrollers, each row in its own form: big Trending cards, standard
+   section cards, compact Latest minis and numbered Editors' Picks.
+   Every row scrolls sideways with scroll-snap and peeks the next card,
+   on phone AND desktop (the older .grid.scroller only scrolled on
+   small screens). Desktop rows also get prev/next arrows in the head.
+   ===================================================================== */
+.hrow{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 14px;margin:0 -2px;scroll-snap-type:x mandatory;scroll-padding:0 2px;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;-ms-overflow-style:none}
+.hrow::-webkit-scrollbar{display:none}
+.hrow>*{scroll-snap-align:start;scroll-snap-stop:always;flex:none}
+/* Form 1 — big cards (Trending Now) */
+.hrow-lg>.card{flex-basis:min(520px,86%);max-width:520px;height:auto}
+.hrow-lg .card .thumb{aspect-ratio:16/9}
+.hrow-lg .card h3{font-size:1.3rem;line-height:1.27}
+.hrow-lg .card p{font-size:.94rem}
+/* Form 2 — standard cards (AI Spotlight, USA·Canada·UK, Editors' Picks) */
+.hrow-md>.card{flex-basis:min(300px,78%);max-width:300px;height:auto}
+/* Form 3 — compact minis (The Latest): small thumb left, headline right */
+.mini-card{display:flex;gap:12px;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px;flex-basis:min(330px,80%);max-width:330px}
+.mini-card>a{flex:none}
+.mini-card img{width:88px;height:100%;min-height:88px;object-fit:cover;border-radius:9px}
+.mini-card .mc-body{min-width:0;display:flex;flex-direction:column;gap:5px;flex:1}
+.mini-card h4{margin:0;font-size:.95rem;line-height:1.35;font-weight:800}
+.mini-card h4 a:hover{text-decoration:underline;color:var(--navy-3)}
+.mini-card .mc-cat{font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.mini-card .meta{margin-top:auto;font-size:.72rem}
+/* Form 4 — numbered Editors' Picks */
+.pick-num{position:absolute;top:10px;right:12px;z-index:2;font-size:2.1rem;font-weight:900;color:#fff;line-height:1;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+/* Row arrows in the section head (desktop / pointer screens) */
+.row-nav{display:none;gap:6px;margin-left:12px;align-items:center}
+@media (min-width:761px){.row-nav{display:inline-flex}}
+.row-nav button{width:34px;height:34px;min-height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:18px;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:background .18s ease,color .18s ease}
+.row-nav button:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ai-band .row-nav button{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff}
+.ai-band .row-nav button:hover{background:var(--red);border-color:var(--red)}
+@media (max-width:760px){
+  /* rows run edge-to-edge on phones, first card aligned with the text */
+  .hrow{margin:0 -16px;padding:4px 16px 12px;scroll-padding:0 16px}
+  .hrow-lg .card h3{font-size:1.14rem}
+  .hrow-lg .card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .mini-card{flex-basis:82%}
+}
+@media (prefers-reduced-motion:reduce){.hrow{scroll-behavior:auto}}
+
 </style>
 </head>
 <body>
@@ -1560,6 +1605,37 @@ function rankList(list){
 function sectionHead(title, linkSlug, linkText){
   return '<div class="section-head"><h2><span class="bar">|</span> ' + esc(title) + '</h2>' + (linkSlug ? '<a href="/section/' + linkSlug + '">' + esc(linkText || "View All") + ' \u2192</a>' : '') + '</div>';
 }
+/* Section head for a homepage scroll row: title, a View All link (any
+   href) and — on desktop — prev/next arrows wired by initHrows(). */
+function rowHead(title, href, linkText, rowId){
+  var h = '<div class="section-head"><h2><span class="bar">|</span> ' + esc(title) + '</h2>';
+  if(href) h += '<a href="' + href + '">' + esc(linkText || "View All") + ' \u2192</a>';
+  if(rowId) h += '<span class="row-nav"><button type="button" data-rowprev="' + rowId + '" aria-label="Scroll ' + esc(title) + ' back">\u2039</button><button type="button" data-rownext="' + rowId + '" aria-label="Scroll ' + esc(title) + ' forward">\u203A</button></span>';
+  return h + '</div>';
+}
+/* Compact mini card — the Latest row's form: small thumb, headline, time */
+function miniCardHTML(a){
+  return '<article class="mini-card"><a href="/news/' + a.id + '" aria-hidden="true" tabindex="-1"><img loading="lazy" decoding="async" src="' + a.img + '" alt=""></a>' +
+    '<div class="mc-body"><span class="mc-cat" style="color:' + catColor(a.cat) + '">' + esc(catName(a.cat)) + '</span>' +
+    '<h4><a href="/news/' + a.id + '">' + a.title + '</a></h4>' +
+    '<div class="meta"><span title="' + esc(a.dateLabel) + '">' + esc(relTime(a)) + '</span><span>By ' + esc(a.author) + '</span></div></div></article>';
+}
+/* Editors' Pick card — a standard card with a big rank number on the photo */
+function pickCardHTML(a, i){
+  return '<article class="card"><a class="thumb" href="/news/' + a.id + '"><img loading="lazy" decoding="async" src="' + a.img + '" alt="' + esc(a.imgAlt) + '"><span class="pick-num" aria-hidden="true">' + (i + 1) + '</span><span class="cat-tag" style="background:' + catColor(a.cat) + '">' + esc(catName(a.cat)) + '</span></a>' +
+    '<div class="body"><h3><a href="/news/' + a.id + '">' + a.title + '</a></h3><p>' + esc(a.excerpt).slice(0,140) + '\u2026</p>' + metaLine(a) + '<a class="read-btn" href="/news/' + a.id + '" aria-label="Read details: ' + esc(plain(a.title).slice(0,60)) + '">Read Details <span aria-hidden="true">→</span></a></div></article>';
+}
+/* Wire the desktop prev/next arrows of every homepage scroll row */
+function initHrows(){
+  document.querySelectorAll("[data-rowprev],[data-rownext]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var prevId = btn.getAttribute("data-rowprev");
+      var row = document.getElementById(prevId || btn.getAttribute("data-rownext"));
+      if(!row) return;
+      row.scrollBy({left: (prevId ? -1 : 1) * Math.round(row.clientWidth * 0.8), behavior: "smooth"});
+    });
+  });
+}
 /* The one professional category row shown at the top of section pages:
    every visible section that has stories, in a single swipeable row.
    Home is deliberately NOT part of this row. */
@@ -1651,10 +1727,11 @@ function bindNewsletter(){
 
 /* ================= Views ================= */
 function viewHome(){
-  /* Home is the showcase, not the archive: the lead story, the best and
-     most popular picks, AI highlights and a short latest list. Every
-     other story lives one tap away in Latest, AI News or Explore —
-     the three pathways sit directly under the hero. */
+  /* Home is the showcase, not the archive: a rotating hero, then a
+     step-by-step stack of horizontal story rows in different forms —
+     Trending (big cards), AI Spotlight, Most Popular, USA·Canada·UK,
+     Editors' Picks (numbered) and The Latest (compact minis). Every
+     other story lives one tap away in its section or in Explore. */
   var all = published().slice().sort(function(x,y){ return x.date < y.date ? 1 : -1; });
   if(!all.length) return '<div class="panel" style="margin-top:16px"><h3>No stories published yet</h3><p style="color:var(--ink-2)">The newsroom is preparing today\u2019s coverage \u2014 please check back shortly.</p></div>';
   var lead = null;
@@ -1682,22 +1759,54 @@ function viewHome(){
     '</div>' +
     (heroPool.length > 1 ? '<button type="button" class="hero-nav prev" id="heroPrev" aria-label="Previous story">‹</button><button type="button" class="hero-nav next" id="heroNext" aria-label="Next story">›</button><div class="hero-dots" id="heroDots" role="tablist" aria-label="Choose story">' + heroPool.map(function(_, i){ return '<button type="button" data-slide="' + i + '" class="' + (i===0 ? 'active' : '') + '" aria-label="Story ' + (i+1) + '"></button>'; }).join("") + '</div><span class="hero-counter" id="heroCounter">1 / ' + heroPool.length + '</span>' : '') +
     '</section>';
-  /* AI band — only when the AI section is visible and has stories */
-  if(catVisible("ai") && aiList.length){
-    h += '<section class="ai-band">' + sectionHead("AI Spotlight \u2014 the stories shaping the future", "ai", "All AI News") +
-      '<div class="grid c4 scroller">' + aiList.slice(0,4).map(function(a){ return cardHTML(a); }).join("") + '</div></section>';
+  /* The homepage below the hero is a step-by-step stack of horizontal
+     scroll rows — never just one. Each row has its own form: big
+     Trending cards, the AI band, standard country cards, numbered
+     Editors' Picks and compact Latest minis, with the Most Popular
+     split (list + ranked panel) as a vertical change of pace. */
+  var heroIds = {};
+  heroPool.forEach(function(a){ heroIds[a.id] = 1; });
+  var notHero = function(a){ return !heroIds[a.id]; };
+  /* Row 1 — Trending Now: BIG cards, hero stories excluded */
+  if(catVisible("trending")){
+    var trList = catArticles("trending").filter(notHero);
+    if(trList.length >= 2){
+      h += rowHead("Trending Now", "/section/trending", "View All", "rowTrending");
+      h += '<div class="hrow hrow-lg" id="rowTrending">' + trList.slice(0,8).map(function(a){ return cardHTML(a); }).join("") + '</div>';
+    }
   }
-  /* Most popular + trending panel */
+  /* Row 2 — AI Spotlight band: standard cards on the navy band */
+  if(catVisible("ai") && aiList.length){
+    h += '<section class="ai-band">' + rowHead("AI Spotlight \u2014 the stories shaping the future", "/section/ai", "All AI News", "rowAI") +
+      '<div class="hrow hrow-md" id="rowAI">' + aiList.slice(0,8).map(function(a){ return cardHTML(a); }).join("") + '</div></section>';
+  }
+  /* Most popular + trending panel — the vertical form between rows */
   h += sectionHead("Most Popular", "trending", "Trending Now");
   h += '<div class="split"><div class="grid c2 stack">' + popular.slice(0,4).map(function(a){ return cardHTML(a); }).join("") + '</div>' + trendingPanel() + '</div>';
-  /* Trending row */
-  if(catVisible("trending")){
-    var trList = catArticles("trending");
-    if(trList.length) h += sectionHead("Trending Now", "trending") + '<div class="grid c4 scroller">' + trList.slice(0,4).map(function(a){ return cardHTML(a); }).join("") + '</div>';
+  /* Row 3 — USA, Canada & UK: standard cards, the three country desks
+     pooled and de-duplicated, newest first */
+  var west = [], westSeen = {};
+  ["usa", "canada", "uk"].forEach(function(slug){
+    if(!catVisible(slug)) return;
+    catArticles(slug).forEach(function(a){ if(!westSeen[a.id]){ westSeen[a.id] = 1; west.push(a); } });
+  });
+  west.sort(function(x, y){ return x.date < y.date ? 1 : (x.date > y.date ? -1 : y.trend - x.trend); });
+  if(west.length >= 3){
+    h += rowHead("From the USA, Canada & the UK", "/categories", "Explore Countries", "rowWest");
+    h += '<div class="hrow hrow-md" id="rowWest">' + west.slice(0,8).map(function(a){ return cardHTML(a); }).join("") + '</div>';
   }
-  /* Short latest list — the full stream is one tap away on Latest */
-  h += sectionHead("The Latest", "latest", "All Latest News");
-  h += '<div class="panel">' + all.slice(0,5).map(rowHTML).join("") + '</div>';
+  /* Row 4 — Editors' Picks: numbered cards, featured stories first */
+  var picks = published().filter(function(a){ return a.featured; }).filter(notHero)
+    .concat(published().filter(function(a){ return !a.featured; }).filter(notHero).sort(function(x, y){ return y.trend - x.trend; }));
+  var pickSeen = {}, pickList = [];
+  picks.forEach(function(a){ if(!pickSeen[a.id]){ pickSeen[a.id] = 1; pickList.push(a); } });
+  if(pickList.length >= 3){
+    h += rowHead("Editors\u2019 Picks", "", "", "rowPicks");
+    h += '<div class="hrow hrow-md" id="rowPicks">' + pickList.slice(0,6).map(function(a, i){ return pickCardHTML(a, i); }).join("") + '</div>';
+  }
+  /* Row 5 — The Latest: compact mini cards, newest first */
+  h += rowHead("The Latest", "/section/latest", "All Latest News", "rowLatest");
+  h += '<div class="hrow" id="rowLatest">' + all.slice(0,8).map(function(a){ return miniCardHTML(a); }).join("") + '</div>';
   /* Explore band — every section, one row, straight into Explore */
   h += '<div class="section-head"><h2><span class="bar">|</span> Explore News From Every Country</h2><a href="/categories">Open Explore \u2192</a></div>';
   h += chipRowHTML("");
@@ -2193,6 +2302,7 @@ function render(keepScroll){
   setActiveNav(route);
   bindNewsletter();
   initHeroCarousel();
+  initHrows();
   initArticleProgress();
   if(route.type === "admin") bindAdmin();
   /* Visitor beacon: one pageview per load / route change. Soft
