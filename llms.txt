@@ -1,0 +1,21 @@
+# Our News
+
+> Our News is an international news website for readers in the USA, Canada and the UK, with a lead focus on artificial intelligence, plus trending world, business and sports stories explained clearly.
+
+## Main pages
+
+- [Homepage](https://ournews.pages.dev/): Latest headlines, trending stories and editors' picks.
+- [Sitemap](https://ournews.pages.dev/sitemap.xml): Full list of published articles.
+- [RSS feed](https://ournews.pages.dev/feed.xml): Latest articles in RSS format.
+- [News sitemap](https://ournews.pages.dev/news-sitemap.xml): Recent articles for news crawlers.
+
+## Latest articles
+
+- [ChatGPT Gets GPT-6.3 Astra: It Can Work for a Day on One Task — but Watch the Bill](https://ournews.pages.dev/news/chatgpt-gpt-6-3-astra-persistent-mode-price)
+- [Principal Financial 401(k) Outage: Is Your Money Safe, and What Should You Do Now?](https://ournews.pages.dev/news/principal-financial-401k-outage-what-to-do)
+- [Anthony Joshua Beats Tyson Fury on Points in Cardiff to Become Three-Time World Champion](https://ournews.pages.dev/news/anthony-joshua-beats-tyson-fury-majority-decision-cardiff)
+- [Anthropic Raised Its AI Risk Rating to 'Uncertain' — What It Means for Claude Users](https://ournews.pages.dev/news/anthropic-model-7-risk-uncertain-claude-users)
+- [Milwaukee Islamic Dawah Center Shooting: What We Know and What Is Still Unconfirmed](https://ournews.pages.dev/news/milwaukee-islamic-dawah-center-shooting-what-we-know)
+- [AI-Involved Cyberattacks Hit Unemployment Systems in at Least 17 States, Officials Say](https://ournews.pages.dev/news/ai-cyberattack-unemployment-systems-17-states)
+- [TIME Person of the Year 2026: Dario Amodei, the Anthropic Chief Warning About the AI He Is Building](https://ournews.pages.dev/news/time-person-of-the-year-2026-dario-amodei)
+- [Why Did Stocks Fall? Dow Drops 1,586 Points as AI Data Centre Debt Fears Meet Sticky Inflation](https://ournews.pages.dev/news/why-did-stocks-fall-ai-data-center-debt-nscale)
