@@ -1,0 +1,4 @@
+/*
+  Cache-Control: public, max-age=3600
+/news/*
+  Cache-Control: public, max-age=3600

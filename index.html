@@ -36,7 +36,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preconnect" href="https://images.unsplash.com" />
 <link rel="preconnect" href="https://gtaqnajuueosfgqpanoh.supabase.co" crossorigin />
-<link rel="dns-prefetch" href="https://gtaqnajuueosfgqpanoh.supabase.co" />
+<!-- LCP: preload the hero image (first/top story photo, sized for mobile first) so the browser discovers and fetches it immediately, ahead of JS-rendered content -->
+<link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=800&amp;q=70" imagesrcset="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=480&amp;q=70 480w, https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w, https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w" imagesizes="100vw" />
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
 <noscript><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" /></noscript>
 <script type="application/ld+json">
@@ -49,7 +50,7 @@
 :root{
   --navy:#0a2a5e; --navy-2:#071e45; --navy-3:#123a7d;
   --red:#d92323; --red-dark:#b91c1c;
-  --ink:#131a26; --ink-2:#3d4757; --muted:#68738a;
+  --ink:#131a26; --ink-2:#3d4757; --muted:#4f5d78;
   --paper:#ffffff; --bg:#f4f6fa; --card:#ffffff;
   --line:#dde3ee; --chip:#eef1f8;
   --gold:#f5b301;
@@ -80,10 +81,10 @@ button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]
 .topstrip{background:var(--navy-2);color:#c9d6f2;font-size:.78rem}
 .topstrip .wrap{display:flex;align-items:center;gap:14px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}
 .topstrip .spacer{flex:1}
-.topstrip a{color:#c9d6f2;padding:4px 2px}
+.topstrip a{color:#c9d6f2;padding:7px 4px}
 .topstrip a:hover{color:#fff}
 .socials{display:inline-flex;gap:4px;align-items:center}
-.socials a{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px}
+.socials a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px}
 .socials a:hover{background:rgba(255,255,255,.12)}
 .socials svg{width:16px;height:16px;fill:#dbe6fb}
 
@@ -147,7 +148,7 @@ main{padding:22px 0 40px}
 :root[data-theme="dark"] .section-head a{color:#9db9ec}
 @media (prefers-color-scheme: dark){.section-head a{color:#9db9ec}.section-head{border-bottom-color:#33507f}}
 .chiprow{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:4px 0 6px}
-.chiprow a{flex:none;background:var(--card);border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-size:.87rem;font-weight:600;min-height:2.25rem;display:inline-flex;align-items:center}
+.chiprow a{flex:none;background:var(--card);border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-size:.87rem;font-weight:600;min-height:2.5rem;display:inline-flex;align-items:center}
 .chiprow a.active{background:var(--navy);color:#fff;border-color:var(--navy)}
 .chiprow a.ai{border-color:var(--red);color:var(--red);font-weight:800}
 .chiprow a.ai.active{background:var(--red);color:#fff}
@@ -208,17 +209,17 @@ main{padding:22px 0 40px}
 .rank-list .num{font-size:1.5rem;font-weight:900;color:var(--red);min-width:30px;line-height:1}
 .rank-list .num::before{content:counter(rank)}
 .hero-main .meta{color:#c9d6f2}
-.rank-list h4{margin:0 0 4px;font-size:.98rem;line-height:1.35}
-.rank-list h4 a:hover{text-decoration:underline}
+.rank-list h3,.rank-list h4{margin:0 0 4px;font-size:.98rem;line-height:1.35;font-weight:700}
+.rank-list h3 a:hover,.rank-list h4 a:hover{text-decoration:underline}
 .rank-list .meta{margin:0}
 .split{display:grid;grid-template-columns:2fr 1fr;gap:26px;align-items:start}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
-.panel h3{margin:0 0 6px;font-size:1.05rem;font-weight:800}
+.panel h3,.panel h2{margin:0 0 6px;font-size:1.05rem;font-weight:800}
 .row-item{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
 .row-item:last-child{border-bottom:0}
 .row-item img{width:112px;height:76px;object-fit:cover;border-radius:8px;flex:none}
-.row-item h4{margin:0 0 4px;font-size:.97rem;line-height:1.35}
-.row-item h4 a:hover{text-decoration:underline}
+.row-item h3,.row-item h4{margin:0 0 4px;font-size:.97rem;line-height:1.35}
+.row-item h3 a:hover,.row-item h4 a:hover{text-decoration:underline}
 
 /* Article page */
 .crumbs{font-size:.82rem;color:var(--muted);font-weight:600;margin-bottom:12px}
@@ -229,10 +230,10 @@ main{padding:22px 0 40px}
 .byline{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:18px 0;font-size:.86rem;color:var(--ink-2)}
 .byline .who{font-weight:800;color:var(--ink)}
 .sharebar{display:flex;gap:8px;margin-left:auto}
-.sharebar a{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.sharebar a{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center}
 .sharebar a svg{width:16px;height:16px;fill:#fff}
 .sharebar a.x{background:#000}.sharebar a.fb{background:#1877f2}.sharebar a.wa{background:#25d366}.sharebar a.in{background:#0a66c2}
-.sharebar button{width:38px;height:38px;border-radius:50%;background:var(--ink-2);color:#fff;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.sharebar button{width:44px;height:44px;border-radius:50%;background:var(--ink-2);color:#fff;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .sharebar button svg{width:16px;height:16px;fill:#fff}
 .sharebar button:hover{background:var(--navy)}
 .article figure{margin:20px 0}
@@ -241,12 +242,12 @@ main{padding:22px 0 40px}
 .article .prose p{font-family:"Source Serif 4",Georgia,serif;font-size:1.09rem;line-height:1.78;margin:0 0 18px}
 .article .prose h2{font-family:"Libre Franklin",sans-serif;font-size:1.3rem;margin:26px 0 10px}
 .keypoints{background:var(--chip);border-radius:var(--radius);padding:16px 18px;margin:20px 0}
-.keypoints h3{margin:0 0 8px;font-size:.95rem;text-transform:uppercase;letter-spacing:.06em}
+.keypoints h2{margin:0 0 8px;font-size:.95rem;text-transform:uppercase;letter-spacing:.06em;font-family:"Libre Franklin",sans-serif}
 .keypoints ul{margin:0;padding-left:18px;line-height:1.65;font-size:.95rem}
 .sourcebox{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;font-size:.88rem;color:var(--ink-2);margin:22px 0;background:var(--card)}
 .sourcebox a{color:var(--navy-3);font-weight:700;text-decoration:underline}
 .tagrow{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-.tagrow a{background:var(--chip);border:1px solid var(--line);padding:7px 13px;border-radius:999px;font-size:.8rem;font-weight:600}
+.tagrow a{background:var(--chip);border:1px solid var(--line);padding:7px 13px;border-radius:999px;font-size:.8rem;font-weight:600;display:inline-flex;align-items:center;min-height:40px}
 
 /* Static pages */
 .page h1{font-size:2rem;font-weight:900;margin:6px 0 14px}
@@ -261,7 +262,7 @@ form textarea{min-height:110px;resize:vertical}
 .btn:hover{background:var(--navy-3)}
 .btn.red{background:var(--red)}.btn.red:hover{background:var(--red-dark)}
 .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.btn.small{min-height:2.25rem;padding:0 13px;font-size:.83rem}
+.btn.small{min-height:2.5rem;padding:0 13px;font-size:.83rem}
 .notice{background:#eaf3ff;border:1px solid #bcd6ff;color:#0a2a5e;border-radius:10px;padding:12px 14px;font-size:.9rem;margin:14px 0}
 @media (prefers-color-scheme: dark){.notice{background:#12294d;color:#cfe1ff;border-color:#2c4a7d}}
 
@@ -277,7 +278,7 @@ form textarea{min-height:110px;resize:vertical}
 /* Footer */
 footer{background:var(--navy-2);color:#c9d6f2;margin-top:44px}
 footer .cols{display:grid;grid-template-columns:1.5fr 1.4fr 1fr;gap:30px;padding:28px 0 2px}
-footer h4{color:#fff;margin:0 0 10px;font-size:.92rem;letter-spacing:.04em;text-transform:uppercase}
+footer .f-head{color:#fff;margin:0 0 10px;font-size:.92rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 footer ul{list-style:none;margin:0;padding:0;line-height:1.95}
 footer ul.twocol{columns:2;column-gap:24px}
 footer ul.twocol li{break-inside:avoid}
@@ -319,7 +320,7 @@ table.tbl td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align
 .pill.pub{background:#dcf5e3;color:#11652c}.pill.draft{background:#fff3cd;color:#7a5b00}.pill.rev{background:#fde2e2;color:#8f1d1d}.pill.sched{background:#e2e8ff;color:#2b3a8f}
 .mini{font-size:.8rem;color:var(--muted)}
 .admin-actions{display:flex;gap:6px;flex-wrap:wrap}
-.admin-actions button{min-height:2.1rem}
+.admin-actions button{min-height:2.5rem}
 
 /* 404 */
 .notfound{text-align:center;padding:50px 0}
@@ -470,7 +471,7 @@ header{display:contents}               /* lets the nav bar stay sticky for the w
 
   .row-item{gap:12px;padding:12px 0}
   .row-item img{width:96px;height:70px}
-  .row-item h4{font-size:.92rem}
+  .row-item h3,.row-item h4{font-size:.92rem}
   .meta{font-size:.72rem;gap:4px 10px}
 
   /* article */
@@ -656,9 +657,11 @@ a:active .nav-icon,button:active .nav-icon{transform:scale(.85)}
 .hero-nav:hover{background:rgba(7,30,69,.85)}
 .hero-nav.prev{left:14px}.hero-nav.next{right:14px}
 .hero-dots{position:absolute;left:28px;bottom:18px;display:flex;gap:8px;z-index:3}
-.hero-dots button{width:28px;height:4px;border-radius:999px;border:0;background:rgba(255,255,255,.38);padding:0;cursor:pointer;min-height:0;transition:all .25s ease}
-.hero-dots button.active{background:#fff;width:42px}
-.hero-counter{position:absolute;right:18px;bottom:16px;background:rgba(0,0,0,.45);color:#fff;font-size:.72rem;font-weight:700;padding:5px 9px;border-radius:999px;letter-spacing:.06em;z-index:3;backdrop-filter:blur(4px)}
+.hero-dots button{width:28px;height:24px;min-height:24px;border:0;background:transparent;padding:0;cursor:pointer;position:relative}
+.hero-dots button::after{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:999px;background:rgba(255,255,255,.42);transition:background .25s ease}
+.hero-dots button.active{width:42px}
+.hero-dots button.active::after{background:#fff}
+.hero-counter{position:absolute;right:18px;bottom:16px;background:rgba(0,0,0,.64);color:#fff;font-size:.72rem;font-weight:700;padding:5px 9px;border-radius:999px;letter-spacing:.06em;z-index:3;backdrop-filter:blur(4px)}
 .hero-read{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--red);color:#fff;font-weight:800;font-size:.88rem;padding:11px 18px;border-radius:999px}
 .hero-read:hover{background:var(--red-dark)}
 @media(max-width:760px){
@@ -727,8 +730,8 @@ a:active .nav-icon,button:active .nav-icon{transform:scale(.85)}
 .mini-card>a{flex:none}
 .mini-card img{width:88px;height:100%;min-height:88px;object-fit:cover;border-radius:9px}
 .mini-card .mc-body{min-width:0;display:flex;flex-direction:column;gap:5px;flex:1}
-.mini-card h4{margin:0;font-size:.95rem;line-height:1.35;font-weight:800}
-.mini-card h4 a:hover{text-decoration:underline;color:var(--navy-3)}
+.mini-card h3{margin:0;font-size:.95rem;line-height:1.35;font-weight:800}
+.mini-card h3 a:hover{text-decoration:underline;color:var(--navy-3)}
 .mini-card .mc-cat{font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .mini-card .meta{margin-top:auto;font-size:.72rem}
 /* Form 4 — numbered Editors' Picks */
@@ -736,7 +739,7 @@ a:active .nav-icon,button:active .nav-icon{transform:scale(.85)}
 /* Row arrows in the section head (desktop / pointer screens) */
 .row-nav{display:none;gap:6px;margin-left:12px;align-items:center}
 @media (min-width:761px){.row-nav{display:inline-flex}}
-.row-nav button{width:34px;height:34px;min-height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:18px;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:background .18s ease,color .18s ease}
+.row-nav button{width:40px;height:40px;min-height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:18px;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:background .18s ease,color .18s ease}
 .row-nav button:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
 .ai-band .row-nav button{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff}
 .ai-band .row-nav button:hover{background:var(--red);border-color:var(--red)}
@@ -771,7 +774,7 @@ a:active .nav-icon,button:active .nav-icon{transform:scale(.85)}
   <div class="masthead">
     <div class="wrap">
       <a class="brand" href="/" aria-label="Our News home">
-        <img class="mark" src="https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png" alt="Our News logo" />
+        <img class="mark" src="https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png" alt="Our News logo" width="54" height="54" decoding="async" fetchpriority="low" />
         <span class="wordmark">
           <span class="name">Our <em>News</em></span>
           <span class="tag" style="display:block">Trusted News, Always</span>
@@ -812,7 +815,7 @@ a:active .nav-icon,button:active .nav-icon{transform:scale(.85)}
     <div class="cols">
       <div>
         <div class="brandline">
-          <img src="https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png" alt="Our News logo" loading="lazy" decoding="async" />
+          <img src="https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png" alt="Our News logo" width="44" height="44" loading="lazy" decoding="async" />
           <span class="name">Our <em>News</em></span>
           <span class="socials" aria-label="Follow Our News on social media" style="margin-left:auto">
             <a href="https://x.com/" target="_blank" rel="noopener" title="Our News on X — official account launching soon" aria-label="Our News on X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.3 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.5l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z"/></svg></a>
@@ -821,11 +824,11 @@ a:active .nav-icon,button:active .nav-icon{transform:scale(.85)}
         <p class="small" style="margin-top:10px">Trusted News, Always — AI-led international news for readers in the USA, Canada and the UK.</p>
       </div>
       <div>
-        <h4>Sections</h4>
+        <p class="f-head">Sections</p>
         <ul id="footSections" class="twocol"></ul>
       </div>
       <div>
-        <h4>Company</h4>
+        <p class="f-head">Company</p>
         <ul>
           <li><a href="/about">About Us</a></li>
           <li><a href="/contact">Contact Us</a></li>
@@ -951,7 +954,7 @@ var ARTICLES = [
   title:"How artificial intelligence is changing the everyday workplace",
   excerpt:"From drafting emails to analysing spreadsheets, AI assistants are quietly becoming part of the working day. This sample explainer shows how Our News will present its lead AI coverage \u2014 clear structure, key points up front, and sources on the page.",
   author:"Emma Clarke", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
-  img:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80", imgAlt:"Data centre servers representing artificial intelligence infrastructure",
+  img:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=70", imgAlt:"Data centre servers representing artificial intelligence infrastructure",
   imgCaption:"Data centre cabling behind the AI services covered by our lead desk. Photo: Taylor Vick / Unsplash.",
   status:"Confirmed", featured:true, trend:95,
   tags:["Artificial Intelligence","Workplace","Explainers"],
@@ -967,7 +970,7 @@ var ARTICLES = [
   title:"How a bill becomes law in Washington, explained simply",
   excerpt:"Committees, floor votes, conference reports and a presidential signature \u2014 the journey of American legislation, step by step. A sample explainer from the politics desk.",
   author:"James Whitfield", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
-  img:"https://images.unsplash.com/photo-1594581979864-36977b15d0dc?auto=format&fit=crop&w=1200&q=80", imgAlt:"The United States Capitol building in Washington",
+  img:"https://images.unsplash.com/photo-1594581979864-36977b15d0dc?auto=format&fit=crop&w=800&q=70", imgAlt:"The United States Capitol building in Washington",
   imgCaption:"The US Capitol at golden hour, home of the Senate and the House of Representatives. Photo: Andy Feliciotti / Unsplash.",
   status:"Confirmed", featured:true, trend:82,
   tags:["US Congress","Explainers","Politics"],
@@ -983,7 +986,7 @@ var ARTICLES = [
   title:"The story of Big Ben: how London\u2019s great clock became a global icon",
   excerpt:"Strictly speaking, Big Ben is the bell, not the tower. A short sample feature on the name the whole world uses for the Elizabeth Tower at Westminster.",
   author:"Sarah Mitchell", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
-  img:"https://images.unsplash.com/photo-1486299267070-83823f5448dd?auto=format&fit=crop&w=1200&q=80", imgAlt:"The Palace of Westminster and Big Ben in London",
+  img:"https://images.unsplash.com/photo-1486299267070-83823f5448dd?auto=format&fit=crop&w=800&q=70", imgAlt:"The Palace of Westminster and Big Ben in London",
   imgCaption:"Big Ben and the Elizabeth Tower at the Palace of Westminster. Photo: Marcin Nowak / Unsplash.",
   status:"Confirmed", featured:true, trend:78,
   tags:["London","History","Features"],
@@ -999,7 +1002,7 @@ var ARTICLES = [
   title:"Toronto in winter: a local\u2019s guide to enjoying the cold",
   excerpt:"Skating trails, underground walkways and the case for embracing the season \u2014 a sample lifestyle feature from the Canada desk.",
   author:"Daniel Roy", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
-  img:"https://images.unsplash.com/photo-1507992781348-310259076fe0?auto=format&fit=crop&w=1200&q=80", imgAlt:"Toronto skyline and the CN Tower at twilight",
+  img:"https://images.unsplash.com/photo-1507992781348-310259076fe0?auto=format&fit=crop&w=800&q=70", imgAlt:"Toronto skyline and the CN Tower at twilight",
   imgCaption:"Toronto\u2019s skyline and the CN Tower across the harbour at golden hour. Photo: Berkay Gumustekin / Unsplash.",
   status:"Confirmed", featured:false, trend:70,
   tags:["Toronto","Winter","Lifestyle"],
@@ -1015,7 +1018,7 @@ var ARTICLES = [
   title:"What the FTSE 100 actually is \u2014 and why it matters to your pension",
   excerpt:"It is quoted on every news bulletin, but what does the FTSE 100 measure, and why does its rise and fall reach into ordinary savings? A sample business explainer.",
   author:"Priya Shah", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
-  img:"https://images.unsplash.com/photo-1768586429849-b35799b5cb2d?auto=format&fit=crop&w=1200&q=80", imgAlt:"The City of London financial district at dusk",
+  img:"https://images.unsplash.com/photo-1768586429849-b35799b5cb2d?auto=format&fit=crop&w=800&q=70", imgAlt:"The City of London financial district at dusk",
   imgCaption:"City of London skyscrapers, home of the London Stock Exchange. Photo: Daniel H\u00f6he / Unsplash.",
   status:"Confirmed", featured:false, trend:74,
   tags:["FTSE 100","Investing","Explainers"],
@@ -1031,7 +1034,7 @@ var ARTICLES = [
   title:"Premier League basics: how the title race, Europe and relegation are decided",
   excerpt:"Thirty-eight games, three points for a win, and everything from the championship to the drop settled by May. A sample guide to England\u2019s top flight.",
   author:"Tom Becker", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
-  img:"https://images.unsplash.com/photo-1629217855633-79a6925d6c47?auto=format&fit=crop&w=1200&q=80", imgAlt:"Football supporters celebrating in a packed stadium",
+  img:"https://images.unsplash.com/photo-1629217855633-79a6925d6c47?auto=format&fit=crop&w=800&q=70", imgAlt:"Football supporters celebrating in a packed stadium",
   imgCaption:"Supporters watching football in a packed stadium on matchday. Photo: Krzysztof Dubiel / Unsplash.",
   status:"Confirmed", featured:false, trend:72,
   tags:["Premier League","Football","Explainers"],
@@ -1047,7 +1050,7 @@ var ARTICLES = [
   title:"How time zones were invented: the day the world set its clocks",
   excerpt:"Railways, telegraphs and one very confusing afternoon in 1883 \u2014 how standard time replaced thousands of local times. A sample feature from the world desk.",
   author:"Our News Wire", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
-  img:"https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1200&q=80", imgAlt:"Lower Manhattan at dusk, New York City",
+  img:"https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=800&q=70", imgAlt:"Lower Manhattan at dusk, New York City",
   imgCaption:"Manhattan at night \u2014 New York, five hours behind London on the clock the world agreed in the 1880s. Photo: Jonathan Roger / Unsplash.",
   status:"Confirmed", featured:false, trend:64,
   tags:["History","Science","World"],
@@ -1063,7 +1066,7 @@ var ARTICLES = [
   title:"Sleep, screens and the science of a better night\u2019s rest",
   excerpt:"What researchers actually know about blue light, routines and the last hour before bed. A sample health feature \u2014 no miracle cures, just the evidence.",
   author:"Sarah Mitchell", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
-  img:"https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=1200&q=80", imgAlt:"A doctor reviewing results with a patient in a hospital",
+  img:"https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=800&q=70", imgAlt:"A doctor reviewing results with a patient in a hospital",
   imgCaption:"A doctor talking with a patient \u2014 health coverage on Our News separates evidence from hype. Photo: National Cancer Institute / Unsplash.",
   status:"Confirmed", featured:false, trend:60,
   tags:["Sleep","Health","Science"],
@@ -1079,7 +1082,7 @@ var ARTICLES = [
   title:"What is a large language model? The technology behind the chatbots, in plain English",
   excerpt:"They power the chatbots millions of people now use every day, yet few can say how they actually work. A sample explainer on tokens, training and prediction.",
   author:"Emma Clarke", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
-  img:"https://images.unsplash.com/photo-1506399558188-acca6f8cbf41?auto=format&fit=crop&w=1200&q=80", imgAlt:"Rows of server racks in a data centre",
+  img:"https://images.unsplash.com/photo-1506399558188-acca6f8cbf41?auto=format&fit=crop&w=800&q=70", imgAlt:"Rows of server racks in a data centre",
   imgCaption:"Rows of server racks in a data centre \u2014 the AI desk\u2019s explainers favour clarity over hype. Photo: imgix / Unsplash.",
   status:"Confirmed", featured:false, trend:68,
   tags:["Large Language Models","Chatbots","Explainers"],
@@ -1095,7 +1098,7 @@ var ARTICLES = [
   title:"AI in the classroom: how schools are adapting to the chatbot era",
   excerpt:"Bans gave way to guidelines, and guidelines are giving way to new kinds of homework. A sample education feature on teaching when answers are one prompt away.",
   author:"Daniel Roy", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
-  img:"https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80", imgAlt:"Students in a classroom with their teacher presenting a lesson",
+  img:"https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=70", imgAlt:"Students in a classroom with their teacher presenting a lesson",
   imgCaption:"A classroom lesson in progress \u2014 education coverage focuses on what changes for students and teachers. Photo: Quilia / Unsplash.",
   status:"Confirmed", featured:false, trend:58,
   tags:["Education","Schools","Artificial Intelligence"],
@@ -1122,21 +1125,21 @@ var SB_CAT_ALIAS = {sport:"sports"};
    never from a file bundled into the HTML, so the page stays light.
    Stories published from the admin panel use their own hero_image_url;
    these are the per-section fallbacks when a story has no image yet. */
-var IMG_AI = "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80";
-var IMG_SERVERS = "https://images.unsplash.com/photo-1506399558188-acca6f8cbf41?auto=format&fit=crop&w=1200&q=80";
-var IMG_CAPITOL = "https://images.unsplash.com/photo-1594581979864-36977b15d0dc?auto=format&fit=crop&w=1200&q=80";
-var IMG_WHITEHOUSE = "https://images.unsplash.com/photo-1485394595691-5411947d63a4?auto=format&fit=crop&w=1200&q=80";
-var IMG_WESTMINSTER = "https://images.unsplash.com/photo-1486299267070-83823f5448dd?auto=format&fit=crop&w=1200&q=80";
-var IMG_LONDON = "https://images.unsplash.com/photo-1768586429849-b35799b5cb2d?auto=format&fit=crop&w=1200&q=80";
-var IMG_TORONTO = "https://images.unsplash.com/photo-1507992781348-310259076fe0?auto=format&fit=crop&w=1200&q=80";
-var IMG_OTTAWA = "https://images.unsplash.com/photo-1613059488547-0fc691db5231?auto=format&fit=crop&w=1200&q=80";
-var IMG_NYC = "https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1200&q=80";
-var IMG_STADIUM = "https://images.unsplash.com/photo-1629217855633-79a6925d6c47?auto=format&fit=crop&w=1200&q=80";
-var IMG_HEALTH = "https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=1200&q=80";
-var IMG_CLASSROOM = "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80";
-var IMG_PAKISTAN = "https://images.unsplash.com/photo-1608020932658-d0e19a69580b?auto=format&fit=crop&w=1200&q=80";
-var IMG_CHINA = "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=1200&q=80";
-var IMG_CONCERT = "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=1200&q=80";
+var IMG_AI = "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=70";
+var IMG_SERVERS = "https://images.unsplash.com/photo-1506399558188-acca6f8cbf41?auto=format&fit=crop&w=800&q=70";
+var IMG_CAPITOL = "https://images.unsplash.com/photo-1594581979864-36977b15d0dc?auto=format&fit=crop&w=800&q=70";
+var IMG_WHITEHOUSE = "https://images.unsplash.com/photo-1485394595691-5411947d63a4?auto=format&fit=crop&w=800&q=70";
+var IMG_WESTMINSTER = "https://images.unsplash.com/photo-1486299267070-83823f5448dd?auto=format&fit=crop&w=800&q=70";
+var IMG_LONDON = "https://images.unsplash.com/photo-1768586429849-b35799b5cb2d?auto=format&fit=crop&w=800&q=70";
+var IMG_TORONTO = "https://images.unsplash.com/photo-1507992781348-310259076fe0?auto=format&fit=crop&w=800&q=70";
+var IMG_OTTAWA = "https://images.unsplash.com/photo-1613059488547-0fc691db5231?auto=format&fit=crop&w=800&q=70";
+var IMG_NYC = "https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=800&q=70";
+var IMG_STADIUM = "https://images.unsplash.com/photo-1629217855633-79a6925d6c47?auto=format&fit=crop&w=800&q=70";
+var IMG_HEALTH = "https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=800&q=70";
+var IMG_CLASSROOM = "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=70";
+var IMG_PAKISTAN = "https://images.unsplash.com/photo-1608020932658-d0e19a69580b?auto=format&fit=crop&w=800&q=70";
+var IMG_CHINA = "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=800&q=70";
+var IMG_CONCERT = "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800&q=70";
 var SB_CAT_IMG = {ai:IMG_AI, usa:IMG_CAPITOL, canada:IMG_TORONTO, uk:IMG_WESTMINSTER, china:IMG_CHINA, politics:IMG_WHITEHOUSE, business:IMG_LONDON, sports:IMG_STADIUM, health:IMG_HEALTH, world:IMG_NYC, technology:IMG_AI, science:IMG_SERVERS, education:IMG_CLASSROOM, entertainment:IMG_CONCERT, lifestyle:IMG_TORONTO, travel:IMG_WESTMINSTER, pakistan:IMG_PAKISTAN};
 
 function sbNormSlug(s){ s = String(s || "").toLowerCase(); return SB_CAT_ALIAS[s] || s; }
@@ -1437,6 +1440,25 @@ function catHasStories(slug){
   return catArticles(slug).length > 0;
 }
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+/* Responsive image sizing — hosted Unsplash photos are requested at the
+   size they are actually displayed at (hero 800w, cards 480w, thumbs 320w,
+   quality 70, auto=format) instead of one 1200w file for everything.
+   Non-Unsplash URLs (e.g. Supabase-hosted story photos) pass through
+   untouched. This is the main payload/LCP saving on the page. */
+function sizedImg(url, w){
+  if(!url || typeof url !== "string" || url.indexOf("images.unsplash.com") < 0) return url;
+  var out = url;
+  if(/[?&]w=\d+/.test(out)) out = out.replace(/([?&]w=)\d+/, "$1" + w);
+  else out += (out.indexOf("?") >= 0 ? "&" : "?") + "w=" + w;
+  if(/[?&]q=\d+/.test(out)) out = out.replace(/([?&]q=)\d+/, "$170");
+  else out += "&q=70";
+  if(out.indexOf("auto=format") < 0) out += "&auto=format";
+  return out;
+}
+function srcsetImg(url){
+  if(!url || typeof url !== "string" || url.indexOf("images.unsplash.com") < 0) return "";
+  return sizedImg(url, 480) + " 480w, " + sizedImg(url, 800) + " 800w, " + sizedImg(url, 1200) + " 1200w";
+}
 function toast(msg){
   var t = document.getElementById("toast");
   t.textContent = msg; t.className = "toast show";
@@ -1484,9 +1506,9 @@ function relTime(a){
    used on the category badge of every card, hero and article. */
 var CAT_COLORS = {
   ai:"#7c3aed", usa:"#1d4ed8", canada:"#dc2626", uk:"#0a2a5e", china:"#be123c",
-  world:"#0e7490", pakistan:"#15803d", politics:"#57534e", business:"#b45309",
-  technology:"#0369a1", sports:"#65a30d", entertainment:"#db2777", health:"#0d9488",
-  lifestyle:"#ea580c", science:"#4f46e5", education:"#9333ea", travel:"#0f766e",
+  world:"#0e7490", pakistan:"#15803d", politics:"#57534e", business:"#92400e",
+  technology:"#0369a1", sports:"#4d7c0f", entertainment:"#db2777", health:"#0f766e",
+  lifestyle:"#c2410c", science:"#4f46e5", education:"#9333ea", travel:"#0f766e",
   trending:"#d92323", latest:"#0a2a5e"
 };
 function catColor(slug){ return CAT_COLORS[slug] || "#d92323"; }
@@ -1591,15 +1613,15 @@ function metaLine(a){
     (a.status==="Developing" ? '<span class="status-tag dev">Developing</span>' : (a.status==="Reported" ? '<span class="status-tag">Reported</span>' : '')) + '</div>';
 }
 function cardHTML(a, navy){
-  return '<article class="card"><a class="thumb" href="/news/' + a.id + '"><img loading="lazy" decoding="async" src="' + a.img + '" alt="' + esc(a.imgAlt) + '"><span class="cat-tag" style="background:' + catColor(a.cat) + '">' + esc(catName(a.cat)) + '</span></a>' +
+  return '<article class="card"><a class="thumb" href="/news/' + a.id + '"><img loading="lazy" decoding="async" width="480" height="300" src="' + sizedImg(a.img, 480) + '" srcset="' + srcsetImg(a.img) + '" sizes="(max-width:760px) 78vw, 380px" alt="' + esc(a.imgAlt) + '"><span class="cat-tag" style="background:' + catColor(a.cat) + '">' + esc(catName(a.cat)) + '</span></a>' +
     '<div class="body"><h3><a href="/news/' + a.id + '">' + a.title + '</a></h3><p>' + esc(a.excerpt).slice(0,140) + '\u2026</p>' + metaLine(a) + '<a class="read-btn" href="/news/' + a.id + '" aria-label="Read details: ' + esc(plain(a.title).slice(0,60)) + '">Read Details <span aria-hidden="true">→</span></a></div></article>';
 }
 function rowHTML(a){
-  return '<div class="row-item"><a href="/news/' + a.id + '"><img loading="lazy" decoding="async" src="' + a.img + '" alt="' + esc(a.imgAlt) + '"></a><div><h4><a href="/news/' + a.id + '">' + a.title + '</a></h4>' + metaLine(a) + '<a href="/news/' + a.id + '" style="display:inline-block;margin-top:6px;font-weight:800;font-size:.82rem;color:var(--red)">Read Details →</a></div></div>';
+  return '<div class="row-item"><a href="/news/' + a.id + '"><img loading="lazy" decoding="async" width="112" height="76" src="' + sizedImg(a.img, 320) + '" alt="' + esc(a.imgAlt) + '"></a><div><h3><a href="/news/' + a.id + '">' + a.title + '</a></h3>' + metaLine(a) + '<a href="/news/' + a.id + '" style="display:inline-block;margin-top:6px;font-weight:800;font-size:.82rem;color:var(--red)" aria-label="Read details: ' + esc(plain(a.title).slice(0,60)) + '">Read Details →</a></div></div>';
 }
 function rankList(list){
   var h = '<ol class="rank-list" style="counter-reset:rank 0">';
-  list.forEach(function(a){ h += '<li><span class="num"></span><div><h4><a href="/news/' + a.id + '">' + a.title + '</a></h4>' + metaLine(a) + '</div></li>'; });
+  list.forEach(function(a){ h += '<li><span class="num"></span><div><h3><a href="/news/' + a.id + '">' + a.title + '</a></h3>' + metaLine(a) + '</div></li>'; });
   return h + '</ol>';
 }
 function sectionHead(title, linkSlug, linkText){
@@ -1615,14 +1637,14 @@ function rowHead(title, href, linkText, rowId){
 }
 /* Compact mini card — the Latest row's form: small thumb, headline, time */
 function miniCardHTML(a){
-  return '<article class="mini-card"><a href="/news/' + a.id + '" aria-hidden="true" tabindex="-1"><img loading="lazy" decoding="async" src="' + a.img + '" alt=""></a>' +
+  return '<article class="mini-card"><a href="/news/' + a.id + '" aria-hidden="true" tabindex="-1"><img loading="lazy" decoding="async" width="88" height="88" src="' + sizedImg(a.img, 320) + '" alt="' + esc(a.imgAlt) + '"></a>' +
     '<div class="mc-body"><span class="mc-cat" style="color:' + catColor(a.cat) + '">' + esc(catName(a.cat)) + '</span>' +
-    '<h4><a href="/news/' + a.id + '">' + a.title + '</a></h4>' +
+    '<h3><a href="/news/' + a.id + '">' + a.title + '</a></h3>' +
     '<div class="meta"><span title="' + esc(a.dateLabel) + '">' + esc(relTime(a)) + '</span><span>By ' + esc(a.author) + '</span></div></div></article>';
 }
 /* Editors' Pick card — a standard card with a big rank number on the photo */
 function pickCardHTML(a, i){
-  return '<article class="card"><a class="thumb" href="/news/' + a.id + '"><img loading="lazy" decoding="async" src="' + a.img + '" alt="' + esc(a.imgAlt) + '"><span class="pick-num" aria-hidden="true">' + (i + 1) + '</span><span class="cat-tag" style="background:' + catColor(a.cat) + '">' + esc(catName(a.cat)) + '</span></a>' +
+  return '<article class="card"><a class="thumb" href="/news/' + a.id + '"><img loading="lazy" decoding="async" width="480" height="300" src="' + sizedImg(a.img, 480) + '" srcset="' + srcsetImg(a.img) + '" sizes="(max-width:760px) 78vw, 380px" alt="' + esc(a.imgAlt) + '"><span class="pick-num" aria-hidden="true">' + (i + 1) + '</span><span class="cat-tag" style="background:' + catColor(a.cat) + '">' + esc(catName(a.cat)) + '</span></a>' +
     '<div class="body"><h3><a href="/news/' + a.id + '">' + a.title + '</a></h3><p>' + esc(a.excerpt).slice(0,140) + '\u2026</p>' + metaLine(a) + '<a class="read-btn" href="/news/' + a.id + '" aria-label="Read details: ' + esc(plain(a.title).slice(0,60)) + '">Read Details <span aria-hidden="true">→</span></a></div></article>';
 }
 /* Wire the desktop prev/next arrows of every homepage scroll row */
@@ -1751,13 +1773,14 @@ function viewHome(){
   h += '<section class="hero-carousel" id="heroCarousel" aria-label="Top stories" aria-roledescription="carousel">' +
     '<div class="hero-track" id="heroTrack">' +
     heroPool.map(function(a, idx){
-      return '<article class="hero-slide"><img class="bg" ' + (idx===0 ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" src="' + a.img + '" alt="' + esc(a.imgAlt) + '">' +
+      var hTag = idx===0 ? 'h1' : 'h2';
+      return '<article class="hero-slide"><img class="bg" ' + (idx===0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"') + ' decoding="async" width="800" height="500" src="' + sizedImg(a.img, 800) + '" srcset="' + srcsetImg(a.img) + '" sizes="100vw" alt="' + esc(a.imgAlt) + '">' +
       '<div class="overlay"><span class="kicker"><span class="cat-tag" style="position:static;background:' + catColor(a.cat) + '">' + esc(catName(a.cat)) + '</span><span class="status-tag">' + (idx===0 ? 'Top Story' : 'Featured') + '</span></span>' +
-      '<h2><a href="/news/' + a.id + '" style="color:#fff">' + a.title + '</a></h2><p>' + esc(a.excerpt).slice(0,200) + '\u2026</p>' + metaLine(a) +
+      '<' + hTag + '><a href="/news/' + a.id + '" style="color:#fff">' + a.title + '</a></' + hTag + '><p>' + esc(a.excerpt).slice(0,200) + '\u2026</p>' + metaLine(a) +
       '<a class="hero-read" href="/news/' + a.id + '">Read Details →</a></div></article>';
     }).join("") +
     '</div>' +
-    (heroPool.length > 1 ? '<button type="button" class="hero-nav prev" id="heroPrev" aria-label="Previous story">‹</button><button type="button" class="hero-nav next" id="heroNext" aria-label="Next story">›</button><div class="hero-dots" id="heroDots" role="tablist" aria-label="Choose story">' + heroPool.map(function(_, i){ return '<button type="button" data-slide="' + i + '" class="' + (i===0 ? 'active' : '') + '" aria-label="Story ' + (i+1) + '"></button>'; }).join("") + '</div><span class="hero-counter" id="heroCounter">1 / ' + heroPool.length + '</span>' : '') +
+    (heroPool.length > 1 ? '<button type="button" class="hero-nav prev" id="heroPrev" aria-label="Previous story">‹</button><button type="button" class="hero-nav next" id="heroNext" aria-label="Next story">›</button><div class="hero-dots" id="heroDots" role="group" aria-label="Choose story">' + heroPool.map(function(_, i){ return '<button type="button" data-slide="' + i + '" class="' + (i===0 ? 'active' : '') + '" aria-label="Story ' + (i+1) + '"></button>'; }).join("") + '</div><span class="hero-counter" id="heroCounter">1 / ' + heroPool.length + '</span>' : '') +
     '</section>';
   /* The homepage below the hero is a step-by-step stack of horizontal
      scroll rows — never just one. Each row has its own form: big
@@ -1854,7 +1877,7 @@ function viewCategory(slug){
     var wide = (slug==="latest" || slug==="ai" || slug==="trending");
     h += '<div class="grid ' + (wide ? 'c4' : 'c3') + ' scroller" style="margin-top:14px">' + list.map(function(a){ return cardHTML(a); }).join("") + '</div>';
   } else {
-    h += '<div class="panel" style="margin-top:16px"><h3>No stories filed here yet today</h3><p style="color:var(--ink-2);line-height:1.6">Our newsroom is following developments in ' + esc(c.name) + ' and will publish as soon as a story is verified. Meanwhile, here is the latest from across Our News:</p>' +
+    h += '<div class="panel" style="margin-top:16px"><h2>No stories filed here yet today</h2><p style="color:var(--ink-2);line-height:1.6">Our newsroom is following developments in ' + esc(c.name) + ' and will publish as soon as a story is verified. Meanwhile, here is the latest from across Our News:</p>' +
       published().slice(0,4).map(rowHTML).join("") + '</div>';
   }
   h += newsletterHTML();
@@ -1880,8 +1903,8 @@ function viewArticle(id){
     '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(plain(a.title) + " " + articleUrl(a)) + '" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .4-.1.8z"/></svg></a>' +
     '<a class="in" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(articleUrl(a)) + '" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg></a>' +
     '</span></div>' +
-    '<div class="keypoints"><h3>Key points</h3><ul>' + a.keypoints.map(function(k){ return '<li>' + k + '</li>'; }).join("") + '</ul></div>' +
-    '<figure><img fetchpriority="high" decoding="async" src="' + a.img + '" alt="' + esc(a.imgAlt) + '"><figcaption>' + esc(a.imgCaption) + ' (Our News)</figcaption></figure>' +
+    '<div class="keypoints"><h2>Key points</h2><ul>' + a.keypoints.map(function(k){ return '<li>' + k + '</li>'; }).join("") + '</ul></div>' +
+    '<figure><img fetchpriority="high" loading="eager" decoding="async" width="800" height="500" src="' + sizedImg(a.img, 800) + '" srcset="' + srcsetImg(a.img) + '" sizes="(max-width:860px) 100vw, 800px" alt="' + esc(a.imgAlt) + '"><figcaption>' + esc(a.imgCaption) + ' (Our News)</figcaption></figure>' +
     '<div class="prose">' + a.body.map(function(p){ return '<p>' + p + '</p>'; }).join("") + '</div>' +
     '<div class="author-box">' + (a.authorPhoto ? '<img src="' + esc(a.authorPhoto) + '" alt="' + esc(a.author) + '" loading="lazy" decoding="async">' : '<span style="width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;flex:none">' + esc(a.author.split(" ").map(function(w){ return w.charAt(0); }).join("").slice(0,2)) + '</span>') + '<div><div class="ab-name">' + esc(a.author) + '</div><div class="ab-role">' + esc(authorRole(a.author)) + ' · Our News</div><p>Reporting for Our News — verified, sourced and updated as this story develops. Follow the ' + esc(catName(a.cat)) + ' desk for the latest coverage.</p></div></div>' +
     '<div class="sourcebox"><strong>Sources &amp; attribution.</strong> This article was written by the Our News newsroom from verified reporting by: ' +
@@ -1917,7 +1940,7 @@ function viewSearch(q){
   }
   var h = '<div class="page"><h1>Search Results</h1><p style="color:var(--ink-2)">' + (q ? (res.length + (res.length===1 ? ' story matches' : ' stories match') + ' \u201c' + esc(q) + '\u201d') : 'Type a keyword above to search Our News.') + '</p></div>';
   if(res.length) h += '<div class="grid c3 stack" style="margin-top:14px">' + res.map(function(a){ return cardHTML(a); }).join("") + '</div>';
-  else if(q) h += '<div class="panel" style="margin-top:14px"><h3>Nothing found</h3><p style="color:var(--ink-2)">Try a different keyword \u2014 for example \u201cAI\u201d, \u201cBig Ben\u201d, \u201cPremier League\u201d or \u201cToronto\u201d.</p></div>';
+  else if(q) h += '<div class="panel" style="margin-top:14px"><h2>Nothing found</h2><p style="color:var(--ink-2)">Try a different keyword \u2014 for example \u201cAI\u201d, \u201cBig Ben\u201d, \u201cPremier League\u201d or \u201cToronto\u201d.</p></div>';
   return h;
 }
 
@@ -2015,7 +2038,7 @@ function view404(){
 
 function viewAdmin(){
   var tabs = [["dashboard","Dashboard"],["reports","Reports"],["articles","Manage Articles"],["editor","Add / Edit Article"],["categories","Categories & Tags"],["authors","Authors"],["seo","SEO & Metadata"],["history","Publishing History"]];
-  var side = '<div class="admin-side"><div class="brandline"><img src="' + LOGO_URL + '" alt=""><b>Our News<br><span style="font-weight:600;font-size:.75rem;color:#9db0d4">Admin Panel</span></b></div><nav>' +
+  var side = '<div class="admin-side"><div class="brandline"><img src="' + LOGO_URL + '" alt="" width="38" height="38" decoding="async"><b>Our News<br><span style="font-weight:600;font-size:.75rem;color:#9db0d4">Admin Panel</span></b></div><nav>' +
     tabs.map(function(t){ return '<button type="button" data-tab="' + t[0] + '" class="' + (adminTab===t[0] ? "active" : "") + '">' + navIcon(t[0]) + '<span>' + t[1] + '</span></button>'; }).join("") +
     '<button type="button" data-tab="__site">' + navIcon("external") + '<span>View Website</span></button></nav>' +
     '<p class="mini" style="color:#7e93bd;margin-top:16px">Newsroom workspace. Changes you make here update the site immediately for this session.</p></div>';
@@ -2067,25 +2090,25 @@ function viewAdmin(){
     var a = editingId ? byId(editingId) : null;
     main = '<h1>' + (a ? "Edit Article" : "Add New Article") + '</h1><div class="sub">Write in professional English, attribute sources, and set SEO fields before publishing.</div>' +
     '<form id="editorForm"><div class="grid c2"><div>' +
-    '<div class="field"><label>Headline</label><input type="text" id="efTitle" required value="' + (a ? esc(a.title.replace(/<[^>]+>/g,"")) : "") + '"></div>' +
-    '<div class="field"><label>Standfirst / summary</label><textarea id="efExcerpt" required>' + (a ? esc(a.excerpt) : "") + '</textarea></div>' +
-    '<div class="field"><label>Article body (one paragraph per line)</label><textarea id="efBody" style="min-height:180px" required>' + (a ? esc(a.body.join("\n\n")) : "") + '</textarea></div>' +
-    '<div class="field"><label>Key points (one per line)</label><textarea id="efKeys">' + (a ? esc(a.keypoints.join("\n")) : "") + '</textarea></div>' +
+    '<div class="field"><label for="efTitle">Headline</label><input type="text" id="efTitle" required value="' + (a ? esc(a.title.replace(/<[^>]+>/g,"")) : "") + '"></div>' +
+    '<div class="field"><label for="efExcerpt">Standfirst / summary</label><textarea id="efExcerpt" required>' + (a ? esc(a.excerpt) : "") + '</textarea></div>' +
+    '<div class="field"><label for="efBody">Article body (one paragraph per line)</label><textarea id="efBody" style="min-height:180px" required>' + (a ? esc(a.body.join("\n\n")) : "") + '</textarea></div>' +
+    '<div class="field"><label for="efKeys">Key points (one per line)</label><textarea id="efKeys">' + (a ? esc(a.keypoints.join("\n")) : "") + '</textarea></div>' +
     '</div><div>' +
-    '<div class="field"><label>Section</label><select id="efCat">' + CATEGORIES.filter(function(c){ return c.slug!=="trending" && c.slug!=="latest"; }).map(function(c){ return '<option value="' + c.slug + '"' + (a && a.cat===c.slug ? " selected" : "") + '>' + esc(c.name) + '</option>'; }).join("") + '</select></div>' +
-    '<div class="field"><label>Author</label><select id="efAuthor">' + AUTHORS.map(function(x){ return '<option' + (a && a.author===x.name ? " selected" : "") + '>' + esc(x.name) + '</option>'; }).join("") + '</select></div>' +
-    '<div class="field"><label>Dateline place (e.g. LONDON)</label><input type="text" id="efPlace" value="' + (a ? esc(a.place) : "LONDON") + '"></div>' +
-    '<div class="field"><label>Featured image URL</label><input type="text" id="efImg" placeholder="https://\u2026 paste a hosted image link" value="' + (a ? esc(a.img) : "") + '">' +
+    '<div class="field"><label for="efCat">Section</label><select id="efCat">' + CATEGORIES.filter(function(c){ return c.slug!=="trending" && c.slug!=="latest"; }).map(function(c){ return '<option value="' + c.slug + '"' + (a && a.cat===c.slug ? " selected" : "") + '>' + esc(c.name) + '</option>'; }).join("") + '</select></div>' +
+    '<div class="field"><label for="efAuthor">Author</label><select id="efAuthor">' + AUTHORS.map(function(x){ return '<option' + (a && a.author===x.name ? " selected" : "") + '>' + esc(x.name) + '</option>'; }).join("") + '</select></div>' +
+    '<div class="field"><label for="efPlace">Dateline place (e.g. LONDON)</label><input type="text" id="efPlace" value="' + (a ? esc(a.place) : "LONDON") + '"></div>' +
+    '<div class="field"><label for="efImg">Featured image URL</label><input type="text" id="efImg" placeholder="https://\u2026 paste a hosted image link" value="' + (a ? esc(a.img) : "") + '">' +
     '<select id="efImgPreset" style="margin-top:8px" aria-label="Pick a newsroom photo"><option value="">\u2014 or pick a newsroom photo \u2014</option>' + [[IMG_AI,"AI data centre"],[IMG_WESTMINSTER,"Westminster, London"],[IMG_CAPITOL,"US Capitol"],[IMG_WHITEHOUSE,"White House"],[IMG_OTTAWA,"Ottawa, Parliament Hill"],[IMG_TORONTO,"Toronto"],[IMG_NYC,"New York City"],[IMG_LONDON,"City of London"],[IMG_STADIUM,"Football stadium"],[IMG_HEALTH,"Doctor & patient"],[IMG_CLASSROOM,"Classroom"],[IMG_PAKISTAN,"Faisal Mosque, Islamabad"],[IMG_CONCERT,"Concert stage"]].map(function(o){ return '<option value="' + o[0] + '"' + (a && a.img===o[0] ? " selected" : "") + '>' + o[1] + '</option>'; }).join("") + '</select>' +
     '<p class="mini" style="margin-top:6px">Images load by link only \u2014 paste any hosted photo URL, or pick a newsroom photo. Leave empty to use the section\u2019s photo.</p></div>' +
-    '<div class="field"><label>Image alt text (image SEO)</label><input type="text" id="efAlt" value="' + (a ? esc(a.imgAlt) : "") + '"></div>' +
-    '<div class="field"><label>Tags (comma separated)</label><input type="text" id="efTags" value="' + (a ? esc(a.tags.join(", ")) : "") + '"></div>' +
-    '<div class="field"><label>Source name</label><input type="text" id="efSrcName" value="' + (a ? esc(a.sources[0].name) : "") + '"></div>' +
-    '<div class="field"><label>Source URL</label><input type="text" id="efSrcUrl" value="' + (a ? esc(a.sources[0].url) : "") + '"></div>' +
-    '<div class="field"><label>Status</label><select id="efStatus"><option value="published"' + (a && !a.statusPub ? " selected" : "") + '>Published</option><option value="draft"' + (a && a.statusPub==="draft" ? " selected" : "") + '>Draft</option><option value="review"' + (a && a.statusPub==="review" ? " selected" : "") + '>In Review (needs approval)</option><option value="scheduled"' + (a && a.statusPub==="scheduled" ? " selected" : "") + '>Scheduled</option></select></div>' +
+    '<div class="field"><label for="efAlt">Image alt text (image SEO)</label><input type="text" id="efAlt" value="' + (a ? esc(a.imgAlt) : "") + '"></div>' +
+    '<div class="field"><label for="efTags">Tags (comma separated)</label><input type="text" id="efTags" value="' + (a ? esc(a.tags.join(", ")) : "") + '"></div>' +
+    '<div class="field"><label for="efSrcName">Source name</label><input type="text" id="efSrcName" value="' + (a ? esc(a.sources[0].name) : "") + '"></div>' +
+    '<div class="field"><label for="efSrcUrl">Source URL</label><input type="text" id="efSrcUrl" value="' + (a ? esc(a.sources[0].url) : "") + '"></div>' +
+    '<div class="field"><label for="efStatus">Status</label><select id="efStatus"><option value="published"' + (a && !a.statusPub ? " selected" : "") + '>Published</option><option value="draft"' + (a && a.statusPub==="draft" ? " selected" : "") + '>Draft</option><option value="review"' + (a && a.statusPub==="review" ? " selected" : "") + '>In Review (needs approval)</option><option value="scheduled"' + (a && a.statusPub==="scheduled" ? " selected" : "") + '>Scheduled</option></select></div>' +
     '<div class="field"><label><input type="checkbox" id="efFeatured"' + (a && a.featured ? " checked" : "") + '> Feature on homepage</label></div>' +
-    '<div class="field"><label>SEO title</label><input type="text" id="efSeoTitle" value="' + (a ? esc(a.title.replace(/<[^>]+>/g,"")) : "") + '"></div>' +
-    '<div class="field"><label>Meta description</label><textarea id="efSeoDesc" style="min-height:70px">' + (a ? esc(a.excerpt) : "") + '</textarea></div>' +
+    '<div class="field"><label for="efSeoTitle">SEO title</label><input type="text" id="efSeoTitle" value="' + (a ? esc(a.title.replace(/<[^>]+>/g,"")) : "") + '"></div>' +
+    '<div class="field"><label for="efSeoDesc">Meta description</label><textarea id="efSeoDesc" style="min-height:70px">' + (a ? esc(a.excerpt) : "") + '</textarea></div>' +
     '<p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn red" type="submit">' + (a ? "Save Changes" : "Publish Article") + '</button>' + (a ? '<button class="btn ghost" type="button" id="efCancel">Cancel edit</button>' : '') + '</p>' +
     '</div></div></form>';
   }
@@ -2424,7 +2447,7 @@ function render(keepScroll){
   var sResults = document.getElementById("searchResults");
   var bnSearch = document.getElementById("bnSearch");
   function srRow(a){
-    return '<a class="sr-item" href="/news/' + a.id + '"><img loading="lazy" decoding="async" src="' + a.img + '" alt=""><span><span class="sr-t">' + plain(a.title) + '</span><span class="sr-m">' + esc(catName(a.cat)) + ' \u00b7 ' + esc(a.dateLabel) + '</span></span></a>';
+    return '<a class="sr-item" href="/news/' + a.id + '"><img loading="lazy" decoding="async" width="58" height="44" src="' + sizedImg(a.img, 320) + '" alt=""><span><span class="sr-t">' + plain(a.title) + '</span><span class="sr-m">' + esc(catName(a.cat)) + ' \u00b7 ' + esc(a.dateLabel) + '</span></span></a>';
   }
   function renderSearchResults(){
     var q = sInput.value.trim();
@@ -2485,7 +2508,11 @@ function render(keepScroll){
   window.addEventListener("popstate", render);
   window.addEventListener("hashchange", render);
   render();
-  loadFromSupabase();
+  /* Backend stories load AFTER first paint so the hero image (the LCP
+     element, preloaded in the head) wins the bandwidth race; the sample
+     stories render instantly in the meantime and are swapped in place. */
+  if(window.requestIdleCallback) requestIdleCallback(function(){ loadFromSupabase(); }, {timeout:1500});
+  else setTimeout(function(){ loadFromSupabase(); }, 60);
 })();
 </script>
 </body>
