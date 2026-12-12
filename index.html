@@ -18,7 +18,27 @@
   gtag('js', new Date());
   gtag('config', 'G-3JPBH7CYBG');
 </script>
-<script src="https://quge5.com/88/tag.min.js" data-zone="321706" async data-cfasync="false"></script>
+<script>
+  /* Monetag MultiTag (zone 321706) — injected just after window load so the
+     ad network never competes with the hero image for bandwidth (LCP).
+     The exact same tag still loads on every page; a 6s safety timer makes
+     sure ads appear even if a hung resource delays the load event. */
+  (function(){
+    var done = false;
+    function loadMonetag(){
+      if(done) return; done = true;
+      var s = document.createElement("script");
+      s.src = "https://quge5.com/88/tag.min.js";
+      s.setAttribute("data-zone", "321706");
+      s.async = true;
+      s.setAttribute("data-cfasync", "false");
+      document.head.appendChild(s);
+    }
+    if(document.readyState === "complete") setTimeout(loadMonetag, 900);
+    else window.addEventListener("load", function(){ setTimeout(loadMonetag, 900); });
+    setTimeout(loadMonetag, 6000);
+  })();
+</script>
 <link rel="canonical" id="canonicalLink" href="https://ournews.pages.dev/" />
 <meta property="og:type" id="ogType" content="website" />
 <meta property="og:url" id="ogUrl" content="https://ournews.pages.dev/" />
@@ -37,7 +57,7 @@
 <link rel="preconnect" href="https://images.unsplash.com" />
 <link rel="preconnect" href="https://gtaqnajuueosfgqpanoh.supabase.co" crossorigin />
 <!-- LCP: preload the hero image (first/top story photo, sized for mobile first) so the browser discovers and fetches it immediately, ahead of JS-rendered content -->
-<link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=800&amp;q=70" imagesrcset="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=480&amp;q=70 480w, https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w, https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w" imagesizes="100vw" />
+<link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=720&amp;q=70" imagesrcset="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=480&amp;q=70 480w, https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=720&amp;q=70 720w, https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w, https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w" imagesizes="100vw" />
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
 <noscript><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" /></noscript>
 <script type="application/ld+json">
@@ -246,6 +266,31 @@ main{padding:22px 0 40px}
 .keypoints ul{margin:0;padding-left:18px;line-height:1.65;font-size:.95rem}
 .sourcebox{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;font-size:.88rem;color:var(--ink-2);margin:22px 0;background:var(--card)}
 .sourcebox a{color:var(--navy-3);font-weight:700;text-decoration:underline}
+/* Background & context internal-links block (article page) */
+.bg-context{border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:22px 0;background:var(--card)}
+.bg-context h2{margin:0 0 6px;font-size:1.02rem;font-family:"Libre Franklin",sans-serif}
+.bg-context>p{margin:0 0 10px;font-size:.9rem;line-height:1.6;color:var(--ink-2)}
+.bg-context ul{margin:0;padding-left:18px;line-height:1.55}
+.bg-context li{margin:0 0 9px;font-size:.94rem}
+.bg-context li a{font-weight:700;color:var(--navy-3);text-decoration:none}
+.bg-context li a:hover{text-decoration:underline}
+.bg-context li span{display:block;font-size:.84rem;color:var(--muted);margin-top:1px}
+.bg-context .bg-more{margin:12px 0 0;font-size:.88rem}
+.bg-context .bg-more a{font-weight:700;color:var(--navy-3)}
+@media (prefers-color-scheme: dark){.bg-context li a,.bg-context .bg-more a{color:#9db9ec}}
+/* FAQ block (article page) — questions and answers drawn only from the story itself */
+.faq-box{border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:22px 0;background:var(--card)}
+.faq-box h2{margin:0 0 6px;font-size:1.02rem;font-family:"Libre Franklin",sans-serif}
+.faq-box .faq-item{margin-top:14px}
+.faq-box .faq-item h3{margin:0 0 4px;font-size:.97rem;font-family:"Libre Franklin",sans-serif}
+.faq-box .faq-item p{margin:0;font-size:.93rem;line-height:1.65;color:var(--ink-2)}
+/* Category page intro (topical authority) */
+.cat-intro{color:var(--ink-2);line-height:1.68;font-size:.99rem;max-width:78ch;margin:0 0 8px}
+/* Publisher line inside the author box */
+.author-box .ab-pub{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.83rem;color:var(--muted);line-height:1.6}
+.author-box .ab-pub strong{color:var(--ink-2)}
+.author-box .ab-pub a{color:var(--navy-3);font-weight:700;text-decoration:underline}
+@media (prefers-color-scheme: dark){.author-box .ab-pub a{color:#9db9ec}}
 .tagrow{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
 .tagrow a{background:var(--chip);border:1px solid var(--line);padding:7px 13px;border-radius:999px;font-size:.8rem;font-weight:600;display:inline-flex;align-items:center;min-height:40px}
 
@@ -947,6 +992,26 @@ var AUTHORS = [
   {name:"Our News Wire", role:"Newsroom"}
 ];
 function catName(slug){ for(var i=0;i<CATEGORIES.length;i++) if(CATEGORIES[i].slug===slug) return CATEGORIES[i].name; return slug; }
+/* Section introductions — one descriptive paragraph per category page,
+   written for readers and for topical authority: what the desk covers,
+   for whom, and the standard every story is held to. Shown under the
+   section heading on /section/<slug> pages. */
+var CAT_INTROS = {
+  ai: "Artificial intelligence news from the Our News AI desk — new models and products, the companies building them, research breakthroughs, regulation, and what the technology means for work, business and everyday life. Every story is verified against named sources before publication, and explainers set out the background behind the headlines.",
+  usa: "News from the United States — Washington politics, the White House and Congress, the economy, the courts, severe weather and the stories shaping American life. Our USA coverage is reported where it happens and written for readers in the United States, Canada and the United Kingdom.",
+  uk: "News from the United Kingdom — Westminster and government, the economy, the NHS, education, sport and culture. Stories are reported from the place they happen, with the context readers need to understand what a decision in London means for the rest of the country.",
+  canada: "News from Canada — Ottawa and federal politics, the provinces, the economy, immigration, weather and Canadian life, from Toronto and Vancouver to the smallest communities in between. Coverage is written for Canadian readers and for the wider audience that follows Canada closely.",
+  china: "News from China — its economy, technology sector, foreign policy and society, and what decisions taken in Beijing mean for the United States, Canada, the United Kingdom and the wider world. Reporting is sourced and attributed, with background explainers on the issues behind each development.",
+  business: "Business and finance news from Our News — markets, major companies, jobs, interest rates, energy and personal money, explained in plain language. Our business desk focuses on the numbers that matter to households, workers and investors, and on what changes in the economy mean in practice.",
+  sports: "Sport from the Our News sports desk — football, boxing, Formula 1, tennis, cricket, the NFL and more, with results, match reports and the stories behind the scorelines. Fixtures, transfers and records are checked against official sources before publication.",
+  trending: "The stories readers are following most closely on Our News right now — the most-read and most-discussed reports from every desk, updated through the day. Trending reflects what our audience in the USA, Canada, the UK and around the world is searching for and sharing.",
+  world: "World news beyond our home desks — major developments across Europe, Asia, the Middle East, Africa and Latin America. Stories are reported naturally, with the place inside the story rather than a country label on the headline, and background context where events need it.",
+  pakistan: "News from Pakistan — politics, the economy, society, sport and the stories from the region that matter to our readers. Pakistan coverage appears when a story is significant in its own right or relevant to the wider audience following events in South Asia.",
+  politics: "Politics reported and explained — elections, parliaments and congresses, policy decisions and the people behind them. Alongside daily reporting, the politics desk publishes background guides that set out how processes such as passing a law actually work.",
+  technology: "Technology news from Our News — the devices, platforms, software and science shaping daily life, plus the business deals and policy fights around them. Product claims are checked, and explainers break down how the technology works in plain language.",
+  latest: "The latest stories published by the Our News newsroom, newest first — every desk and every section in one feed, as stories are verified and filed through the day."
+};
+function catIntro(slug){ return CAT_INTROS[slug] || ""; }
 
 var ARTICLES = [
 {
@@ -1457,7 +1522,10 @@ function sizedImg(url, w){
 }
 function srcsetImg(url){
   if(!url || typeof url !== "string" || url.indexOf("images.unsplash.com") < 0) return "";
-  return sizedImg(url, 480) + " 480w, " + sizedImg(url, 800) + " 800w, " + sizedImg(url, 1200) + " 1200w";
+  /* 720w candidate added: on phones the hero/article image renders at
+     roughly full viewport width, so 720w is the size most mobile
+     browsers actually pick — lighter than 800w, sharper than 480w. */
+  return sizedImg(url, 480) + " 480w, " + sizedImg(url, 720) + " 720w, " + sizedImg(url, 800) + " 800w, " + sizedImg(url, 1200) + " 1200w";
 }
 function toast(msg){
   var t = document.getElementById("toast");
@@ -1774,7 +1842,7 @@ function viewHome(){
     '<div class="hero-track" id="heroTrack">' +
     heroPool.map(function(a, idx){
       var hTag = idx===0 ? 'h1' : 'h2';
-      return '<article class="hero-slide"><img class="bg" ' + (idx===0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"') + ' decoding="async" width="800" height="500" src="' + sizedImg(a.img, 800) + '" srcset="' + srcsetImg(a.img) + '" sizes="100vw" alt="' + esc(a.imgAlt) + '">' +
+      return '<article class="hero-slide"><img class="bg" ' + (idx===0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"') + ' decoding="async" width="800" height="500" src="' + sizedImg(a.img, 720) + '" srcset="' + srcsetImg(a.img) + '" sizes="100vw" alt="' + esc(a.imgAlt) + '">' +
       '<div class="overlay"><span class="kicker"><span class="cat-tag" style="position:static;background:' + catColor(a.cat) + '">' + esc(catName(a.cat)) + '</span><span class="status-tag">' + (idx===0 ? 'Top Story' : 'Featured') + '</span></span>' +
       '<' + hTag + '><a href="/news/' + a.id + '" style="color:#fff">' + a.title + '</a></' + hTag + '><p>' + esc(a.excerpt).slice(0,200) + '\u2026</p>' + metaLine(a) +
       '<a class="hero-read" href="/news/' + a.id + '">Read Details →</a></div></article>';
@@ -1871,6 +1939,8 @@ function viewCategory(slug){
   /* One professional row of sections at the top — no Home inside it */
   h += chipRowHTML(slug);
   h += '<div class="page"><h1>' + esc(c.name) + (slug==="ai" || slug==="latest" ? ' News' : (slug==="trending" ? ' Now' : '')) + '</h1></div>';
+  var intro = catIntro(slug);
+  if(intro) h += '<p class="cat-intro">' + intro + '</p>';
   if(list.length){
     /* Photo cards in a scrolling row, exactly like the homepage sections:
        swipe sideways on mobile, a polished multi-column row on desktop. */
@@ -1882,6 +1952,73 @@ function viewCategory(slug){
   }
   h += newsletterHTML();
   return h;
+}
+
+/* ================= Article FAQ + background (AEO/GEO) =================
+   The FAQ is built ONLY from the article's own facts — its standfirst,
+   its key points, its publication dates, and any question-and-answer
+   headings already written into the story body. Nothing is invented:
+   if the body carries no Q&A headings, the FAQ falls back to the
+   story's own summary, key points and dates. The same items feed the
+   visible block and the FAQPage structured data, so the two always
+   match exactly. */
+function faqItems(a){
+  var items = [], seen = {};
+  function push(q, ans){
+    q = String(q || "").trim(); ans = String(ans || "").trim();
+    if(!q || ans.length < 25) return;
+    var key = q.toLowerCase();
+    if(seen[key]) return; seen[key] = 1;
+    items.push({q:q, a:ans});
+  }
+  /* 1) Q&A headings already inside the story body: a short paragraph
+        that is itself a question, answered by the paragraph after it. */
+  var paras = a.body || [];
+  for(var i=0;i<paras.length && items.length<3;i++){
+    var t = plain(paras[i]).trim();
+    if(t.length>12 && t.length<140 && /\?$/.test(t) && i+1<paras.length){
+      push(t, plain(paras[i+1]));
+    }
+  }
+  /* 2) The story in brief — the article's own standfirst. */
+  if(a.excerpt) push("What is this story about?", plain(a.excerpt));
+  /* 3) Key facts — the article's own key points, as one answer. */
+  if(a.keypoints && a.keypoints.length){
+    var kp = a.keypoints.map(function(k){
+      var s = plain(k).trim();
+      return /[.!?]$/.test(s) ? s : s + ".";
+    }).join(" ");
+    push("What are the key points of this story?", kp);
+  }
+  /* 4) Publication facts — the dates printed on the article itself. */
+  if(a.dateLabel) push("When was this story published, and has it been updated?", "This story was published on " + a.dateLabel + " and last updated on " + (a.updated || a.dateLabel) + ". Our News updates stories as events develop and records material changes under its Corrections Policy.");
+  return items.slice(0,5);
+}
+function faqHTML(a){
+  var items = faqItems(a);
+  if(!items.length) return "";
+  return '<section class="faq-box" aria-label="Frequently asked questions about this story"><h2>Frequently Asked Questions</h2>' +
+    items.map(function(it){ return '<div class="faq-item"><h3>' + esc(it.q) + '</h3><p>' + esc(it.a) + '</p></div>'; }).join("") + '</section>';
+}
+/* Background & context — internal links to the section desk, any
+   cross-filed sections, and the related stories already selected for
+   this article, each with a descriptive anchor (the story's own
+   headline) and a one-line summary so readers and search engines can
+   see why the link belongs here. */
+function backgroundHTML(a, rel){
+  var links = "";
+  (rel || []).forEach(function(x){
+    var snip = plain(x.excerpt || "").trim();
+    links += '<li><a href="/news/' + x.id + '">' + x.title + '</a>' + (snip ? '<span>' + esc(snip.slice(0,120)) + (snip.length>120 ? '\u2026' : '') + '</span>' : '') + '</li>';
+  });
+  var more = '<a href="/section/' + a.cat + '">More ' + esc(catName(a.cat)) + ' coverage from Our News</a>';
+  (a.also || []).forEach(function(s){
+    if(s && s !== a.cat) more += ' \u00b7 <a href="/section/' + s + '">' + esc(catName(s)) + ' news and background</a>';
+  });
+  return '<section class="bg-context" aria-label="Background and context"><h2>Background &amp; Context</h2>' +
+    '<p>New to this story? The reporting below from the Our News ' + esc(catName(a.cat)) + ' desk sets out the background behind this development.</p>' +
+    (links ? '<ul>' + links + '</ul>' : '') +
+    '<p class="bg-more">' + more + '</p></section>';
 }
 
 function viewArticle(id){
@@ -1906,7 +2043,9 @@ function viewArticle(id){
     '<div class="keypoints"><h2>Key points</h2><ul>' + a.keypoints.map(function(k){ return '<li>' + k + '</li>'; }).join("") + '</ul></div>' +
     '<figure><img fetchpriority="high" loading="eager" decoding="async" width="800" height="500" src="' + sizedImg(a.img, 800) + '" srcset="' + srcsetImg(a.img) + '" sizes="(max-width:860px) 100vw, 800px" alt="' + esc(a.imgAlt) + '"><figcaption>' + esc(a.imgCaption) + ' (Our News)</figcaption></figure>' +
     '<div class="prose">' + a.body.map(function(p){ return '<p>' + p + '</p>'; }).join("") + '</div>' +
-    '<div class="author-box">' + (a.authorPhoto ? '<img src="' + esc(a.authorPhoto) + '" alt="' + esc(a.author) + '" loading="lazy" decoding="async">' : '<span style="width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;flex:none">' + esc(a.author.split(" ").map(function(w){ return w.charAt(0); }).join("").slice(0,2)) + '</span>') + '<div><div class="ab-name">' + esc(a.author) + '</div><div class="ab-role">' + esc(authorRole(a.author)) + ' · Our News</div><p>Reporting for Our News — verified, sourced and updated as this story develops. Follow the ' + esc(catName(a.cat)) + ' desk for the latest coverage.</p></div></div>' +
+    backgroundHTML(a, rel) +
+    '<div class="author-box">' + (a.authorPhoto ? '<img src="' + esc(a.authorPhoto) + '" alt="' + esc(a.author) + '" loading="lazy" decoding="async">' : '<span style="width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;flex:none">' + esc(a.author.split(" ").map(function(w){ return w.charAt(0); }).join("").slice(0,2)) + '</span>') + '<div><div class="ab-name">' + esc(a.author) + '</div><div class="ab-role">' + esc(authorRole(a.author)) + ' · Our News Desk</div><p>Reporting for Our News — verified, sourced and updated as this story develops. Follow the ' + esc(catName(a.cat)) + ' desk for the latest coverage.</p><div class="ab-pub">Publisher: <strong>Our News</strong> — an independent newsroom publishing for readers in the USA, Canada and the UK. This story was produced under our <a href="/editorial">Editorial Policy</a>; errors are handled openly under our <a href="/corrections">Corrections Policy</a>. <a href="/about">About Our News</a></div></div></div>' +
+    faqHTML(a) +
     '<div class="sourcebox"><strong>Sources &amp; attribution.</strong> This article was written by the Our News newsroom from verified reporting by: ' +
       a.sources.map(function(s){ return '<a href="' + s.url + '" target="_blank" rel="noopener">' + esc(s.name) + '</a>'; }).join(", ") +
       '. Facts are cross-checked against at least two reputable sources before publication; see our <a href="/editorial">Editorial Policy</a> and <a href="/corrections">Corrections Policy</a>.</div>' +
@@ -1925,6 +2064,13 @@ function viewArticle(id){
   var crumbsLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":SITE_ORIGIN + "/"},{"@type":"ListItem","position":2,"name":catName(a.cat),"item":sectionUrl(a.cat)},{"@type":"ListItem","position":3,"name":a.title.replace(/<[^>]+>/g,""),"item":cleanUrl}]};
   h += '<script type="application/ld+json">' + JSON.stringify(ld).replace(/<\/script/g,"<\\/script") + '<\/script>';
   h += '<script type="application/ld+json">' + JSON.stringify(crumbsLd).replace(/<\/script/g,"<\\/script") + '<\/script>';
+  /* FAQPage structured data — the exact Q&As rendered visibly above,
+     all drawn from this article's own facts. */
+  var faqLdItems = faqItems(a);
+  if(faqLdItems.length){
+    var faqLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":faqLdItems.map(function(it){ return {"@type":"Question","name":it.q,"acceptedAnswer":{"@type":"Answer","text":it.a}}; })};
+    h += '<script type="application/ld+json">' + JSON.stringify(faqLd).replace(/<\/script/g,"<\\/script") + '<\/script>';
+  }
   return h;
 }
 function authorRole(name){ for(var i=0;i<AUTHORS.length;i++) if(AUTHORS[i].name===name) return AUTHORS[i].role; return "Newsroom"; }
