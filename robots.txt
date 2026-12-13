@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://ournews.pages.dev/sitemap.xml
+Sitemap: https://ournews.pages.dev/news-sitemap.xml
