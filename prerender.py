@@ -1,0 +1,65 @@
+import subprocess, json, html, os, re
+from datetime import datetime, timezone, timedelta
+REF="gtaqnajuueosfgqpanoh"; BASE="https://ournews.pages.dev"
+q="select title,slug,excerpt,body,hero_image_url,published_at,seo_title,seo_description from articles where status='published' order by published_at desc;"
+r=subprocess.run(["python3","/home/hatch/workspace/custom-connectors/custom.supabase/bin/supabase_api.py","POST",f"/v1/projects/{REF}/database/query",json.dumps({"query":q})],capture_output=True,text=True)
+arts=json.loads(r.stdout[r.stdout.index('['):])
+repo=os.path.expanduser("~/workspace/our-news-repo")
+shell=open(os.path.join(repo,"index.html")).read()
+paths=["index.html","sw.js","sitemap.xml","robots.txt","feed.xml","news-sitemap.xml","_redirects"]
+def esc(s): return html.escape(s or "",quote=True)
+for a in arts:
+    page=shell
+    title=esc(a.get("seo_title") or a["title"]); desc=esc(a.get("seo_description") or a.get("excerpt") or "")
+    url=f"{BASE}/news/{a['slug']}"
+    page=re.sub(r"<title>.*?</title>",f"<title>{title} | Our News</title>",page,count=1,flags=re.S)
+    page=re.sub(r'(<link rel="canonical"[^>]*href=")[^"]*(")',r"\g<1>"+url+r"\g<2>",page,count=1)
+    page=re.sub(r'(<meta name="description"[^>]*content=")[^"]*(")',lambda m:m.group(1)+desc+m.group(2),page,count=1)
+    schema={"@context":"https://schema.org","@type":"NewsArticle","headline":a["title"],"description":a.get("excerpt") or "","image":[a["hero_image_url"]] if a.get("hero_image_url") else [],"datePublished":a.get("published_at"),"author":{"@type":"Organization","name":"Our News Desk"},"publisher":{"@type":"NewsMediaOrganization","name":"Our News"},"mainEntityOfPage":url,"url":url}
+    body_html="".join(f"<p>{esc(p)}</p>" for p in (a.get("body") or "").split("\n\n") if p.strip() and not p.startswith("##"))
+    page=page.replace("</body>",f'<noscript><article><h1>{esc(a["title"])}</h1>{body_html}</article></noscript><script type="application/ld+json">{json.dumps(schema)}</script></body>',1)
+    d=os.path.join(repo,"news",a["slug"]); os.makedirs(d,exist_ok=True)
+    open(os.path.join(d,"index.html"),"w").write(page)
+    paths.append(f"news/{a['slug']}/index.html")
+SECTIONS={
+ "ai":("AI News","Latest artificial intelligence news: AI models, safety, regulation and the companies building them, covered for readers in the USA, Canada and the UK."),
+ "usa":("USA","Latest news from the United States: politics, policy, business and the stories shaping America, reported for an international audience."),
+ "canada":("Canada","Latest news from Canada: politics, trade, business and national stories, reported for readers in Canada, the USA and the UK."),
+ "uk":("UK","Latest news from the United Kingdom: politics, policy, business and sport, reported for readers in the UK, USA and Canada."),
+ "world":("World","Major world news and international developments, reported clearly with the context readers in the USA, Canada and the UK need."),
+ "business":("Business & Finance","Business and finance news: markets, companies, trade and the economy, explained without hype."),
+ "sport":("Sport","Sports news and results from the UK, USA, Canada and around the world."),
+ "pakistan":("Pakistan","News from Pakistan with international relevance: politics, business, technology and major national stories."),
+ "china":("China","News from China, led by artificial intelligence, technology, trade and its impact on the USA, Canada and the UK."),
+ "trending":("Trending","The most-read and fastest-moving stories on Our News right now."),
+}
+for slug,(name,desc) in SECTIONS.items():
+    page=shell; url=f"{BASE}/section/{slug}"; title=f"{name} | Our News"
+    page=re.sub(r"<title>.*?</title>",f"<title>{esc(title)}</title>",page,count=1,flags=re.S)
+    page=re.sub(r'(<link rel="canonical"[^>]*href=")[^"]*(")',r"\g<1>"+url+r"\g<2>",page,count=1)
+    page=re.sub(r'(<meta name="description"[^>]*content=")[^"]*(")',lambda m:m.group(1)+esc(desc)+m.group(2),page,count=1)
+    page=re.sub(r'(<meta property="og:url"[^>]*content=")[^"]*(")',r"\g<1>"+url+r"\g<2>",page,count=1)
+    page=re.sub(r'(<meta property="og:title"[^>]*content=")[^"]*(")',lambda m:m.group(1)+esc(title)+m.group(2),page,count=1)
+    page=re.sub(r'(<meta property="og:description"[^>]*content=")[^"]*(")',lambda m:m.group(1)+esc(desc)+m.group(2),page,count=1)
+    page=re.sub(r'(<meta name="twitter:title"[^>]*content=")[^"]*(")',lambda m:m.group(1)+esc(title)+m.group(2),page,count=1)
+    page=re.sub(r'(<meta name="twitter:description"[^>]*content=")[^"]*(")',lambda m:m.group(1)+esc(desc)+m.group(2),page,count=1)
+    d=os.path.join(repo,"section",slug); os.makedirs(d,exist_ok=True)
+    open(os.path.join(d,"index.html"),"w").write(page)
+    paths.append(f"section/{slug}/index.html")
+urls=[f"  <url><loc>{BASE}/</loc><changefreq>hourly</changefreq><priority>1.0</priority></url>"]
+for slug in SECTIONS:
+    urls.append(f"  <url><loc>{BASE}/section/{slug}</loc><changefreq>daily</changefreq><priority>0.7</priority></url>")
+for a in arts:
+    urls.append(f"  <url><loc>{BASE}/news/{a['slug']}</loc><lastmod>{(a.get('published_at') or '')[:10]}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>")
+open(os.path.join(repo,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"\n".join(urls)+"\n</urlset>\n")
+items=""
+for a in arts:
+    d=datetime.fromisoformat(a["published_at"].replace("Z","+00:00"))
+    items+=f"<item><title>{esc(a['title'])}</title><link>{BASE}/news/{a['slug']}</link><guid>{BASE}/news/{a['slug']}</guid><description>{esc(a.get('excerpt'))}</description><pubDate>{d.strftime('%a, %d %b %Y %H:%M:%S GMT')}</pubDate><author>Our News Desk</author></item>\n"
+open(os.path.join(repo,"feed.xml"),"w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Our News</title><link>{BASE}/</link><description>Trusted News, Always</description><language>en</language>\n{items}</channel></rss>\n')
+cut=datetime.now(timezone.utc)-timedelta(hours=48)
+ns=[a for a in arts if datetime.fromisoformat(a["published_at"].replace("Z","+00:00"))>cut]
+nurls="\n".join(f"<url><loc>{BASE}/news/{a['slug']}</loc><news:news><news:publication><news:name>Our News</news:name><news:language>en</news:language></news:publication><news:publication_date>{a['published_at'][:19]}Z</news:publication_date><news:title>{esc(a['title'])}</news:title></news:news></url>" for a in ns)
+open(os.path.join(repo,"news-sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n'+nurls+"\n</urlset>\n")
+open("/tmp/ournews-paths","wb").write(b"\0".join(p.encode() for p in paths)+b"\0")
+print(len(arts),"articles prerendered,",len(ns),"in news sitemap")

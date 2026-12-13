@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ournews.pages.dev/</loc><changefreq>hourly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://ournews.pages.dev/section/ai</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ournews.pages.dev/section/usa</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ournews.pages.dev/section/canada</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ournews.pages.dev/section/uk</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ournews.pages.dev/section/world</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ournews.pages.dev/section/business</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ournews.pages.dev/section/sport</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ournews.pages.dev/section/pakistan</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ournews.pages.dev/section/china</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ournews.pages.dev/section/trending</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://ournews.pages.dev/news/serbia-explosives-factory-blasts-baric-what-we-know</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://ournews.pages.dev/news/ryanair-jet2-wizz-air-data-breach-what-passengers-should-do</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://ournews.pages.dev/news/california-newsom-ai-emergency-shutoff-executive-order-explained</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
