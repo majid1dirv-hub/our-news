@@ -11,6 +11,25 @@
   <url><loc>https://ournews.pages.dev/section/pakistan</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://ournews.pages.dev/section/china</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://ournews.pages.dev/section/trending</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ournews.pages.dev/news/andy-burnham-plan-for-britain-ai-public-services-guardrails</loc><lastmod>2026-12-17</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/ukraine-war-update-prisoner-exchange-1002-each-next-700</loc><lastmod>2026-12-17</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/google-1-billion-ftc-settlement-schools-turn-off-ai-search</loc><lastmod>2026-12-17</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/us-states-sue-ai-giants-pause-high-risk-models-explained</loc><lastmod>2026-12-17</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/ukraine-war-update-prisoner-swap-500-each-kyiv-strike-seven-killed</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/g20-summit-miami-doral-declaration-trump-xi-ai-guardrails</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/mark-carney-canada-brazil-free-trade-talks-g20-us-tariffs</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/anthropic-economic-index-ai-productivity-jobs-pay-december-2026</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/nemesiis-ai-hacking-us-government-servers-artex-explained</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/g20-miami-final-day-burnham-ai-warning-manchester-compact</loc><lastmod>2026-12-15</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/india-us-interim-trade-deal-signed-tariff-rate-explained</loc><lastmod>2026-12-15</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/openai-skydive-chatgpt-mac-control-who-can-get-it</loc><lastmod>2026-12-15</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/google-gemini-agent-launch-free-us-canada-uk-excluded</loc><lastmod>2026-12-15</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/ukraine-russia-prisoner-swap-3404-holiday-ceasefires-explained</loc><lastmod>2026-12-15</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/ukraine-holiday-ceasefire-prisoner-exchange-3404-dates</loc><lastmod>2026-12-14</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/australia-cyberattacks-woolworths-albanese-ai-chiefs</loc><lastmod>2026-12-14</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/mark-carney-g20-miami-trump-trade-deals-canada</loc><lastmod>2026-12-14</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/serbia-baric-explosion-death-toll-14-investigation-update</loc><lastmod>2026-12-14</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/g20-miami-summit-2026-ai-rules-burnham-carney-trump</loc><lastmod>2026-12-14</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://ournews.pages.dev/news/serbia-explosives-factory-blasts-baric-what-we-know</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://ournews.pages.dev/news/ryanair-jet2-wizz-air-data-breach-what-passengers-should-do</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://ournews.pages.dev/news/california-newsom-ai-emergency-shutoff-executive-order-explained</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
@@ -18,13 +37,13 @@
   <url><loc>https://ournews.pages.dev/news/andy-burnham-g20-miami-ai-guardrails-manchester-compact</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://ournews.pages.dev/news/milwaukee-islamic-dawah-center-shooting-what-we-know</loc><lastmod>2026-12-12</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://ournews.pages.dev/news/principal-financial-401k-outage-what-to-do</loc><lastmod>2026-12-12</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ournews.pages.dev/news/anthony-joshua-beats-tyson-fury-majority-decision-cardiff</loc><lastmod>2026-12-12</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://ournews.pages.dev/news/anthropic-model-7-risk-uncertain-claude-users</loc><lastmod>2026-12-12</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/anthony-joshua-beats-tyson-fury-majority-decision-cardiff</loc><lastmod>2026-12-12</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://ournews.pages.dev/news/chatgpt-gpt-6-3-astra-persistent-mode-price</loc><lastmod>2026-12-12</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ournews.pages.dev/news/nvidia-retain-ownership-ai-systems-china-smuggling</loc><lastmod>2026-12-11</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://ournews.pages.dev/news/time-person-of-the-year-2026-dario-amodei</loc><lastmod>2026-12-11</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ournews.pages.dev/news/why-did-stocks-fall-ai-data-center-debt-nscale</loc><lastmod>2026-12-11</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/nvidia-retain-ownership-ai-systems-china-smuggling</loc><lastmod>2026-12-11</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://ournews.pages.dev/news/ai-cyberattack-unemployment-systems-17-states</loc><lastmod>2026-12-11</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ournews.pages.dev/news/why-did-stocks-fall-ai-data-center-debt-nscale</loc><lastmod>2026-12-11</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://ournews.pages.dev/news/uk-ai-chatbot-regulation-consultation-explained</loc><lastmod>2026-12-10</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://ournews.pages.dev/news/fed-rate-hike-december-2026-uk-canada-impact</loc><lastmod>2026-12-10</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://ournews.pages.dev/news/broadcom-ai-chip-revenue-custom-chips-vs-nvidia</loc><lastmod>2026-12-10</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
