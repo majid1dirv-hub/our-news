@@ -40,16 +40,18 @@
   })();
 </script>
 <link rel="canonical" id="canonicalLink" href="https://ournews.pages.dev/news/google-nano-banana-3-image-model-layers" />
-<meta property="og:type" id="ogType" content="website" />
-<meta property="og:url" id="ogUrl" content="https://ournews.pages.dev/" />
+<meta property="og:type" id="ogType" content="article" />
+<meta property="og:url" id="ogUrl" content="https://ournews.pages.dev/news/google-nano-banana-3-image-model-layers" />
 <meta property="og:site_name" content="Our News" />
-<meta property="og:title" id="ogTitle" content="Our News — Trusted News, Always" />
-<meta property="og:description" id="ogDesc" content="International news for the USA, Canada and the UK — AI news first, plus politics, business, technology and sport." />
-<meta property="og:image" id="ogImage" content="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" />
+<meta property="og:title" id="ogTitle" content="Google Launches Nano Banana 3, the AI Image Model You Can Edit Layer by Layer" />
+<meta property="og:description" id="ogDesc" content="Google DeepMind&#x27;s Nano Banana 3 lets users edit individual elements of an AI image, work in layers and export transparent backgrounds — a big step toward professional control." />
+<meta property="og:image" id="ogImage" content="https://images.unsplash.com/photo-1737644467636-6b0053476bb2?q=80&amp;w=1080" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" id="twTitle" content="Our News — Trusted News, Always" />
-<meta name="twitter:description" id="twDesc" content="International news for the USA, Canada and the UK — AI news first." />
-<meta name="twitter:image" id="twImage" content="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" />
+<meta name="twitter:title" id="twTitle" content="Google Launches Nano Banana 3, the AI Image Model You Can Edit Layer by Layer" />
+<meta name="twitter:description" id="twDesc" content="Google DeepMind&#x27;s Nano Banana 3 lets users edit individual elements of an AI image, work in layers and export transparent backgrounds — a big step toward professional control." />
+<meta name="twitter:image" id="twImage" content="https://images.unsplash.com/photo-1737644467636-6b0053476bb2?q=80&amp;w=1080" />
+<meta property="og:image:alt" id="ogImageAlt" content="Google Launches Nano Banana 3, the AI Image Model You Can Edit Layer by Layer" />
+<meta property="article:publisher" content="Our News" />
 <link rel="icon" type="image/png" href="https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png" />
 <link rel="apple-touch-icon" href="https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -798,7 +800,7 @@ a:active .nav-icon,button:active .nav-icon{transform:scale(.85)}
 @media (prefers-reduced-motion:reduce){.hrow{scroll-behavior:auto}}
 
 </style>
-</head>
+<meta property="article:published_time" content="2026-12-09 15:28:46.297907+00" /><meta property="article:author" content="Our News Desk" /></head>
 <body>
 
 <header>
@@ -887,7 +889,7 @@ a:active .nav-icon,button:active .nav-icon{transform:scale(.85)}
     </div>
     <div class="bottom">
       <span>© <span id="copyYear">2026</span> Our News. All rights reserved.</span>
-      <span id="sampleNote">Sample stories are shown to present the layout of each section ahead of full news publishing.</span>
+      <span id="sampleNote">Live stories could not be loaded right now — the sample explainers below show our layout only and are not today's news. Please refresh in a moment.</span>
     </div>
   </div>
 </footer>
@@ -1468,7 +1470,7 @@ function loadFromSupabase(){
     if(note) note.textContent = "Stories are published by the Our News newsroom and updated as events develop.";
     if(refreshChrome) refreshChrome();
     render(true); /* soft refresh: keep the reader's scroll position */
-  }).catch(function(){ /* backend unreachable — samples stay */ });
+  }).catch(function(){ var n=document.getElementById('sampleNote'); if(n) n.textContent='Live stories could not be loaded right now — sample explainers below are layout examples, not today\'s news. Please refresh.'; });
 }
 
 /* ================= State ================= */
@@ -1782,7 +1784,7 @@ function initHeroCarousel(){
   if(dotsWrap) dotsWrap.querySelectorAll("button").forEach(function(b){
     b.addEventListener("click", function(){ goTo(parseInt(b.getAttribute("data-slide"), 10) || 0); restart(); });
   });
-  function restart(){ if(_heroTimer) clearInterval(_heroTimer); _heroTimer = setInterval(function(){ goTo(idx + 1); }, 5500); }
+  function restart(){ if(_heroTimer) clearInterval(_heroTimer); if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; _heroTimer = setInterval(function(){ goTo(idx + 1); }, 5500); }
   var carousel = document.getElementById("heroCarousel");
   if(carousel){
     carousel.addEventListener("mouseenter", function(){ if(_heroTimer) clearInterval(_heroTimer); });
@@ -2564,7 +2566,7 @@ function render(keepScroll){
     }
     showTick();
     if(tickerTimer) clearInterval(tickerTimer);
-    tickerTimer = setInterval(showTick, 6000);
+    if(!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) tickerTimer = setInterval(showTick, 6000);
     setActiveNav(parseRoute());
   }
   refreshChrome = buildChrome;
