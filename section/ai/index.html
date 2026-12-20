@@ -50,6 +50,8 @@
 <meta name="twitter:title" id="twTitle" content="AI News | Our News" />
 <meta name="twitter:description" id="twDesc" content="Latest artificial intelligence news: AI models, safety, regulation and the companies building them, covered for readers in the USA, Canada and the UK." />
 <meta name="twitter:image" id="twImage" content="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" />
+<meta property="og:image:alt" id="ogImageAlt" content="Our News — international news for the USA, Canada and the UK" />
+<meta property="article:publisher" content="Our News" />
 <link rel="icon" type="image/png" href="https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png" />
 <link rel="apple-touch-icon" href="https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -887,7 +889,7 @@ a:active .nav-icon,button:active .nav-icon{transform:scale(.85)}
     </div>
     <div class="bottom">
       <span>© <span id="copyYear">2026</span> Our News. All rights reserved.</span>
-      <span id="sampleNote">Sample stories are shown to present the layout of each section ahead of full news publishing.</span>
+      <span id="sampleNote">Live stories could not be loaded right now — the sample explainers below show our layout only and are not today's news. Please refresh in a moment.</span>
     </div>
   </div>
 </footer>
@@ -1468,7 +1470,7 @@ function loadFromSupabase(){
     if(note) note.textContent = "Stories are published by the Our News newsroom and updated as events develop.";
     if(refreshChrome) refreshChrome();
     render(true); /* soft refresh: keep the reader's scroll position */
-  }).catch(function(){ /* backend unreachable — samples stay */ });
+  }).catch(function(){ var n=document.getElementById('sampleNote'); if(n) n.textContent='Live stories could not be loaded right now — sample explainers below are layout examples, not today\'s news. Please refresh.'; });
 }
 
 /* ================= State ================= */
@@ -1782,7 +1784,7 @@ function initHeroCarousel(){
   if(dotsWrap) dotsWrap.querySelectorAll("button").forEach(function(b){
     b.addEventListener("click", function(){ goTo(parseInt(b.getAttribute("data-slide"), 10) || 0); restart(); });
   });
-  function restart(){ if(_heroTimer) clearInterval(_heroTimer); _heroTimer = setInterval(function(){ goTo(idx + 1); }, 5500); }
+  function restart(){ if(_heroTimer) clearInterval(_heroTimer); if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; _heroTimer = setInterval(function(){ goTo(idx + 1); }, 5500); }
   var carousel = document.getElementById("heroCarousel");
   if(carousel){
     carousel.addEventListener("mouseenter", function(){ if(_heroTimer) clearInterval(_heroTimer); });
@@ -2564,7 +2566,7 @@ function render(keepScroll){
     }
     showTick();
     if(tickerTimer) clearInterval(tickerTimer);
-    tickerTimer = setInterval(showTick, 6000);
+    if(!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) tickerTimer = setInterval(showTick, 6000);
     setActiveNav(parseRoute());
   }
   refreshChrome = buildChrome;
