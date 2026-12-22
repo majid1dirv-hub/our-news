@@ -169,7 +169,9 @@ main{padding:22px 0 40px}
 .section-head a{margin-left:auto;font-size:.85rem;font-weight:700;color:var(--navy-3);white-space:nowrap}
 :root[data-theme="dark"] .section-head a{color:#9db9ec}
 @media (prefers-color-scheme: dark){.section-head a{color:#9db9ec}.section-head{border-bottom-color:#33507f}}
-.chiprow{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:4px 0 6px}
+.chiprow,.filterrow{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:4px 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.filterrow::-webkit-scrollbar{display:none}
+.filterrow a{flex:none;white-space:nowrap}
 .chiprow a{flex:none;background:var(--card);border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-size:.87rem;font-weight:600;min-height:2.5rem;display:inline-flex;align-items:center}
 .chiprow a.active{background:var(--navy);color:#fff;border-color:var(--navy)}
 .chiprow a.ai{border-color:var(--red);color:var(--red);font-weight:800}
@@ -287,7 +289,7 @@ main{padding:22px 0 40px}
 .faq-box .faq-item h3{margin:0 0 4px;font-size:.97rem;font-family:"Libre Franklin",sans-serif}
 .faq-box .faq-item p{margin:0;font-size:.93rem;line-height:1.65;color:var(--ink-2)}
 /* Category page intro (topical authority) */
-.cat-intro{color:var(--ink-2);line-height:1.68;font-size:.99rem;max-width:78ch;margin:0 0 8px}
+.cat-intro{color:var(--ink-2);line-height:1.5;font-size:.92rem;max-width:70ch;margin:0 0 6px}
 /* Publisher line inside the author box */
 .author-box .ab-pub{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.83rem;color:var(--muted);line-height:1.6}
 .author-box .ab-pub strong{color:var(--ink-2)}
@@ -1004,7 +1006,7 @@ function catName(slug){ for(var i=0;i<CATEGORIES.length;i++) if(CATEGORIES[i].sl
    for whom, and the standard every story is held to. Shown under the
    section heading on /section/<slug> pages. */
 var CAT_INTROS = {
-  ai: "Artificial intelligence news from the Our News AI desk — new models and products, the companies building them, research breakthroughs, regulation, and what the technology means for work, business and everyday life. Every story is verified against named sources before publication, and explainers set out the background behind the headlines.",
+  ai: "AI models, companies, research and regulation — verified against named sources.",
   usa: "News from the United States — Washington politics, the White House and Congress, the economy, the courts, severe weather and the stories shaping American life. Our USA coverage is reported where it happens and written for readers in the United States, Canada and the United Kingdom.",
   uk: "News from the United Kingdom — Westminster and government, the economy, the NHS, education, sport and culture. Stories are reported from the place they happen, with the context readers need to understand what a decision in London means for the rest of the country.",
   canada: "News from Canada — Ottawa and federal politics, the provinces, the economy, immigration, weather and Canadian life, from Toronto and Vancouver to the smallest communities in between. Coverage is written for Canadian readers and for the wider audience that follows Canada closely.",
@@ -1934,7 +1936,7 @@ function viewCategories(filter){
   if(cat && (!catVisible(cat.slug) || !catHasStories(cat.slug))) cat = null;
   var h = '<div class="page"><h1>Explore</h1>' +
     '<p style="color:var(--ink-2);line-height:1.6;max-width:640px;margin:8px 0 4px">News from the United States, Canada, the United Kingdom, China, Pakistan and the whole world, all in one place below.</p></div>';
-  h += '<nav aria-label="Filter Explore by section" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"><a class="btn small' + (!cat?'':' ghost') + '" href="/categories">All</a>' + CATEGORIES.filter(function(c){return c.slug!=="latest"&&catHasStories(c.slug);}).map(function(c){return '<a class="btn small' + (cat&&cat.slug===c.slug?'':' ghost') + '" href="/categories?cat=' + c.slug + '">' + esc(c.short) + '</a>';}).join("") + '</nav>';
+  h += '<nav class="filterrow" aria-label="Filter Explore by section" style="margin:10px 0"><a class="btn small' + (!cat?'':' ghost') + '" href="/categories">All</a>' + CATEGORIES.filter(function(c){return c.slug!=="latest"&&catHasStories(c.slug);}).map(function(c){return '<a class="btn small' + (cat&&cat.slug===c.slug?'':' ghost') + '" href="/categories?cat=' + c.slug + '">' + esc(c.short) + '</a>';}).join("") + '</nav>';
   if(cat){
     var list = catArticles(cat.slug);
     h += '<div class="section-head"><h2><span class="bar">|</span> ' + esc(cat.name) + '</h2><a href="/section/' + cat.slug + '">Open the ' + esc(cat.short) + ' section \u2192</a></div>';
@@ -1962,7 +1964,7 @@ function viewCategory(slug){
   h += '<div class="page"><h1>' + (slug==="trending" ? 'Latest Stories' : esc(c.name) + (slug==="ai" || slug==="latest" ? ' News' : '')) + '</h1></div>';
   var intro = catIntro(slug);
   if(intro) h += '<p class="cat-intro">' + intro + '</p>';
-  if(slug==="ai"){ var topics={}; catArticles("ai").forEach(function(a){(a.tags||[]).forEach(function(t){topics[t]=(topics[t]||0)+1;});}); var tl=Object.keys(topics).sort(function(a,b){return topics[b]-topics[a];}).slice(0,12); if(tl.length) h += '<nav aria-label="Filter AI news by topic" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><a class="btn small' + (!topic?'':' ghost') + '" href="/section/ai">All AI</a>' + tl.map(function(t){return '<a class="btn small' + (topic===t?'':' ghost') + '" href="/section/ai?topic=' + encodeURIComponent(t) + '">' + esc(t) + ' (' + topics[t] + ')</a>';}).join("") + '</nav>'; }
+  if(slug==="ai"){ var topics={}; catArticles("ai").forEach(function(a){(a.tags||[]).forEach(function(t){topics[t]=(topics[t]||0)+1;});}); var tl=Object.keys(topics).sort(function(a,b){return topics[b]-topics[a];}).slice(0,12); if(tl.length) h += '<nav class="filterrow" aria-label="Filter AI news by topic" style="margin:8px 0"><a class="btn small' + (!topic?'':' ghost') + '" href="/section/ai">All AI</a>' + tl.map(function(t){return '<a class="btn small' + (topic===t?'':' ghost') + '" href="/section/ai?topic=' + encodeURIComponent(t) + '">' + esc(t) + ' (' + topics[t] + ')</a>';}).join("") + '</nav>'; }
   if(list.length && list.length<5) h += '<p class="notice" role="status">Coverage in this section is currently limited — ' + list.length + (list.length===1?' story is':' stories are') + ' published here so far. We add stories only when verified.</p>';
   if(list.length){
     /* Photo cards in a scrolling row, exactly like the homepage sections:
