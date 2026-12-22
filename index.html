@@ -992,13 +992,7 @@ var CATEGORIES = [
   {slug:"latest", name:"Latest", short:"Latest"}
 ];
 var AUTHORS = [
-  {name:"Emma Clarke", role:"AI & Technology Editor"},
-  {name:"James Whitfield", role:"Washington Correspondent"},
-  {name:"Sarah Mitchell", role:"London Correspondent"},
-  {name:"Daniel Roy", role:"Ottawa Correspondent"},
-  {name:"Priya Shah", role:"Business Reporter"},
-  {name:"Tom Becker", role:"Sports Reporter"},
-  {name:"Our News Wire", role:"Newsroom"}
+  {name:"Our News Desk", role:"Newsroom"}
 ];
 function catName(slug){ for(var i=0;i<CATEGORIES.length;i++) if(CATEGORIES[i].slug===slug) return CATEGORIES[i].name; return slug; }
 /* Section introductions — one descriptive paragraph per category page,
@@ -1027,7 +1021,7 @@ var ARTICLES = [
   id:"sample-ai-workplace", cat:"ai", also:["technology"], place:"OUR NEWS EXPLAINER",
   title:"How artificial intelligence is changing the everyday workplace",
   excerpt:"From drafting emails to analysing spreadsheets, AI assistants are quietly becoming part of the working day. This sample explainer shows how Our News will present its lead AI coverage \u2014 clear structure, key points up front, and sources on the page.",
-  author:"Emma Clarke", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
+  author:"Our News Desk", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
   img:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=70", imgAlt:"Data centre servers representing artificial intelligence infrastructure",
   imgCaption:"Data centre cabling behind the AI services covered by our lead desk. Photo: Taylor Vick / Unsplash.",
   status:"Confirmed", featured:true, trend:95,
@@ -1043,7 +1037,7 @@ var ARTICLES = [
   id:"sample-washington-bill", cat:"politics", also:["usa"], place:"WASHINGTON EXPLAINER",
   title:"How a bill becomes law in Washington, explained simply",
   excerpt:"Committees, floor votes, conference reports and a presidential signature \u2014 the journey of American legislation, step by step. A sample explainer from the politics desk.",
-  author:"James Whitfield", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
+  author:"Our News Desk", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
   img:"https://images.unsplash.com/photo-1594581979864-36977b15d0dc?auto=format&fit=crop&w=800&q=70", imgAlt:"The United States Capitol building in Washington",
   imgCaption:"The US Capitol at golden hour, home of the Senate and the House of Representatives. Photo: Andy Feliciotti / Unsplash.",
   status:"Confirmed", featured:true, trend:82,
@@ -1059,7 +1053,7 @@ var ARTICLES = [
   id:"sample-big-ben", cat:"uk", also:["travel"], place:"LONDON FEATURE",
   title:"The story of Big Ben: how London\u2019s great clock became a global icon",
   excerpt:"Strictly speaking, Big Ben is the bell, not the tower. A short sample feature on the name the whole world uses for the Elizabeth Tower at Westminster.",
-  author:"Sarah Mitchell", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
+  author:"Our News Desk", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
   img:"https://images.unsplash.com/photo-1486299267070-83823f5448dd?auto=format&fit=crop&w=800&q=70", imgAlt:"The Palace of Westminster and Big Ben in London",
   imgCaption:"Big Ben and the Elizabeth Tower at the Palace of Westminster. Photo: Marcin Nowak / Unsplash.",
   status:"Confirmed", featured:true, trend:78,
@@ -1075,7 +1069,7 @@ var ARTICLES = [
   id:"sample-toronto-winter", cat:"canada", also:["lifestyle","travel"], place:"TORONTO FEATURE",
   title:"Toronto in winter: a local\u2019s guide to enjoying the cold",
   excerpt:"Skating trails, underground walkways and the case for embracing the season \u2014 a sample lifestyle feature from the Canada desk.",
-  author:"Daniel Roy", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
+  author:"Our News Desk", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
   img:"https://images.unsplash.com/photo-1507992781348-310259076fe0?auto=format&fit=crop&w=800&q=70", imgAlt:"Toronto skyline and the CN Tower at twilight",
   imgCaption:"Toronto\u2019s skyline and the CN Tower across the harbour at golden hour. Photo: Berkay Gumustekin / Unsplash.",
   status:"Confirmed", featured:false, trend:70,
@@ -1091,7 +1085,7 @@ var ARTICLES = [
   id:"sample-ftse-explainer", cat:"business", also:["uk"], place:"LONDON EXPLAINER",
   title:"What the FTSE 100 actually is \u2014 and why it matters to your pension",
   excerpt:"It is quoted on every news bulletin, but what does the FTSE 100 measure, and why does its rise and fall reach into ordinary savings? A sample business explainer.",
-  author:"Priya Shah", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
+  author:"Our News Desk", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
   img:"https://images.unsplash.com/photo-1768586429849-b35799b5cb2d?auto=format&fit=crop&w=800&q=70", imgAlt:"The City of London financial district at dusk",
   imgCaption:"City of London skyscrapers, home of the London Stock Exchange. Photo: Daniel H\u00f6he / Unsplash.",
   status:"Confirmed", featured:false, trend:74,
@@ -1107,7 +1101,7 @@ var ARTICLES = [
   id:"sample-premier-league-basics", cat:"sports", also:["uk"], place:"FOOTBALL EXPLAINER",
   title:"Premier League basics: how the title race, Europe and relegation are decided",
   excerpt:"Thirty-eight games, three points for a win, and everything from the championship to the drop settled by May. A sample guide to England\u2019s top flight.",
-  author:"Tom Becker", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
+  author:"Our News Desk", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
   img:"https://images.unsplash.com/photo-1629217855633-79a6925d6c47?auto=format&fit=crop&w=800&q=70", imgAlt:"Football supporters celebrating in a packed stadium",
   imgCaption:"Supporters watching football in a packed stadium on matchday. Photo: Krzysztof Dubiel / Unsplash.",
   status:"Confirmed", featured:false, trend:72,
@@ -1123,7 +1117,7 @@ var ARTICLES = [
   id:"sample-time-zones", cat:"world", also:["science"], place:"WORLD FEATURE",
   title:"How time zones were invented: the day the world set its clocks",
   excerpt:"Railways, telegraphs and one very confusing afternoon in 1883 \u2014 how standard time replaced thousands of local times. A sample feature from the world desk.",
-  author:"Our News Wire", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
+  author:"Our News Desk", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
   img:"https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=800&q=70", imgAlt:"Lower Manhattan at dusk, New York City",
   imgCaption:"Manhattan at night \u2014 New York, five hours behind London on the clock the world agreed in the 1880s. Photo: Jonathan Roger / Unsplash.",
   status:"Confirmed", featured:false, trend:64,
@@ -1139,7 +1133,7 @@ var ARTICLES = [
   id:"sample-sleep-science", cat:"health", also:["science","lifestyle"], place:"HEALTH FEATURE",
   title:"Sleep, screens and the science of a better night\u2019s rest",
   excerpt:"What researchers actually know about blue light, routines and the last hour before bed. A sample health feature \u2014 no miracle cures, just the evidence.",
-  author:"Sarah Mitchell", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
+  author:"Our News Desk", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
   img:"https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=800&q=70", imgAlt:"A doctor reviewing results with a patient in a hospital",
   imgCaption:"A doctor talking with a patient \u2014 health coverage on Our News separates evidence from hype. Photo: National Cancer Institute / Unsplash.",
   status:"Confirmed", featured:false, trend:60,
@@ -1155,7 +1149,7 @@ var ARTICLES = [
   id:"sample-llm-explainer", cat:"ai", also:["technology","science"], place:"TECH EXPLAINER",
   title:"What is a large language model? The technology behind the chatbots, in plain English",
   excerpt:"They power the chatbots millions of people now use every day, yet few can say how they actually work. A sample explainer on tokens, training and prediction.",
-  author:"Emma Clarke", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
+  author:"Our News Desk", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
   img:"https://images.unsplash.com/photo-1506399558188-acca6f8cbf41?auto=format&fit=crop&w=800&q=70", imgAlt:"Rows of server racks in a data centre",
   imgCaption:"Rows of server racks in a data centre \u2014 the AI desk\u2019s explainers favour clarity over hype. Photo: imgix / Unsplash.",
   status:"Confirmed", featured:false, trend:68,
@@ -1171,7 +1165,7 @@ var ARTICLES = [
   id:"sample-ai-classroom", cat:"education", also:["ai","technology"], place:"EDUCATION FEATURE",
   title:"AI in the classroom: how schools are adapting to the chatbot era",
   excerpt:"Bans gave way to guidelines, and guidelines are giving way to new kinds of homework. A sample education feature on teaching when answers are one prompt away.",
-  author:"Daniel Roy", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
+  author:"Our News Desk", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
   img:"https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=70", imgAlt:"Students in a classroom with their teacher presenting a lesson",
   imgCaption:"A classroom lesson in progress \u2014 education coverage focuses on what changes for students and teachers. Photo: Quilia / Unsplash.",
   status:"Confirmed", featured:false, trend:58,
@@ -1275,8 +1269,8 @@ function mapSbArticle(row, idx){
     place: catName(cat).toUpperCase(),
     title: row.title || "",
     excerpt: excerpt,
-    author: (authRow && authRow.name) || row.author_name || "Our News Wire",
-    authorPhoto: (authRow && authRow.photo_url) || "",
+    author: "Our News Desk",
+    authorPhoto: "",
     date: pub ? String(pub).slice(0,10) : "",
     pubAt: pub,
     dateLabel: sbDateLabel(pub),
@@ -1357,8 +1351,29 @@ function trackPageview(){
       body: JSON.stringify(payload),
       keepalive: true
     }).catch(function(){});
+    startHeartbeat();
   } catch(e){}
 }
+var _hbTimer=null,_pageStartAt=Date.now(),_lastBeatAt=Date.now();
+function sendVisitEvent(type,dur){
+  try{
+    var sid=sessionStorage.getItem("on_sid"); if(!sid)return;
+    fetch(SB_URL+"/rest/v1/site_visits",{method:"POST",headers:{"apikey":SB_ANON_KEY,"Authorization":"Bearer "+SB_ANON_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({session_id:sid,event_type:type,path:location.pathname||"/",referrer:document.referrer||null,user_agent:navigator.userAgent||"",duration_seconds:dur||null}),keepalive:true}).catch(function(){});
+  }catch(e){}
+}
+function startHeartbeat(){
+  _pageStartAt=Date.now(); _lastBeatAt=Date.now();
+  if(_hbTimer)clearInterval(_hbTimer);
+  _hbTimer=setInterval(function(){
+    if(document.visibilityState!=="visible"){_lastBeatAt=Date.now();return;}
+    var now=Date.now(),dur=Math.min(120,Math.round((now-_lastBeatAt)/1000));_lastBeatAt=now;
+    if(dur>=5)sendVisitEvent("heartbeat",dur);
+  },30000);
+}
+window.addEventListener("pagehide",function(){
+  var dur=Math.min(1800,Math.round((Date.now()-_lastBeatAt)/1000));
+  if(dur>=3)sendVisitEvent("heartbeat",dur);
+});
 /* Reports loader — reads site_visits back (newest 5,000 rows) and
    computes real totals in the browser: total views, distinct
    sessions, today, last 7 days, top pages, top referrers and the
@@ -1368,16 +1383,22 @@ function loadVisitorReports(){
   var statusEl = document.getElementById("repStatus");
   var setN = function(id, v){ var el = document.getElementById(id); if(el) el.textContent = v; };
   if(statusEl) statusEl.textContent = "Loading visitor data from Supabase (site_visits)…";
-  sbFetch("/rest/v1/site_visits?select=session_id,event_type,path,referrer,user_agent,created_at&order=created_at.desc&limit=5000").then(function(rows){
+  sbFetch("/rest/v1/site_visits?select=session_id,event_type,path,referrer,user_agent,created_at,duration_seconds&order=created_at.desc&limit=5000").then(function(rows){
     rows = rows || [];
     var sessions = {};
     var todayCount = 0, weekCount = 0;
     var now = new Date();
     var startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
     var startWeek = now.getTime() - 7 * 24 * 60 * 60 * 1000;
-    var byPath = {}, byRef = {};
+    var byPath = {}, byRef = {}, dwellByPath = {}, dwellBySession = {}, pageviews = 0, totalDwell = 0;
     rows.forEach(function(r){
       if(r.session_id) sessions[r.session_id] = 1;
+      if(r.event_type === "heartbeat"){
+        var d = Number(r.duration_seconds) || 0;
+        if(d > 0 && d <= 1800){ totalDwell += d; var hp = r.path || "/"; dwellByPath[hp] = (dwellByPath[hp] || 0) + d; if(r.session_id) dwellBySession[r.session_id] = (dwellBySession[r.session_id] || 0) + d; }
+        return;
+      }
+      pageviews++;
       var t = r.created_at ? new Date(r.created_at).getTime() : NaN;
       if(!isNaN(t)){
         if(t >= startToday) todayCount++;
@@ -1391,7 +1412,11 @@ function loadVisitorReports(){
       byRef[refLabel] = (byRef[refLabel] || 0) + 1;
     });
     var sessionCount = Object.keys(sessions).length;
-    setN("repTotal", String(rows.length >= 5000 ? "5,000+" : rows.length));
+    setN("repTotal", String(pageviews));
+    var fmtDur = function(sec){ sec=Math.round(sec||0); if(!sec)return "—"; var m=Math.floor(sec/60),x=sec%60; return m ? m+"m "+x+"s" : x+"s"; };
+    setN("repAvgPage", pageviews ? fmtDur(totalDwell/pageviews) : "—");
+    setN("repAvgSession", sessionCount ? fmtDur(totalDwell/sessionCount) : "—");
+    setN("repPagesSession", sessionCount ? (pageviews/sessionCount).toFixed(1) : "—");
     setN("repSessions", String(sessionCount));
     setN("repToday", String(todayCount));
     setN("repWeek", String(weekCount));
@@ -1399,8 +1424,8 @@ function loadVisitorReports(){
     var topEl = document.getElementById("repTopPages");
     if(topEl){
       topEl.innerHTML = topPages.length
-        ? topPages.map(function(x, i){ return '<tr><td>' + (i+1) + '</td><td><a href="' + esc(x[0]) + '" style="text-decoration:underline">' + esc(x[0]) + '</a></td><td><strong>' + x[1] + '</strong></td><td>' + (rows.length ? Math.round(x[1]*100/rows.length) + '%' : '—') + '</td></tr>'; }).join("")
-        : '<tr><td colspan="4" class="mini">No visits recorded yet. Visits appear here as readers open pages — the beacon on this page has already recorded this visit.</td></tr>';
+        ? topPages.map(function(x, i){ return '<tr><td>' + (i+1) + '</td><td><a href="' + esc(x[0]) + '" style="text-decoration:underline">' + esc(x[0]) + '</a></td><td><strong>' + x[1] + '</strong></td><td>' + (dwellByPath[x[0]] ? fmtDur(dwellByPath[x[0]]/x[1]) : '—') + '</td><td>' + (pageviews ? Math.round(x[1]*100/Math.max(1,pageviews)) + '%' : '—') + '</td></tr>'; }).join("")
+        : '<tr><td colspan="5" class="mini">No visits recorded yet. Visits appear here as readers open pages — the beacon on this page has already recorded this visit.</td></tr>';
     }
     var refPages = Object.keys(byRef).map(function(k){ return [k, byRef[k]]; }).sort(function(a,b){ return b[1]-a[1]; }).slice(0,8);
     var refEl = document.getElementById("repReferrers");
@@ -1411,7 +1436,7 @@ function loadVisitorReports(){
     }
     var recEl = document.getElementById("repRecent");
     if(recEl){
-      var recent = rows.slice(0,15);
+      var recent = rows.filter(function(r){return r.event_type!=="heartbeat";}).slice(0,15);
       recEl.innerHTML = recent.length
         ? recent.map(function(r){
             var when = r.created_at ? new Date(r.created_at) : null;
@@ -1423,11 +1448,11 @@ function loadVisitorReports(){
     }
     if(statusEl){
       statusEl.innerHTML = rows.length
-        ? "Live data from Supabase table <strong>site_visits</strong> — " + rows.length + " pageview(s) loaded, updated " + new Date().toLocaleTimeString() + ". Refresh any time with the button above."
+        ? "Live data from Supabase table <strong>site_visits</strong> — " + pageviews + " pageview(s) loaded, updated " + new Date().toLocaleTimeString() + ". Refresh any time with the button above."
         : "Connected to Supabase table <strong>site_visits</strong> — no visits recorded yet. The beacon is active: this admin visit itself is recorded as a pageview of /admin, and reader visits will appear here as they happen.";
     }
   }).catch(function(err){
-    setN("repTotal", "—"); setN("repSessions", "—"); setN("repToday", "—"); setN("repWeek", "—");
+    setN("repTotal", "—"); setN("repSessions", "—"); setN("repToday", "—"); setN("repWeek", "—"); setN("repAvgPage","—"); setN("repAvgSession","—"); setN("repPagesSession","—");
     if(statusEl) statusEl.innerHTML = "Could not load visitor data from Supabase right now (" + esc(String(err && err.message ? err.message : err)) + "). No numbers are shown rather than invented ones — check the connection and press Refresh.";
     var topEl2 = document.getElementById("repTopPages");
     if(topEl2) topEl2.innerHTML = '<tr><td colspan="4" class="mini">Visitor data unavailable — see the note above.</td></tr>';
@@ -1598,7 +1623,7 @@ var SITE_ORIGIN = "https://ournews.pages.dev";
 /* Owner configuration: set these only to real, verified values.
    Empty = not configured; forms then show an honest setup state and
    never claim success. (Static site: no server env vars at runtime.) */
-var OWNER_CONFIG = { contactEmail:"", newsletterEndpoint:"", xProfileUrl:"" };
+var OWNER_CONFIG = { contactEmail:"omazy.official@gmail.com", newsletterEndpoint:"", xProfileUrl:"" };
 var SITE_URL = SITE_ORIGIN + "/";
 function articlePath(id){ return "/news/" + id; }
 function sectionPath(slug){ return "/section/" + slug; }
@@ -2085,7 +2110,7 @@ function viewArticle(id){
   /* JSON-LD NewsArticle */
   var cleanUrl = articleUrl(a);
   var pubISO = a.pubAt || (a.date ? a.date + "T00:00:00Z" : a.date);
-  var ld = {"@context":"https://schema.org","@type":"NewsArticle","headline":a.title.replace(/<[^>]+>/g,""),"url":cleanUrl,"mainEntityOfPage":{"@type":"WebPage","@id":cleanUrl},"datePublished":pubISO,"dateModified":pubISO,"author":{"@type":"Person","name":a.author,"jobTitle":authorRole(a.author)},"publisher":{"@type":"NewsMediaOrganization","name":"Our News","url":SITE_ORIGIN + "/","logo":{"@type":"ImageObject","url":LOGO_URL}},"image":[a.img],"description":(a.seoDesc || a.excerpt || ""),"articleSection":catName(a.cat),"keywords":a.tags.join(", "),"inLanguage":"en","isAccessibleForFree":true};
+  var ld = {"@context":"https://schema.org","@type":"NewsArticle","headline":a.title.replace(/<[^>]+>/g,""),"url":cleanUrl,"mainEntityOfPage":{"@type":"WebPage","@id":cleanUrl},"datePublished":pubISO,"dateModified":pubISO,"author":{"@type":"Organization","name":"Our News Desk"},"publisher":{"@type":"NewsMediaOrganization","name":"Our News","url":SITE_ORIGIN + "/","logo":{"@type":"ImageObject","url":LOGO_URL}},"image":[a.img],"description":(a.seoDesc || a.excerpt || ""),"articleSection":catName(a.cat),"keywords":a.tags.join(", "),"inLanguage":"en","isAccessibleForFree":true};
   var crumbsLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":SITE_ORIGIN + "/"},{"@type":"ListItem","position":2,"name":catName(a.cat),"item":sectionUrl(a.cat)},{"@type":"ListItem","position":3,"name":a.title.replace(/<[^>]+>/g,""),"item":cleanUrl}]};
   h += '<script type="application/ld+json">' + JSON.stringify(ld).replace(/<\/script/g,"<\\/script") + '<\/script>';
   h += '<script type="application/ld+json">' + JSON.stringify(crumbsLd).replace(/<\/script/g,"<\\/script") + '<\/script>';
@@ -2127,7 +2152,7 @@ var STATIC_PAGES = {
     '<h2>Our promise</h2>' +
     '<p>Trusted News, Always \u2014 accurate first, fast second, and clear about what is confirmed and what is still developing.</p>' },
   contact: { title:"Contact Us", body:
-     '<p>Send the newsroom a message \u2014 a news tip, a correction, a question about a story, or feedback on the site.</p><div class="notice" role="status"><strong>Contact delivery is not set up yet.</strong> No newsroom email address is configured, so this form cannot send messages yet. Nothing you type here is transmitted.</div>' +
+     '<p>Send the newsroom a message \u2014 a news tip, a correction, a question about a story, feedback on the site, or an advertising enquiry.</p><div class="notice" role="status"><strong>Email:</strong> <a href="mailto:omazy.official@gmail.com">omazy.official@gmail.com</a> \u2014 including for advertising. The form below opens your email app addressed to us.</div>' +
     '<form id="contactForm" style="max-width:560px;margin-top:20px">' +
     '<div class="field"><label for="cfName">Your name</label><input type="text" id="cfName" required placeholder="Your name" /></div>' +
     '<div class="field"><label for="cfTopic">Topic</label><select id="cfTopic"><option>News tip</option><option>Correction</option><option>Question about a story</option><option>Feedback</option><option>Advertising</option><option>Other</option></select></div>' +
@@ -2167,7 +2192,7 @@ var STATIC_PAGES = {
     '<h2>Counting readers</h2>' +
     '<p>To know whether anyone is reading, each page view records the page address, the referring page (where you arrived from, if your browser shares it), your browser type, and a random session number that exists only in this browser tab and is deleted when the tab closes. No name, email address or account is attached to it, and it is used only to count total visits, visits per page and visits per day. The site also uses Google Analytics (GA4), which measures visits and engagement under Google\u2019s own privacy policy.</p>' +
     '<h2>Contacting us</h2>' +
-     '<p>The contact form and newsletter signup are not connected to a configured email address or newsletter provider at present, so they do not transmit or store anything you type. This page will be updated when a real contact route is configured.</p><h2>Advertising and publishing systems</h2><p>Articles are researched from named, reputable sources and published through our publishing system (Supabase). The site carries third-party advertising, including Monetag advertising scripts; advertising helps fund the site and we may earn revenue from ads shown to readers. Those third-party ad services may set or read cookies and receive technical information under their own policies. Google Analytics is described above. We do not state a retention period here because none has been verified for publication.</p>' +
+     '<p>You can contact Our News, including about advertising, at <a href="mailto:omazy.official@gmail.com">omazy.official@gmail.com</a>. The contact form opens your email app; the newsletter signup is not connected to a provider yet and does not collect addresses.</p><h2>Advertising and publishing systems</h2><p>Articles are researched from named, reputable sources and published through our publishing system (Supabase). The site carries third-party advertising, including Monetag advertising scripts; advertising helps fund the site and we may earn revenue from ads shown to readers. Those third-party ad services may set or read cookies and receive technical information under their own policies. Google Analytics is described above. We do not state a retention period here because none has been verified for publication.</p>' +
     '<h2>Sharing buttons</h2>' +
     '<p>Share buttons link out to X, Facebook, WhatsApp and LinkedIn. If you use them, those services handle your information under their own privacy policies.</p>' +
     '<h2>Changes to this policy</h2>' +
@@ -2182,7 +2207,7 @@ var STATIC_PAGES = {
     '<p>Articles link to sources and other websites for attribution and further reading. Our News is not responsible for the content or practices of external sites.</p>' +
     '<h2>Liability</h2>' +
     '<p>The site is provided \u201cas is\u201d. To the fullest extent permitted by law, Our News is not liable for loss arising from reliance on developing news reports that are later updated or corrected in line with our <a href="/corrections">Corrections Policy</a>.</p>' +
-    '<h2>Changes</h2>' +
+    '<h2>Contact</h2><p>Questions about these terms or advertising enquiries: <a href="mailto:omazy.official@gmail.com">omazy.official@gmail.com</a>.</p><h2>Changes</h2>' +
     '<p>These terms may be updated; the version published on this page applies from the time it appears here.</p>' },
   sitemap: { title:"Sitemap", body:"" }
 };
@@ -2237,12 +2262,15 @@ function viewAdmin(){
     '<div class="stat"><div class="n" id="repTotal">…</div><div class="l">Total Pageviews</div></div>' +
     '<div class="stat"><div class="n" id="repSessions">…</div><div class="l">Visitors (Sessions)</div></div>' +
     '<div class="stat"><div class="n" id="repToday">…</div><div class="l">Views Today</div></div>' +
-    '<div class="stat"><div class="n" id="repWeek">…</div><div class="l">Views — Last 7 Days</div></div></div>' +
-    '<div class="grid c2"><div class="panel"><h3>Top Pages</h3><p class="mini" style="margin-bottom:8px">The pages readers open most, from recorded pageviews.</p><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>#</th><th>Page</th><th>Views</th><th>Share</th></tr></thead><tbody id="repTopPages"><tr><td colspan="4" class="mini">Loading…</td></tr></tbody></table></div></div>' +
+     '<div class="stat"><div class="n" id="repWeek">…</div><div class="l">Views — Last 7 Days</div></div>' +
+    '<div class="stat"><div class="n" id="repAvgPage">…</div><div class="l">Avg Time / Page</div></div>' +
+    '<div class="stat"><div class="n" id="repAvgSession">…</div><div class="l">Avg Session Duration</div></div>' +
+    '<div class="stat"><div class="n" id="repPagesSession">…</div><div class="l">Pages / Session</div></div></div>' +
+    '<div class="grid c2"><div class="panel"><h3>Top Pages</h3><p class="mini" style="margin-bottom:8px">The pages readers open most, from recorded pageviews.</p><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>#</th><th>Page</th><th>Views</th><th>Avg Time</th><th>Share</th></tr></thead><tbody id="repTopPages"><tr><td colspan="5" class="mini">Loading…</td></tr></tbody></table></div></div>' +
     '<div class="panel"><h3>Where Readers Come From</h3><p class="mini" style="margin-bottom:8px">Top referrers recorded with each visit. “Direct” means the reader typed the address, used a bookmark, or the source did not pass a referrer.</p><div id="repReferrers"><p class="mini">Loading…</p></div>' +
     '<h3 style="margin-top:18px">Google Analytics &amp; Impressions</h3><p class="mini" style="line-height:1.65">Status: <strong>GA4 connected</strong> — the standard Google tag (gtag.js) with Measurement ID <strong>G-3JPBH7CYBG</strong> for ournews.pages.dev is installed in the page head, and in-site navigation is forwarded to GA4 as page views alongside the beacon above. GA4 reports users, sessions and engagement in the Google Analytics console (data starts accumulating from installation; the Realtime report confirms it first). The totals in this Reports tab are the separate first-party site_visits count, so the two systems can be cross-checked. <strong>Impressions</strong> (how often Our News appears in Google results) are a Google Search Console figure, not a GA4 one: they appear in Search Console, Performance, for the verified ournews.pages.dev property.</p></div></div>' +
     '<div class="panel" style="margin-top:18px"><h3>Most Recent Visits</h3><p class="mini" style="margin-bottom:8px">Newest recorded pageviews first — time, page, where the reader came from, and their browser.</p><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Time</th><th>Page</th><th>Referrer</th><th>Browser / Device</th></tr></thead><tbody id="repRecent"><tr><td colspan="4" class="mini">Loading…</td></tr></tbody></table></div></div>' +
-    '<div class="notice" style="margin-top:18px">How counting works: every page load and every in-site navigation records one pageview with a per-tab session id (sessionStorage only — no account, no name, no email). “Visitors (Sessions)” counts distinct session ids, so one person reading three stories counts as 1 visitor and 3 pageviews. Visits before the beacon was restored on 9 December 2026 were not recorded and cannot be recovered.</div>';
+    '<div class="notice" style="margin-top:18px">How counting works: every page load and every in-site navigation records one pageview with a per-tab session id (sessionStorage only — no account, no name, no email). “Visitors (Sessions)” counts distinct session ids, so one person reading three stories counts as 1 visitor and 3 pageviews. Time on page is measured by a 30-second heartbeat while the tab is visible (added 22 December 2026), so average time fills in from then; older visits have no dwell data. Visits before the beacon was restored on 9 December 2026 were not recorded and cannot be recovered.</div>';
   }
   if(adminTab==="articles"){
     main = '<h1>Manage Articles</h1><div class="sub">Publish, unpublish, feature, send for review or delete. Published stories appear on the site immediately.</div>' +
