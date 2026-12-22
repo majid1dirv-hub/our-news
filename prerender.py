@@ -7,6 +7,15 @@ arts=json.loads(r.stdout[r.stdout.index('['):])
 repo=os.path.expanduser("~/workspace/our-news-repo")
 shell=open(os.path.join(repo,"index.html")).read()
 paths=["index.html","sw.js","sitemap.xml","robots.txt","feed.xml","news-sitemap.xml","_redirects","_headers","llms.txt"]
+# SPA routes get real folders: Cloudflare Pages rewrites to /index.html
+# 308-redirect to / (clean-URL handling), so _redirects cannot serve them.
+SPA_ROUTES={"latest":"Latest News","explore":"Explore — All Sections","categories":"Explore — All Sections","about":"About Us","contact":"Contact Us","editorial":"Editorial Policy","corrections":"Corrections Policy","privacy":"Privacy Policy","terms":"Terms & Conditions","sitemap":"Sitemap","search":"Search","section/latest":"Latest News"}
+for route,title in SPA_ROUTES.items():
+    page=re.sub(r"<title>.*?</title>",f"<title>{title} | Our News</title>",shell,count=1,flags=re.S)
+    page=re.sub(r'(<link rel="canonical"[^>]*href=")[^"]*(")',lambda m:m.group(1)+f"{BASE}/{route}"+m.group(2),page,count=1)
+    d=os.path.join(repo,route); os.makedirs(d,exist_ok=True)
+    open(os.path.join(d,"index.html"),"w").write(page)
+    paths.append(f"{route}/index.html")
 def esc(s): return html.escape(s or "",quote=True)
 for a in arts:
     page=shell
