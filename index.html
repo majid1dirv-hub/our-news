@@ -808,6 +808,39 @@ a:active .nav-icon,button:active .nav-icon{transform:scale(.85)}
 @media (prefers-reduced-motion:reduce){.hrow{scroll-behavior:auto}}
 
 :focus-visible{outline:3px solid #f5b301;outline-offset:2px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media(max-width:760px){.sourcebox,.keypoints{overflow-wrap:anywhere}}
+
+/* Article professional engaging style (23 Dec) */
+.article{max-width:760px}
+.article h1{font-size:clamp(1.85rem,4.5vw,2.65rem);line-height:1.12;text-wrap:balance}
+.article .standfirst{font-size:1.16rem;line-height:1.62;border-left:4px solid var(--red);padding-left:14px;margin:14px 0 4px}
+.byline{gap:8px 14px}
+.sharebar a{transition:transform .15s ease,box-shadow .15s ease}
+.sharebar a:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.keypoints{background:linear-gradient(135deg,var(--chip),var(--card));border:1px solid var(--line);border-left:5px solid var(--red);padding:18px 20px}
+.keypoints h2{color:var(--red)}
+.keypoints li{margin:7px 0}
+.keypoints li::marker{color:var(--red);font-weight:900}
+.article figure img{box-shadow:0 12px 32px rgba(10,25,60,.16)}
+.article figure figcaption{line-height:1.5;border-bottom:1px solid var(--line);padding-bottom:10px}
+.article .prose{margin-top:6px}
+.article .prose p{font-size:1.12rem;line-height:1.82;margin-bottom:20px;text-wrap:pretty}
+.article .prose h2{font-size:1.38rem;line-height:1.3;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--red);text-wrap:balance}
+.article .prose a{color:var(--navy-3);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.pullquote{font-family:"Source Serif 4",Georgia,serif;font-size:1.45rem;line-height:1.45;font-weight:700;color:var(--navy);border-top:3px solid var(--red);border-bottom:1px solid var(--line);padding:18px 4px;margin:30px 0;text-wrap:balance}
+.pullquote::before{content:"\201C";color:var(--red);font-size:1.6em;line-height:0;vertical-align:-.35em;margin-right:4px}
+@media(prefers-color-scheme:dark){.pullquote{color:#cfe1ff}.article .prose a{color:#9db9ec}}
+.author-box,.faq-box,.bg-context,.sourcebox{border-radius:16px}
+.tagrow a:hover{background:var(--navy);color:#fff}
+@media(max-width:760px){
+ .article h1{font-size:1.78rem}
+ .article .standfirst{font-size:1.06rem;padding-left:12px}
+ .article .prose p{font-size:1.08rem;line-height:1.78}
+ .article .prose h2{font-size:1.24rem;margin-top:28px}
+ .pullquote{font-size:1.28rem;margin:24px 0}
+ .sharebar{margin-left:0;width:100%}
+ .keypoints{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){.sharebar a{transition:none}}
 </style>
 </head>
 <body>
@@ -2092,7 +2125,7 @@ function viewArticle(id){
     '</span></div>' +
      '<div class="keypoints"><h2>Key points</h2><ul>' + a.keypoints.map(function(k){ return '<li>' + esc(String(k).replace(/^#{1,6}\s+/,"")) + '</li>'; }).join("") + '</ul></div>' +
     '<figure><img fetchpriority="high" loading="eager" decoding="async" width="800" height="500" src="' + sizedImg(a.img, 800) + '" srcset="' + srcsetImg(a.img) + '" sizes="(max-width:860px) 100vw, 800px" alt="' + esc(a.imgAlt) + '"><figcaption>' + esc(a.imgCaption) + ' (Our News)</figcaption></figure>' +
-     '<div class="prose">' + a.body.filter(function(p){return !/^sources:/i.test(String(p).trim());}).map(function(p){ var t=String(p).replace(/^#{1,6}\s+/,"").trim(); return (t.length<140 && /\?$/.test(t)) ? '<h2>' + esc(t) + '</h2>' : '<p>' + t + '</p>'; }).join("") + '</div>' +
+     '<div class="prose">' + a.body.filter(function(p){return !/^sources:/i.test(String(p).trim());}).map(function(p,i){ var t=String(p).replace(/^#{1,6}\s+/,"").trim(); var html=(t.length<140 && /\?$/.test(t)) ? '<h2>' + esc(t) + '</h2>' : '<p>' + t + '</p>'; if(i===2 && a.keypoints && a.keypoints.length) html += '<aside class="pullquote">' + esc(String(a.keypoints[0]).replace(/^#{1,6}\s+/,"")) + '</aside>'; return html; }).join("") + '</div>' +
     backgroundHTML(a, rel) +
     '<div class="author-box">' + '<img src="' + LOGO_URL + '" alt="Our News" loading="lazy" decoding="async" style="object-fit:contain;background:#fff;padding:4px;box-sizing:border-box">' + '<div><div class="ab-name">' + esc(a.author) + '</div><div class="ab-role">' + esc(authorRole(a.author)) + ' · Our News Desk</div><p>Reporting for Our News — verified, sourced and updated as this story develops. Follow Our News for the latest ' + esc(catName(a.cat)) + ' coverage.</p><div class="ab-pub">Publisher: <strong>Our News</strong> — an independent newsroom publishing for readers in the USA, Canada and the UK. This story was produced under our <a href="/editorial">Editorial Policy</a>; errors are handled openly under our <a href="/corrections">Corrections Policy</a>. <a href="/about">About Our News</a></div></div></div>' +
     faqHTML(a) +
