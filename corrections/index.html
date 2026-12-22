@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#0a2a5e" />
 <title>Corrections Policy | Our News</title>
-<meta name="description" id="metaDesc" content="Our News delivers trusted international news for readers in the USA, Canada and the UK — led by artificial intelligence coverage, plus politics, business, technology, sport and trending world stories." />
+<meta name="description" id="metaDesc" content="Our News delivers trusted international news for readers in the USA, Canada and the UK — covering artificial intelligence, politics, business, technology, sport and trending world stories." />
 <meta name="robots" id="robotsMeta" content="index, follow, max-image-preview:large" />
 <meta name="author" content="Our News" />
 <meta name="monetag" content="eadb71a5d1741a7780c9880af51bdb66" />
@@ -44,11 +44,11 @@
 <meta property="og:url" id="ogUrl" content="https://ournews.pages.dev/" />
 <meta property="og:site_name" content="Our News" />
 <meta property="og:title" id="ogTitle" content="Our News — Trusted News, Always" />
-<meta property="og:description" id="ogDesc" content="International news for the USA, Canada and the UK — AI news first, plus politics, business, technology and sport." />
+<meta property="og:description" id="ogDesc" content="International news for the USA, Canada and the UK — artificial intelligence, politics, business, technology and sport." />
 <meta property="og:image" id="ogImage" content="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" id="twTitle" content="Our News — Trusted News, Always" />
-<meta name="twitter:description" id="twDesc" content="International news for the USA, Canada and the UK — AI news first." />
+<meta name="twitter:description" id="twDesc" content="International news for the USA, Canada and the UK — artificial intelligence, politics, business, technology and sport." />
 <meta name="twitter:image" id="twImage" content="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" />
 <meta property="og:image:alt" id="ogImageAlt" content="Our News — international news for the USA, Canada and the UK" />
 <meta property="article:publisher" content="Our News" />
@@ -875,7 +875,7 @@ a:active .nav-icon,button:active .nav-icon{transform:scale(.85)}
           <span class="socials" aria-label="Follow Our News on social media" style="margin-left:auto">
           </span>
         </div>
-        <p class="small" style="margin-top:10px">Trusted News, Always — AI-led international news for readers in the USA, Canada and the UK.</p>
+        <p class="small" style="margin-top:10px">Trusted News, Always — international news for readers in the USA, Canada and the UK.</p>
       </div>
       <div class="foot-sections">
         <p class="f-head">Sections</p>
@@ -1151,13 +1151,13 @@ var ARTICLES = [
   excerpt:"They power the chatbots millions of people now use every day, yet few can say how they actually work. A sample explainer on tokens, training and prediction.",
   author:"Our News Desk", date:"2026-12-06", dateLabel:"Sunday, 6 December 2026", updated:"Sunday, 6 December 2026",
   img:"https://images.unsplash.com/photo-1506399558188-acca6f8cbf41?auto=format&fit=crop&w=800&q=70", imgAlt:"Rows of server racks in a data centre",
-  imgCaption:"Rows of server racks in a data centre \u2014 the AI desk\u2019s explainers favour clarity over hype. Photo: imgix / Unsplash.",
+  imgCaption:"Rows of server racks in a data centre \u2014 Our News explainers favour clarity over hype. Photo: imgix / Unsplash.",
   status:"Confirmed", featured:false, trend:68,
   tags:["Large Language Models","Chatbots","Explainers"],
   keypoints:["A language model predicts the next token in a sequence","Training adjusts billions of internal weights on huge text collections","The result feels like conversation, but it is pattern-matching at scale"],
   body:[
     "A large language model is, at its core, a prediction machine. Given a sequence of words, it estimates what should come next \u2014 one token at a time \u2014 and that simple trick, scaled up enormously, produces text that reads like conversation, code, poetry or a legal brief.",
-    "Training such a model means adjusting billions of internal numerical weights until its predictions match patterns in vast collections of text. Nothing in the system \u201cunderstands\u201d the way a person does, which is why the same tool can draft a flawless summary and then state a falsehood with total confidence. This sample explainer shows how the AI desk will demystify the technology it covers."
+    "Training such a model means adjusting billions of internal numerical weights until its predictions match patterns in vast collections of text. Nothing in the system \u201cunderstands\u201d the way a person does, which is why the same tool can draft a flawless summary and then state a falsehood with total confidence. This sample explainer shows how Our News explainers demystify the technology it covers."
   ],
   sources:[{name:"Our News Editorial Policy", url:"/editorial"}]
 },
@@ -2094,7 +2094,7 @@ function viewArticle(id){
     '<figure><img fetchpriority="high" loading="eager" decoding="async" width="800" height="500" src="' + sizedImg(a.img, 800) + '" srcset="' + srcsetImg(a.img) + '" sizes="(max-width:860px) 100vw, 800px" alt="' + esc(a.imgAlt) + '"><figcaption>' + esc(a.imgCaption) + ' (Our News)</figcaption></figure>' +
      '<div class="prose">' + a.body.filter(function(p){return !/^sources:/i.test(String(p).trim());}).map(function(p){ var t=String(p).replace(/^#{1,6}\s+/,"").trim(); return (t.length<140 && /\?$/.test(t)) ? '<h2>' + esc(t) + '</h2>' : '<p>' + t + '</p>'; }).join("") + '</div>' +
     backgroundHTML(a, rel) +
-    '<div class="author-box">' + (a.authorPhoto ? '<img src="' + esc(a.authorPhoto) + '" alt="' + esc(a.author) + '" loading="lazy" decoding="async">' : '<span style="width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;flex:none">' + esc(a.author.split(" ").map(function(w){ return w.charAt(0); }).join("").slice(0,2)) + '</span>') + '<div><div class="ab-name">' + esc(a.author) + '</div><div class="ab-role">' + esc(authorRole(a.author)) + ' · Our News Desk</div><p>Reporting for Our News — verified, sourced and updated as this story develops. Follow the ' + esc(catName(a.cat)) + ' desk for the latest coverage.</p><div class="ab-pub">Publisher: <strong>Our News</strong> — an independent newsroom publishing for readers in the USA, Canada and the UK. This story was produced under our <a href="/editorial">Editorial Policy</a>; errors are handled openly under our <a href="/corrections">Corrections Policy</a>. <a href="/about">About Our News</a></div></div></div>' +
+    '<div class="author-box">' + '<img src="' + LOGO_URL + '" alt="Our News" loading="lazy" decoding="async" style="object-fit:contain;background:#fff;padding:4px;box-sizing:border-box">' + '<div><div class="ab-name">' + esc(a.author) + '</div><div class="ab-role">' + esc(authorRole(a.author)) + ' · Our News Desk</div><p>Reporting for Our News — verified, sourced and updated as this story develops. Follow Our News for the latest ' + esc(catName(a.cat)) + ' coverage.</p><div class="ab-pub">Publisher: <strong>Our News</strong> — an independent newsroom publishing for readers in the USA, Canada and the UK. This story was produced under our <a href="/editorial">Editorial Policy</a>; errors are handled openly under our <a href="/corrections">Corrections Policy</a>. <a href="/about">About Our News</a></div></div></div>' +
     faqHTML(a) +
     '<div class="sourcebox" id="sources"><h2 style="font-size:1rem;margin:0 0 8px">Sources &amp; attribution</h2>' +
       (a.sources && a.sources.length ? '<ul style="margin:0;padding-left:20px">' + a.sources.map(function(s){ return '<li>' + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + '</a>' : esc(s.name)) + '</li>'; }).join("") + '</ul>' : '<p style="margin:0">Source links for this article have not been added yet.</p>') +
@@ -2143,7 +2143,7 @@ function viewSearch(q){
 /* ================= Static pages (About, Contact, policies, sitemap) ================= */
 var STATIC_PAGES = {
   about: { title:"About Us", body:
-    '<p><strong>Our News</strong> is an international news publication for readers in the United States, Canada and the United Kingdom. Our coverage is led by artificial intelligence \u2014 the technology reshaping work, business and everyday life \u2014 alongside politics, business, technology, sport and the trending world stories our audience is searching for.</p>' +
+    '<p><strong>Our News</strong> is an international news publication for readers in the United States, Canada and the United Kingdom. Our coverage includes artificial intelligence \u2014 the technology reshaping work, business and everyday life \u2014 alongside politics, business, technology, sport and the trending world stories our audience is searching for.</p>' +
     '<p>We report stories where they happen and say plainly where they happened: a development in London is a London story, a decision in Washington is a Washington story. Country labels never lead the headline \u2014 the news does.</p>' +
     '<h2>How we work</h2>' +
     '<p>Every story is researched and produced from verified reporting and published under the Our News Desk byline. Facts are cross-checked against at least two reputable sources before publication, sources are named and linked inside each article, and developing stories are labelled as such until they are confirmed. Our full standards are set out in our <a href="/editorial">Editorial Policy</a>.</p>' +
@@ -2488,7 +2488,7 @@ function render(keepScroll){
   }
   var html = "", a = null;
   var DEFAULT_TITLE = "Our News \u2014 Trusted News, Always";
-  var DEFAULT_DESC = "Our News delivers trusted international news for readers in the USA, Canada and the UK \u2014 led by artificial intelligence coverage, plus politics, business, technology, sport and trending world stories.";
+  var DEFAULT_DESC = "Our News delivers trusted international news for readers in the USA, Canada and the UK \u2014 covering artificial intelligence, politics, business, technology, sport and trending world stories.";
   var DEFAULT_IMG = "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80";
   var seo = {title: DEFAULT_TITLE, desc: DEFAULT_DESC, url: SITE_ORIGIN + "/", image: DEFAULT_IMG, ogType: "website", noindex: false};
   document.title = DEFAULT_TITLE + " | USA, Canada, UK & World News, AI News";

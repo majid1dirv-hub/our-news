@@ -51,7 +51,7 @@ SECTIONS={
  "business":("Business & Finance","Business and finance news: markets, companies, trade and the economy, explained without hype."),
  "sport":("Sport","Sports news and results from the UK, USA, Canada and around the world."),
  "pakistan":("Pakistan","News from Pakistan with international relevance: politics, business, technology and major national stories."),
- "china":("China","News from China, led by artificial intelligence, technology, trade and its impact on the USA, Canada and the UK."),
+ "china":("China","News from China covering artificial intelligence, technology, trade and its impact on the USA, Canada and the UK."),
  "trending":("Trending","Recent stories from every Our News desk, newest first, ordered by publication time."),
 }
 for slug,(name,desc) in SECTIONS.items():
