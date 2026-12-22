@@ -542,15 +542,21 @@ header{display:contents}               /* lets the nav bar stay sticky for the w
   .newsletter h3{font-size:1.15rem}
   .newsletter button{min-height:48px}
 
-  /* footer */
+  /* footer — compact on mobile: Sections list hidden (sections live in
+     the top nav / bottom bar), brand + Company links only. Desktop keeps
+     the full three-column footer including Sections. */
   footer{margin-top:30px;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-  footer .cols{grid-template-columns:1fr 1fr;gap:18px 16px;padding:22px 0 2px}
+  footer .cols{grid-template-columns:1fr;gap:14px;padding:20px 0 4px}
   footer .cols>div{grid-column:1/-1}
-  footer ul{line-height:2.05}
-  footer ul.twocol{columns:2;column-gap:20px}
-  footer .cols>div:last-child ul{columns:2;column-gap:20px}
-  footer .cols>div:last-child ul li{break-inside:avoid}
-  footer .bottom{flex-direction:column;gap:6px;padding:13px 0 18px}
+  footer .foot-sections{display:none}
+  footer .brandline img{width:38px;height:38px}
+  footer .brandline .name{font-size:1.2rem}
+  footer p.small{margin:8px 0 0;font-size:.84rem;line-height:1.55}
+  footer .f-head{margin:0 0 6px;font-size:.85rem}
+  footer ul{line-height:1.9}
+  footer .foot-company ul{columns:2;column-gap:20px}
+  footer .foot-company ul li{break-inside:avoid}
+  footer .bottom{flex-direction:column;gap:5px;padding:12px 0 16px;margin-top:4px}
   body{padding-bottom:0}
 
   /* app-style bottom bar */
@@ -860,7 +866,7 @@ a:active .nav-icon,button:active .nav-icon{transform:scale(.85)}
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div>
+      <div class="foot-brand">
         <div class="brandline">
           <img src="https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png" alt="Our News logo" width="44" height="44" loading="lazy" decoding="async" />
           <span class="name">Our <em>News</em></span>
@@ -870,11 +876,11 @@ a:active .nav-icon,button:active .nav-icon{transform:scale(.85)}
         </div>
         <p class="small" style="margin-top:10px">Trusted News, Always — AI-led international news for readers in the USA, Canada and the UK.</p>
       </div>
-      <div>
+      <div class="foot-sections">
         <p class="f-head">Sections</p>
         <ul id="footSections" class="twocol"></ul>
       </div>
-      <div>
+      <div class="foot-company">
         <p class="f-head">Company</p>
         <ul>
           <li><a href="/about">About Us</a></li>
