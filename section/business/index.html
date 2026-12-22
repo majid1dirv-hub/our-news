@@ -63,7 +63,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
 <noscript><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" /></noscript>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"Our News","alternateName":"O U R News","url":"https://ournews.pages.dev/","slogan":"Trusted News, Always","logo":"https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png","sameAs":["https://x.com/"],"publishingPrinciples":"https://ournews.pages.dev/editorial","actionableFeedbackPolicy":"https://ournews.pages.dev/corrections","ethicsPolicy":"https://ournews.pages.dev/editorial","correctionsPolicy":"https://ournews.pages.dev/corrections"}
+{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"Our News","alternateName":"O U R News","url":"https://ournews.pages.dev/","slogan":"Trusted News, Always","logo":"https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png","publishingPrinciples":"https://ournews.pages.dev/editorial","actionableFeedbackPolicy":"https://ournews.pages.dev/corrections","ethicsPolicy":"https://ournews.pages.dev/editorial","correctionsPolicy":"https://ournews.pages.dev/corrections"}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"Our News","alternateName":"O U R News","url":"https://ournews.pages.dev/","publisher":{"@type":"NewsMediaOrganization","name":"Our News","url":"https://ournews.pages.dev/"},"potentialAction":{"@type":"SearchAction","target":"https://ournews.pages.dev/search?q={query}","query-input":"required name=query"}}
@@ -542,15 +542,21 @@ header{display:contents}               /* lets the nav bar stay sticky for the w
   .newsletter h3{font-size:1.15rem}
   .newsletter button{min-height:48px}
 
-  /* footer */
+  /* footer — compact on mobile: Sections list hidden (sections live in
+     the top nav / bottom bar), brand + Company links only. Desktop keeps
+     the full three-column footer including Sections. */
   footer{margin-top:30px;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-  footer .cols{grid-template-columns:1fr 1fr;gap:18px 16px;padding:22px 0 2px}
+  footer .cols{grid-template-columns:1fr;gap:14px;padding:20px 0 4px}
   footer .cols>div{grid-column:1/-1}
-  footer ul{line-height:2.05}
-  footer ul.twocol{columns:2;column-gap:20px}
-  footer .cols>div:last-child ul{columns:2;column-gap:20px}
-  footer .cols>div:last-child ul li{break-inside:avoid}
-  footer .bottom{flex-direction:column;gap:6px;padding:13px 0 18px}
+  footer .foot-sections{display:none}
+  footer .brandline img{width:38px;height:38px}
+  footer .brandline .name{font-size:1.2rem}
+  footer p.small{margin:8px 0 0;font-size:.84rem;line-height:1.55}
+  footer .f-head{margin:0 0 6px;font-size:.85rem}
+  footer ul{line-height:1.9}
+  footer .foot-company ul{columns:2;column-gap:20px}
+  footer .foot-company ul li{break-inside:avoid}
+  footer .bottom{flex-direction:column;gap:5px;padding:12px 0 16px;margin-top:4px}
   body{padding-bottom:0}
 
   /* app-style bottom bar */
@@ -799,6 +805,7 @@ a:active .nav-icon,button:active .nav-icon{transform:scale(.85)}
 }
 @media (prefers-reduced-motion:reduce){.hrow{scroll-behavior:auto}}
 
+:focus-visible{outline:3px solid #f5b301;outline-offset:2px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media(max-width:760px){.sourcebox,.keypoints{overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
@@ -810,7 +817,6 @@ a:active .nav-icon,button:active .nav-icon{transform:scale(.85)}
       <span class="hideS">London · New York · Washington · Ottawa · Toronto</span>
       <span class="spacer"></span>
       <span class="socials" aria-label="Follow Our News">
-        <a href="https://x.com/" target="_blank" rel="noopener" title="Our News on X — official account launching soon" aria-label="Our News on X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.3 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.5l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z"/></svg></a>
         <a href="/about" title="About Our News" aria-label="About Our News"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></a>
       </span>
       <a href="/about">About</a>
@@ -860,21 +866,20 @@ a:active .nav-icon,button:active .nav-icon{transform:scale(.85)}
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div>
+      <div class="foot-brand">
         <div class="brandline">
           <img src="https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png" alt="Our News logo" width="44" height="44" loading="lazy" decoding="async" />
           <span class="name">Our <em>News</em></span>
           <span class="socials" aria-label="Follow Our News on social media" style="margin-left:auto">
-            <a href="https://x.com/" target="_blank" rel="noopener" title="Our News on X — official account launching soon" aria-label="Our News on X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.3 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.5l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z"/></svg></a>
           </span>
         </div>
         <p class="small" style="margin-top:10px">Trusted News, Always — AI-led international news for readers in the USA, Canada and the UK.</p>
       </div>
-      <div>
+      <div class="foot-sections">
         <p class="f-head">Sections</p>
         <ul id="footSections" class="twocol"></ul>
       </div>
-      <div>
+      <div class="foot-company">
         <p class="f-head">Company</p>
         <ul>
           <li><a href="/about">About Us</a></li>
@@ -1006,7 +1011,7 @@ var CAT_INTROS = {
   china: "News from China — its economy, technology sector, foreign policy and society, and what decisions taken in Beijing mean for the United States, Canada, the United Kingdom and the wider world. Reporting is sourced and attributed, with background explainers on the issues behind each development.",
   business: "Business and finance news from Our News — markets, major companies, jobs, interest rates, energy and personal money, explained in plain language. Our business desk focuses on the numbers that matter to households, workers and investors, and on what changes in the economy mean in practice.",
   sports: "Sport from the Our News sports desk — football, boxing, Formula 1, tennis, cricket, the NFL and more, with results, match reports and the stories behind the scorelines. Fixtures, transfers and records are checked against official sources before publication.",
-  trending: "The stories readers are following most closely on Our News right now — the most-read and most-discussed reports from every desk, updated through the day. Trending reflects what our audience in the USA, Canada, the UK and around the world is searching for and sharing.",
+  trending: "Recent stories from every Our News desk, newest first. This section is ordered by publication time, not by reader popularity — we do not publish view counts here.",
   world: "World news beyond our home desks — major developments across Europe, Asia, the Middle East, Africa and Latin America. Stories are reported naturally, with the place inside the story rather than a country label on the headline, and background context where events need it.",
   pakistan: "News from Pakistan — politics, the economy, society, sport and the stories from the region that matter to our readers. Pakistan coverage appears when a story is significant in its own right or relevant to the wider audience following events in South Asia.",
   politics: "Politics reported and explained — elections, parliaments and congresses, policy decisions and the people behind them. Alongside daily reporting, the politics desk publishes background guides that set out how processes such as passing a law actually work.",
@@ -1028,7 +1033,7 @@ var ARTICLES = [
   keypoints:["This is a sample story used to demonstrate the article layout","AI will be the lead desk when publishing begins","Every published story will carry named sources and an updated timestamp"],
   body:[
     "This sample article demonstrates the standard Our News article layout: a clear headline, a short standfirst, key points in a shaded box, and readable body text with sub-sections where a story needs them.",
-    "When publishing begins, this space will carry original reporting on artificial intelligence \u2014 policy, companies, research and products \u2014 written by our newsroom from verified sources, with attribution on every story and developing stories clearly labelled."
+    "When publishing begins, this space will carry original reporting on artificial intelligence \u2014 policy, companies, research and products \u2014 researched and produced from verified sources, with attribution on every story and developing stories clearly labelled."
   ],
   sources:[{name:"Our News Editorial Policy", url:"/editorial"}]
 },
@@ -1239,6 +1244,15 @@ function catVisible(slug){
   return true;
 }
 var SB_AUTHOR_BY_ID = {};
+var KNOWN_SOURCES = {
+ "openai-eim1-agents-shut-down-goal-drift-daughter-model":[{name:"OpenAI — Unexpected goal drift during use of an internal model outside its approved safety case (20 Dec 2026)",url:"https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"}]
+};
+function parseSources(row, body){
+  if(KNOWN_SOURCES[row.slug]) return KNOWN_SOURCES[row.slug];
+  var line=""; (body||[]).forEach(function(x){ if(/^sources:/i.test(x.trim())) line=x.trim().replace(/^sources:\s*/i,""); });
+  if(!line) return [];
+  return line.split(/;\s*/).map(function(n){ return {name:n.trim(), url:""}; }).filter(function(x){return x.name;});
+}
 function mapSbArticle(row, idx){
   var catRow = (row.category_id != null && SB_CAT_BY_ID[String(row.category_id)]) || row.categories || null;
   var authRow = (row.author_id != null && SB_AUTHOR_BY_ID[String(row.author_id)]) || row.authors || null;
@@ -1250,7 +1264,8 @@ function mapSbArticle(row, idx){
   else body = String(rawBody).split(/\n\s*\n/).map(function(s){ return s.trim(); }).filter(Boolean);
   var excerpt = row.excerpt || (body.length ? body[0].slice(0,220) : "");
   if(!body.length && excerpt) body = [excerpt];
-  var keypoints = sbStringList(row.key_points, /\n+/);
+  body = body.map(function(x){ return x.replace(/^#{1,6}\s+/,"").trim(); }).filter(Boolean);
+  var keypoints = sbStringList(row.key_points, /\n+/).flatMap(function(k){ return k.split(/\s*[•·]\s*|\s+[-–]\s+(?=[A-Z])/); }).map(function(k){return k.replace(/^#{1,6}\s+/,"").replace(/^[•·-]\s*/,"").trim();}).filter(Boolean);
   if(!keypoints.length && excerpt) keypoints = [excerpt];
   return {
     id: row.slug || ("story-" + row.id),
@@ -1275,7 +1290,7 @@ function mapSbArticle(row, idx){
     body: body,
     seoTitle: row.seo_title || "",
     seoDesc: row.seo_description || row.meta_description || "",
-    sources: [{name:"Our News Editorial Policy", url:"/editorial"}]
+    sources: parseSources(row, body)
   };
 }
 function sbFetch(path){
@@ -1483,6 +1498,7 @@ var historyLog = [
 var adminTab = "dashboard";
 var editingId = null;
 
+function pubTime(a){ var t=a&&a.pubAt?Date.parse(a.pubAt):NaN; if(isNaN(t)&&a&&a.date)t=Date.parse(a.date+"T00:00:00Z"); return isNaN(t)?0:t; }
 function published(){ return ARTICLES.filter(function(a){ return a.statusPub !== "draft" && a.statusPub !== "review" && a.statusPub !== "scheduled"; }); }
 function byId(id){ for(var i=0;i<ARTICLES.length;i++) if(ARTICLES[i].id===id) return ARTICLES[i]; return null; }
 function inCat(a, slug){
@@ -1492,14 +1508,8 @@ function inCat(a, slug){
 }
 function catArticles(slug){
   var list = published().filter(function(a){ return inCat(a, slug); });
-  if(slug==="trending"){
-    /* Trending is a real backend section now; until stories are filed
-       under it, fall back to the most-followed stories overall. */
-    if(!list.length) list = published().slice();
-    list.sort(function(x,y){ return y.trend-x.trend; });
-    return list;
-  }
-  list.sort(function(x,y){ return x.date < y.date ? 1 : (x.date > y.date ? -1 : y.trend-x.trend); });
+  if(slug==="trending" && !list.length) list = published().slice();
+  list.sort(function(x,y){ return pubTime(y)-pubTime(x); });
   return list;
 }
 function catHasStories(slug){
@@ -1583,6 +1593,10 @@ var CAT_COLORS = {
 };
 function catColor(slug){ return CAT_COLORS[slug] || "#d92323"; }
 var SITE_ORIGIN = "https://ournews.pages.dev";
+/* Owner configuration: set these only to real, verified values.
+   Empty = not configured; forms then show an honest setup state and
+   never claim success. (Static site: no server env vars at runtime.) */
+var OWNER_CONFIG = { contactEmail:"", newsletterEndpoint:"", xProfileUrl:"" };
 var SITE_URL = SITE_ORIGIN + "/";
 function articlePath(id){ return "/news/" + id; }
 function sectionPath(slug){ return "/section/" + slug; }
@@ -1616,6 +1630,8 @@ function parseRoute(){
   var m;
   if((m = path.match(/^\/news\/([^\/]+)$/))) return {type:"article", id:decodeURIComponent(m[1]), cleanPath:"/news/" + m[1]};
   if((m = path.match(/^\/section\/([^\/]+)$/))) return {type:"category", slug:decodeURIComponent(m[1]), cleanPath:"/section/" + m[1]};
+  if(path === "/latest") return {type:"category", slug:"latest", cleanPath:"/section/latest"};
+  if(path === "/explore") return {type:"categories", cat:(new URLSearchParams(location.search).get("cat") || ""), cleanPath:"/categories"};
   if(path === "/categories") return {type:"categories", cat:(new URLSearchParams(location.search).get("cat") || ""), cleanPath:"/categories"};
   if(path === "/search") return {type:"search", q:(new URLSearchParams(location.search).get("q") || ""), cleanPath:"/search"};
   if(path === "/admin") return {type:"admin", cleanPath:"/admin"};
@@ -1645,10 +1661,7 @@ function parseRoute(){
     var sp = path.split("/").pop();
     return {type:"static", page:sp, cleanPath:"/" + sp};
   }
-  if(path.indexOf("/news") === 0 || path.indexOf("/section") === 0) return {type:"404", cleanPath:path};
-  /* Any other unknown prefix is the host shell, not a missing page:
-     show the homepage (or the hash route, handled above). */
-  return {type:"home", cleanPath:"/"};
+  return {type:"404", cleanPath:path};
 }
 function parseCleanPath(clean){
   if(!clean) return null;
@@ -1658,6 +1671,8 @@ function parseCleanPath(clean){
   if(cp === "/" || cp === "") return {type:"home", cleanPath:"/"};
   if((m = cp.match(/^\/news\/([^\/]+)$/))) return {type:"article", id:decodeURIComponent(m[1]), cleanPath:cp};
   if((m = cp.match(/^\/section\/([^\/]+)$/))) return {type:"category", slug:decodeURIComponent(m[1]), cleanPath:cp};
+  if(cp === "/latest") return {type:"category", slug:"latest", cleanPath:"/section/latest"};
+  if(cp === "/explore") return {type:"categories", cat:(params.get("cat") || ""), cleanPath:"/categories"};
   if(cp === "/categories") return {type:"categories", cat:(params.get("cat") || ""), cleanPath:cp + (parts[1] ? "?" + parts[1] : "")};
   if(cp === "/search") return {type:"search", q:(params.get("q") || ""), cleanPath:cp + (parts[1] ? "?" + parts[1] : "")};
   if(cp === "/admin") return {type:"admin", cleanPath:cp};
@@ -1747,7 +1762,7 @@ function trendingPanel(){
 }
 function newsletterHTML(){
   return '<section class="newsletter"><div><h3>The Our News Briefing</h3><p>The day\u2019s essential stories \u2014 AI first, then the world \u2014 in one short email. No noise, no spam, unsubscribe any time.</p></div>' +
-  '<form id="nlForm"><input type="email" required placeholder="Your email address" aria-label="Email address"><button type="submit">Subscribe</button></form></section>';
+   (OWNER_CONFIG.newsletterEndpoint ? '<form id="nlForm"><label class="sr-only" for="nlEmail">Email address</label><input id="nlEmail" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Subscribe</button><p id="nlMsg" role="status" aria-live="polite"></p></form>' : '<p role="status"><strong>Newsletter signup is not set up yet.</strong> No email address is collected here until a newsletter provider is configured.</p>') + '</section>';
 }
 var _heroTimer = null;
 function initHeroCarousel(){
@@ -1812,8 +1827,9 @@ function bindNewsletter(){
     e.preventDefault();
     var em = f.querySelector("input").value.trim();
     if(!em) return;
-    window.location.href = "mailto:briefing@ournews.example?subject=" + encodeURIComponent("Subscribe to The Our News Briefing") + "&body=" + encodeURIComponent("Please subscribe this email address to The Our News Briefing: " + em);
-    toast("Your email app is opening to confirm your subscription.");
+    var msg=document.getElementById("nlMsg");
+    if(!OWNER_CONFIG.newsletterEndpoint){ if(msg)msg.textContent="Newsletter signup is not configured yet — nothing was sent."; return; }
+    fetch(OWNER_CONFIG.newsletterEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em})}).then(function(r){ if(!r.ok)throw new Error(r.status); if(msg)msg.textContent="Subscribed — please check your inbox to confirm."; }).catch(function(){ if(msg)msg.textContent="Signup failed — please try again later. Nothing was subscribed."; });
   });
 }
 
@@ -1918,12 +1934,13 @@ function viewCategories(filter){
   if(cat && (!catVisible(cat.slug) || !catHasStories(cat.slug))) cat = null;
   var h = '<div class="page"><h1>Explore</h1>' +
     '<p style="color:var(--ink-2);line-height:1.6;max-width:640px;margin:8px 0 4px">News from the United States, Canada, the United Kingdom, China, Pakistan and the whole world, all in one place below.</p></div>';
+  h += '<nav aria-label="Filter Explore by section" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"><a class="btn small' + (!cat?'':' ghost') + '" href="/categories">All</a>' + CATEGORIES.filter(function(c){return c.slug!=="latest"&&catHasStories(c.slug);}).map(function(c){return '<a class="btn small' + (cat&&cat.slug===c.slug?'':' ghost') + '" href="/categories?cat=' + c.slug + '">' + esc(c.short) + '</a>';}).join("") + '</nav>';
   if(cat){
     var list = catArticles(cat.slug);
     h += '<div class="section-head"><h2><span class="bar">|</span> ' + esc(cat.name) + '</h2><a href="/section/' + cat.slug + '">Open the ' + esc(cat.short) + ' section \u2192</a></div>';
     h += '<div class="grid c3" style="margin-top:14px">' + list.map(function(a){ return cardHTML(a); }).join("") + '</div>';
   } else {
-    var all = published().slice().sort(function(x,y){ return x.date < y.date ? 1 : (x.date > y.date ? -1 : y.trend - x.trend); });
+    var all = published().slice().sort(function(x,y){ return pubTime(y)-pubTime(x); });
     h += '<div class="section-head"><h2><span class="bar">|</span> All News \u2014 Every Country, Every Section</h2></div>';
     if(all.length) h += '<div class="grid c3" style="margin-top:14px">' + all.map(function(a){ return cardHTML(a); }).join("") + '</div>';
     else h += '<div class="panel" style="margin-top:16px"><h3>No stories published yet</h3><p style="color:var(--ink-2)">The newsroom is preparing today\u2019s coverage \u2014 please check back shortly.</p></div>';
@@ -1937,12 +1954,16 @@ function viewCategory(slug){
   CATEGORIES.forEach(function(x){ if(x.slug===slug) c = x; });
   if(!c) return view404();
   var list = catArticles(slug);
+  var topic = slug==="ai" ? (new URLSearchParams(location.search).get("topic") || "") : "";
+  if(topic) list = list.filter(function(a){ return (a.tags||[]).some(function(t){return t.toLowerCase()===topic.toLowerCase();}); });
   var h = '<div class="crumbs"><a href="/">Home</a> \u203A ' + esc(c.name) + '</div>';
   /* One professional row of sections at the top — no Home inside it */
   h += chipRowHTML(slug);
-  h += '<div class="page"><h1>' + esc(c.name) + (slug==="ai" || slug==="latest" ? ' News' : (slug==="trending" ? ' Now' : '')) + '</h1></div>';
+  h += '<div class="page"><h1>' + (slug==="trending" ? 'Latest Stories' : esc(c.name) + (slug==="ai" || slug==="latest" ? ' News' : '')) + '</h1></div>';
   var intro = catIntro(slug);
   if(intro) h += '<p class="cat-intro">' + intro + '</p>';
+  if(slug==="ai"){ var topics={}; catArticles("ai").forEach(function(a){(a.tags||[]).forEach(function(t){topics[t]=(topics[t]||0)+1;});}); var tl=Object.keys(topics).sort(function(a,b){return topics[b]-topics[a];}).slice(0,12); if(tl.length) h += '<nav aria-label="Filter AI news by topic" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><a class="btn small' + (!topic?'':' ghost') + '" href="/section/ai">All AI</a>' + tl.map(function(t){return '<a class="btn small' + (topic===t?'':' ghost') + '" href="/section/ai?topic=' + encodeURIComponent(t) + '">' + esc(t) + ' (' + topics[t] + ')</a>';}).join("") + '</nav>'; }
+  if(list.length && list.length<5) h += '<p class="notice" role="status">Coverage in this section is currently limited — ' + list.length + (list.length===1?' story is':' stories are') + ' published here so far. We add stories only when verified.</p>';
   if(list.length){
     /* Photo cards in a scrolling row, exactly like the homepage sections:
        swipe sideways on mobile, a polished multi-column row on desktop. */
@@ -1977,7 +1998,7 @@ function faqItems(a){
         that is itself a question, answered by the paragraph after it. */
   var paras = a.body || [];
   for(var i=0;i<paras.length && items.length<3;i++){
-    var t = plain(paras[i]).trim();
+    var t = plain(paras[i]).trim().replace(/^#{1,6}\s+/,"");
     if(t.length>12 && t.length<140 && /\?$/.test(t) && i+1<paras.length){
       push(t, plain(paras[i+1]));
     }
@@ -2042,15 +2063,15 @@ function viewArticle(id){
     '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(plain(a.title) + " " + articleUrl(a)) + '" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .4-.1.8z"/></svg></a>' +
     '<a class="in" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(articleUrl(a)) + '" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg></a>' +
     '</span></div>' +
-    '<div class="keypoints"><h2>Key points</h2><ul>' + a.keypoints.map(function(k){ return '<li>' + k + '</li>'; }).join("") + '</ul></div>' +
+     '<div class="keypoints"><h2>Key points</h2><ul>' + a.keypoints.map(function(k){ return '<li>' + esc(String(k).replace(/^#{1,6}\s+/,"")) + '</li>'; }).join("") + '</ul></div>' +
     '<figure><img fetchpriority="high" loading="eager" decoding="async" width="800" height="500" src="' + sizedImg(a.img, 800) + '" srcset="' + srcsetImg(a.img) + '" sizes="(max-width:860px) 100vw, 800px" alt="' + esc(a.imgAlt) + '"><figcaption>' + esc(a.imgCaption) + ' (Our News)</figcaption></figure>' +
-    '<div class="prose">' + a.body.map(function(p){ return '<p>' + p + '</p>'; }).join("") + '</div>' +
+     '<div class="prose">' + a.body.filter(function(p){return !/^sources:/i.test(String(p).trim());}).map(function(p){ var t=String(p).replace(/^#{1,6}\s+/,"").trim(); return (t.length<140 && /\?$/.test(t)) ? '<h2>' + esc(t) + '</h2>' : '<p>' + t + '</p>'; }).join("") + '</div>' +
     backgroundHTML(a, rel) +
     '<div class="author-box">' + (a.authorPhoto ? '<img src="' + esc(a.authorPhoto) + '" alt="' + esc(a.author) + '" loading="lazy" decoding="async">' : '<span style="width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;flex:none">' + esc(a.author.split(" ").map(function(w){ return w.charAt(0); }).join("").slice(0,2)) + '</span>') + '<div><div class="ab-name">' + esc(a.author) + '</div><div class="ab-role">' + esc(authorRole(a.author)) + ' · Our News Desk</div><p>Reporting for Our News — verified, sourced and updated as this story develops. Follow the ' + esc(catName(a.cat)) + ' desk for the latest coverage.</p><div class="ab-pub">Publisher: <strong>Our News</strong> — an independent newsroom publishing for readers in the USA, Canada and the UK. This story was produced under our <a href="/editorial">Editorial Policy</a>; errors are handled openly under our <a href="/corrections">Corrections Policy</a>. <a href="/about">About Our News</a></div></div></div>' +
     faqHTML(a) +
-    '<div class="sourcebox"><strong>Sources &amp; attribution.</strong> This article was written by the Our News newsroom from verified reporting by: ' +
-      a.sources.map(function(s){ return '<a href="' + s.url + '" target="_blank" rel="noopener">' + esc(s.name) + '</a>'; }).join(", ") +
-      '. Facts are cross-checked against at least two reputable sources before publication; see our <a href="/editorial">Editorial Policy</a> and <a href="/corrections">Corrections Policy</a>.</div>' +
+    '<div class="sourcebox" id="sources"><h2 style="font-size:1rem;margin:0 0 8px">Sources &amp; attribution</h2>' +
+      (a.sources && a.sources.length ? '<ul style="margin:0;padding-left:20px">' + a.sources.map(function(s){ return '<li>' + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + '</a>' : esc(s.name)) + '</li>'; }).join("") + '</ul>' : '<p style="margin:0">Source links for this article have not been added yet.</p>') +
+      '<p style="margin:8px 0 0">See our <a href="/editorial">Editorial Policy</a> and <a href="/corrections">Corrections Policy</a>.</p></div>' +
     '<div class="tagrow">' + a.tags.map(function(t){ return '<a href="/search?q=' + encodeURIComponent(t) + '">' + esc(t) + '</a>'; }).join("") + '</div>' +
     '</article>' +
     '<div>' + trendingPanel() + '</div></div>';
@@ -2098,18 +2119,18 @@ var STATIC_PAGES = {
     '<p><strong>Our News</strong> is an international news publication for readers in the United States, Canada and the United Kingdom. Our coverage is led by artificial intelligence \u2014 the technology reshaping work, business and everyday life \u2014 alongside politics, business, technology, sport and the trending world stories our audience is searching for.</p>' +
     '<p>We report stories where they happen and say plainly where they happened: a development in London is a London story, a decision in Washington is a Washington story. Country labels never lead the headline \u2014 the news does.</p>' +
     '<h2>How we work</h2>' +
-    '<p>Every story is written by the Our News newsroom from verified reporting. Facts are cross-checked against at least two reputable sources before publication, sources are named and linked inside each article, and developing stories are labelled as such until they are confirmed. Our full standards are set out in our <a href="/editorial">Editorial Policy</a>.</p>' +
+    '<p>Every story is researched and produced from verified reporting and published under the Our News Desk byline. Facts are cross-checked against at least two reputable sources before publication, sources are named and linked inside each article, and developing stories are labelled as such until they are confirmed. Our full standards are set out in our <a href="/editorial">Editorial Policy</a>.</p>' +
     '<h2>Corrections</h2>' +
     '<p>When we get something wrong, we fix it openly and say what changed. See our <a href="/corrections">Corrections Policy</a>, or <a href="/contact">contact the newsroom</a> to flag an error.</p>' +
     '<h2>Our promise</h2>' +
     '<p>Trusted News, Always \u2014 accurate first, fast second, and clear about what is confirmed and what is still developing.</p>' },
   contact: { title:"Contact Us", body:
-    '<p>Send the newsroom a message \u2014 a news tip, a correction, a question about a story, or feedback on the site. Complete the form and your email app will open with the message addressed and ready to send.</p>' +
+     '<p>Send the newsroom a message \u2014 a news tip, a correction, a question about a story, or feedback on the site.</p><div class="notice" role="status"><strong>Contact delivery is not set up yet.</strong> No newsroom email address is configured, so this form cannot send messages yet. Nothing you type here is transmitted.</div>' +
     '<form id="contactForm" style="max-width:560px;margin-top:20px">' +
     '<div class="field"><label for="cfName">Your name</label><input type="text" id="cfName" required placeholder="Your name" /></div>' +
     '<div class="field"><label for="cfTopic">Topic</label><select id="cfTopic"><option>News tip</option><option>Correction</option><option>Question about a story</option><option>Feedback</option><option>Advertising</option><option>Other</option></select></div>' +
     '<div class="field"><label for="cfMsg">Your message</label><textarea id="cfMsg" required placeholder="Write your message\u2026"></textarea></div>' +
-    '<button type="submit" class="btn">Send message</button></form>' +
+     '<button type="submit" class="btn" aria-describedby="cfMsgStatus">Send message</button><p id="cfMsgStatus" role="alert" aria-live="polite"></p></form>' +
     '<div class="notice">For a correction, please include the headline of the story and what needs to change \u2014 see our <a href="/corrections">Corrections Policy</a> for how corrections are handled.</div>' },
   editorial: { title:"Editorial Policy", body:
     '<p>This policy sets out the standards every Our News story must meet before it is published. It is the same policy linked from the \u201cSources &amp; attribution\u201d note at the foot of each article.</p>' +
@@ -2144,7 +2165,7 @@ var STATIC_PAGES = {
     '<h2>Counting readers</h2>' +
     '<p>To know whether anyone is reading, each page view records the page address, the referring page (where you arrived from, if your browser shares it), your browser type, and a random session number that exists only in this browser tab and is deleted when the tab closes. No name, email address or account is attached to it, and it is used only to count total visits, visits per page and visits per day. The site also uses Google Analytics (GA4), which measures visits and engagement under Google\u2019s own privacy policy.</p>' +
     '<h2>Contacting us</h2>' +
-    '<p>The contact form and the newsletter signup open your own email app with a pre-addressed message \u2014 nothing is sent until you press send in your email app, and the message then reaches us as an ordinary email from you.</p>' +
+     '<p>The contact form and newsletter signup are not connected to a configured email address or newsletter provider at present, so they do not transmit or store anything you type. This page will be updated when a real contact route is configured.</p><h2>Advertising and publishing systems</h2><p>Articles are researched from named, reputable sources and published through our publishing system (Supabase). The site carries third-party advertising, including Monetag advertising scripts; advertising helps fund the site and we may earn revenue from ads shown to readers. Those third-party ad services may set or read cookies and receive technical information under their own policies. Google Analytics is described above. We do not state a retention period here because none has been verified for publication.</p>' +
     '<h2>Sharing buttons</h2>' +
     '<p>Share buttons link out to X, Facebook, WhatsApp and LinkedIn. If you use them, those services handle your information under their own privacy policies.</p>' +
     '<h2>Changes to this policy</h2>' +
@@ -2486,8 +2507,9 @@ function render(keepScroll){
     var name = document.getElementById("cfName").value.trim();
     var topic = document.getElementById("cfTopic").value;
     var msg = document.getElementById("cfMsg").value.trim();
-    window.location.href = "mailto:newsroom@ournews.example?subject=" + encodeURIComponent("[" + topic + "] Message from " + name) + "&body=" + encodeURIComponent(msg);
-    toast("Your email app is opening with your message ready to send.");
+    var st=document.getElementById("cfMsgStatus");
+    if(!OWNER_CONFIG.contactEmail){ if(st)st.textContent="This form cannot send yet — no newsroom email is configured. Your message was not sent."; return; }
+    window.location.href = "mailto:" + OWNER_CONFIG.contactEmail + "?subject=" + encodeURIComponent("[" + topic + "] Message from " + name) + "&body=" + encodeURIComponent(msg);
   });
   if(keepScroll) window.scrollTo(0, prevScrollY);
   /* Every section change starts at the very top \u2014 instantly, never
