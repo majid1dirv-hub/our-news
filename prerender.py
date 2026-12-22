@@ -6,7 +6,7 @@ r=subprocess.run(["python3","/home/hatch/workspace/custom-connectors/custom.supa
 arts=json.loads(r.stdout[r.stdout.index('['):])
 repo=os.path.expanduser("~/workspace/our-news-repo")
 shell=open(os.path.join(repo,"index.html")).read()
-paths=["index.html","sw.js","sitemap.xml","robots.txt","feed.xml","news-sitemap.xml","_redirects"]
+paths=["index.html","sw.js","sitemap.xml","robots.txt","feed.xml","news-sitemap.xml","_redirects","_headers","llms.txt"]
 def esc(s): return html.escape(s or "",quote=True)
 for a in arts:
     page=shell
@@ -15,8 +15,20 @@ for a in arts:
     page=re.sub(r"<title>.*?</title>",f"<title>{title} | Our News</title>",page,count=1,flags=re.S)
     page=re.sub(r'(<link rel="canonical"[^>]*href=")[^"]*(")',r"\g<1>"+url+r"\g<2>",page,count=1)
     page=re.sub(r'(<meta name="description"[^>]*content=")[^"]*(")',lambda m:m.group(1)+desc+m.group(2),page,count=1)
+    img=esc(a.get("hero_image_url") or "")
+    page=re.sub(r'(<meta property="og:type"[^>]*content=")[^"]*(")',r"\g<1>article\g<2>",page,count=1)
+    page=re.sub(r'(<meta property="og:url"[^>]*content=")[^"]*(")',lambda m:m.group(1)+url+m.group(2),page,count=1)
+    page=re.sub(r'(<meta property="og:title"[^>]*content=")[^"]*(")',lambda m:m.group(1)+title+m.group(2),page,count=1)
+    page=re.sub(r'(<meta property="og:description"[^>]*content=")[^"]*(")',lambda m:m.group(1)+desc+m.group(2),page,count=1)
+    if img:
+        page=re.sub(r'(<meta property="og:image"[^>]*content=")[^"]*(")',lambda m:m.group(1)+img+m.group(2),page,count=1)
+        page=re.sub(r'(<meta name="twitter:image"[^>]*content=")[^"]*(")',lambda m:m.group(1)+img+m.group(2),page,count=1)
+    page=re.sub(r'(<meta property="og:image:alt"[^>]*content=")[^"]*(")',lambda m:m.group(1)+title+m.group(2),page,count=1)
+    page=re.sub(r'(<meta name="twitter:title"[^>]*content=")[^"]*(")',lambda m:m.group(1)+title+m.group(2),page,count=1)
+    page=re.sub(r'(<meta name="twitter:description"[^>]*content=")[^"]*(")',lambda m:m.group(1)+desc+m.group(2),page,count=1)
+    page=page.replace("</head>",f'<meta property="article:published_time" content="{esc(a.get("published_at") or "")}" /><meta property="article:author" content="Our News Desk" /></head>',1)
     schema={"@context":"https://schema.org","@type":"NewsArticle","headline":a["title"],"description":a.get("excerpt") or "","image":[a["hero_image_url"]] if a.get("hero_image_url") else [],"datePublished":a.get("published_at"),"author":{"@type":"Organization","name":"Our News Desk"},"publisher":{"@type":"NewsMediaOrganization","name":"Our News"},"mainEntityOfPage":url,"url":url}
-    body_html="".join(f"<p>{esc(p)}</p>" for p in (a.get("body") or "").split("\n\n") if p.strip() and not p.startswith("##"))
+    body_html="".join((f"<h2>{esc(p.lstrip(chr(35)).strip())}</h2>" if p.strip().startswith("##") else f"<p>{esc(p)}</p>") for p in (a.get("body") or "").split("\n\n") if p.strip())
     page=page.replace("</body>",f'<noscript><article><h1>{esc(a["title"])}</h1>{body_html}</article></noscript><script type="application/ld+json">{json.dumps(schema)}</script></body>',1)
     d=os.path.join(repo,"news",a["slug"]); os.makedirs(d,exist_ok=True)
     open(os.path.join(d,"index.html"),"w").write(page)
@@ -46,7 +58,7 @@ for slug,(name,desc) in SECTIONS.items():
     d=os.path.join(repo,"section",slug); os.makedirs(d,exist_ok=True)
     open(os.path.join(d,"index.html"),"w").write(page)
     paths.append(f"section/{slug}/index.html")
-urls=[f"  <url><loc>{BASE}/</loc><changefreq>hourly</changefreq><priority>1.0</priority></url>"]
+urls=[f"  <url><loc>{BASE}/section/latest</loc><changefreq>hourly</changefreq><priority>0.8</priority></url>",f"  <url><loc>{BASE}/categories</loc><changefreq>daily</changefreq><priority>0.6</priority></url>"]+[f"  <url><loc>{BASE}/</loc><changefreq>hourly</changefreq><priority>1.0</priority></url>"]
 for slug in SECTIONS:
     urls.append(f"  <url><loc>{BASE}/section/{slug}</loc><changefreq>daily</changefreq><priority>0.7</priority></url>")
 for a in arts:
