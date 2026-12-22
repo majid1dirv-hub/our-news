@@ -36,7 +36,7 @@ for a in arts:
     page=re.sub(r'(<meta name="twitter:title"[^>]*content=")[^"]*(")',lambda m:m.group(1)+title+m.group(2),page,count=1)
     page=re.sub(r'(<meta name="twitter:description"[^>]*content=")[^"]*(")',lambda m:m.group(1)+desc+m.group(2),page,count=1)
     page=page.replace("</head>",f'<meta property="article:published_time" content="{esc(a.get("published_at") or "")}" /><meta property="article:author" content="Our News Desk" /></head>',1)
-    schema={"@context":"https://schema.org","@type":"NewsArticle","headline":a["title"],"description":a.get("excerpt") or "","image":[a["hero_image_url"]] if a.get("hero_image_url") else [],"datePublished":a.get("published_at"),"author":{"@type":"Organization","name":"Our News Desk"},"publisher":{"@type":"NewsMediaOrganization","name":"Our News"},"mainEntityOfPage":url,"url":url}
+    schema={"@context":"https://schema.org","@type":"NewsArticle","headline":a["title"],"description":a.get("excerpt") or "","image":[a["hero_image_url"]] if a.get("hero_image_url") else [],"datePublished":a.get("published_at"),"author":{"@type":"Organization","name":"Our News Desk"},"publisher":{"@type":"NewsMediaOrganization","name":"Our News","logo":{"@type":"ImageObject","url":"https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png"}},"mainEntityOfPage":url,"url":url}
     body_html="".join((f"<h2>{esc(p.lstrip(chr(35)).strip())}</h2>" if p.strip().startswith("##") else f"<p>{esc(p)}</p>") for p in (a.get("body") or "").split("\n\n") if p.strip())
     page=page.replace("</body>",f'<noscript><article><h1>{esc(a["title"])}</h1>{body_html}</article></noscript><script type="application/ld+json">{json.dumps(schema)}</script></body>',1)
     d=os.path.join(repo,"news",a["slug"]); os.makedirs(d,exist_ok=True)
@@ -52,7 +52,7 @@ SECTIONS={
  "sport":("Sport","Sports news and results from the UK, USA, Canada and around the world."),
  "pakistan":("Pakistan","News from Pakistan with international relevance: politics, business, technology and major national stories."),
  "china":("China","News from China, led by artificial intelligence, technology, trade and its impact on the USA, Canada and the UK."),
- "trending":("Trending","The most-read and fastest-moving stories on Our News right now."),
+ "trending":("Trending","Recent stories from every Our News desk, newest first, ordered by publication time."),
 }
 for slug,(name,desc) in SECTIONS.items():
     page=shell; url=f"{BASE}/section/{slug}"; title=f"{name} | Our News"
@@ -67,7 +67,7 @@ for slug,(name,desc) in SECTIONS.items():
     d=os.path.join(repo,"section",slug); os.makedirs(d,exist_ok=True)
     open(os.path.join(d,"index.html"),"w").write(page)
     paths.append(f"section/{slug}/index.html")
-urls=[f"  <url><loc>{BASE}/section/latest</loc><changefreq>hourly</changefreq><priority>0.8</priority></url>",f"  <url><loc>{BASE}/categories</loc><changefreq>daily</changefreq><priority>0.6</priority></url>"]+[f"  <url><loc>{BASE}/</loc><changefreq>hourly</changefreq><priority>1.0</priority></url>"]
+urls=[f"  <url><loc>{BASE}/{r}</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>" for r in ["about","contact","editorial","privacy","terms","corrections","explore","latest"]]+[f"  <url><loc>{BASE}/section/latest</loc><changefreq>hourly</changefreq><priority>0.8</priority></url>",f"  <url><loc>{BASE}/categories</loc><changefreq>daily</changefreq><priority>0.6</priority></url>"]+[f"  <url><loc>{BASE}/</loc><changefreq>hourly</changefreq><priority>1.0</priority></url>"]
 for slug in SECTIONS:
     urls.append(f"  <url><loc>{BASE}/section/{slug}</loc><changefreq>daily</changefreq><priority>0.7</priority></url>")
 for a in arts:
@@ -80,7 +80,7 @@ for a in arts:
 open(os.path.join(repo,"feed.xml"),"w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Our News</title><link>{BASE}/</link><description>Trusted News, Always</description><language>en</language>\n{items}</channel></rss>\n')
 cut=datetime.now(timezone.utc)-timedelta(hours=48)
 ns=[a for a in arts if datetime.fromisoformat(a["published_at"].replace("Z","+00:00"))>cut]
-nurls="\n".join(f"<url><loc>{BASE}/news/{a['slug']}</loc><news:news><news:publication><news:name>Our News</news:name><news:language>en</news:language></news:publication><news:publication_date>{a['published_at'][:19]}Z</news:publication_date><news:title>{esc(a['title'])}</news:title></news:news></url>" for a in ns)
+nurls="\n".join(f"<url><loc>{BASE}/news/{a['slug']}</loc><news:news><news:publication><news:name>Our News</news:name><news:language>en</news:language></news:publication><news:publication_date>{a['published_at'][:19].replace(' ','T')}Z</news:publication_date><news:title>{esc(a['title'])}</news:title></news:news></url>" for a in ns)
 open(os.path.join(repo,"news-sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n'+nurls+"\n</urlset>\n")
 open("/tmp/ournews-paths","wb").write(b"\0".join(p.encode() for p in paths)+b"\0")
 print(len(arts),"articles prerendered,",len(ns),"in news sitemap")
