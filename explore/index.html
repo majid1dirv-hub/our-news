@@ -1220,6 +1220,7 @@ var ARTICLES = [
 var SB_URL = "https://gtaqnajuueosfgqpanoh.supabase.co";
 var SB_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd0YXFuYWp1dWVvc2ZncXBhbm9oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NzkxNzAsImV4cCI6MjExMjE1NTE3MH0.usMvkXFY6wzpxgw2b_eHkEYzKVKNcL-9rqqD1U7U5V8";
 var usingBackend = false;
+var ARTICLES_LOADED = false; /* true only after backend articles load successfully */
 var refreshChrome = null;
 var SB_CAT_ALIAS = {sport:"sports"};
 /* Hosted photos (Unsplash) — every image on this site loads by URL only,
@@ -1531,13 +1532,14 @@ function loadFromSupabase(){
     var mapped = [];
     rows.forEach(function(r, i){ var a = mapSbArticle(r, i); if(a.title) mapped.push(a); });
     if(!mapped.length) return;
+    ARTICLES_LOADED = true;
     /* If the reader has already opened a story that is not in the backend
        set, leave the page exactly as it is — never swap content mid-read. */
     var curRoute = parseRoute();
     if(curRoute && curRoute.type === "article"){
       var curId = curRoute.id, found = false;
       mapped.forEach(function(a){ if(a.id === curId) found = true; });
-      if(!found) return;
+      if(!found){ ARTICLES = mapped; usingBackend = true; render(true); return; }
     }
     ARTICLES = mapped;
     usingBackend = true;
@@ -2106,6 +2108,7 @@ function backgroundHTML(a, rel){
 
 function viewArticle(id){
   var a = byId(id);
+  if(!a && !ARTICLES_LOADED) return '<div class="empty" role="status"><h2>Loading story\u2026</h2><p>Please wait a moment while the latest stories load.</p></div>';
   if(!a || a.statusPub==="draft") return view404();
   var rel = published().filter(function(x){ return x.id !== a.id && (x.cat===a.cat || (x.also && x.also.indexOf(a.cat)>=0)); }).slice(0,3);
   if(rel.length < 3) rel = rel.concat(published().filter(function(x){ return x.id !== a.id && rel.indexOf(x)<0; }).slice(0, 3-rel.length));
@@ -2524,7 +2527,9 @@ function render(keepScroll){
   var DEFAULT_DESC = "Trusted international news for the USA, Canada and the UK: AI, politics, business, technology, sport and trending world stories, verified daily.";
   var DEFAULT_IMG = "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80";
   var seo = {title: DEFAULT_TITLE, desc: DEFAULT_DESC, url: SITE_ORIGIN + "/", image: DEFAULT_IMG, ogType: "website", noindex: false};
-  document.title = DEFAULT_TITLE;
+  var prerenderedTitle = document.title;
+  if(!(route.type === "article" && !ARTICLES_LOADED && !byId(route.id))) document.title = DEFAULT_TITLE;
+  else seo.title = prerenderedTitle;
   if(route.type === "home"){ html = viewHome(); }
   else if(route.type === "categories"){ html = viewCategories(route.cat || ""); seo.title = "Explore \u2014 All Sections | Our News"; seo.desc = "Explore news from every Our News section: AI, USA, Canada, UK, China, World, Pakistan, politics, business, technology, sport and more."; seo.url = SITE_ORIGIN + "/categories"; document.title = seo.title; }
   else if(route.type === "category"){
@@ -2545,7 +2550,9 @@ function render(keepScroll){
       seo.ogType = "article";
     } else {
       seo.url = SITE_ORIGIN + "/news/" + encodeURIComponent(route.id);
-      seo.noindex = true;
+      if(ARTICLES_LOADED){ seo.noindex = true; document.title = "Page Not Found | Our News"; seo.title = document.title; }
+      else { /* Transient: backend not loaded yet. Preserve prerendered title/meta and index,follow — never noindex. */
+        seo.title = document.title; seo.skipMeta = true; }
     }
   }
   else if(route.type === "search"){ html = viewSearch(route.q || ""); seo.title = "Search Results | Our News"; seo.desc = DEFAULT_DESC; seo.url = SITE_ORIGIN + "/search"; seo.noindex = true; document.title = seo.title; }
@@ -2553,7 +2560,8 @@ function render(keepScroll){
   else if(route.type === "static"){ html = viewStatic(route.page); document.title = STATIC_PAGES[route.page].title + " | Our News"; seo.title = document.title; seo.desc = DEFAULT_DESC; seo.url = SITE_ORIGIN + "/" + route.page; }
   else { html = view404(); seo.noindex = true; if(route.cleanPath && route.cleanPath !== "/") seo.url = SITE_ORIGIN + route.cleanPath; document.title = "Page Not Found | Our News"; }
   app.innerHTML = html;
-  setSeoMeta(seo);
+  if(seo.skipMeta){ var rb=document.getElementById("robotsMeta"); if(rb) rb.setAttribute("content","index, follow, max-image-preview:large"); }
+  else setSeoMeta(seo);
   setActiveNav(route);
   bindNewsletter();
   initHeroCarousel();
