@@ -1749,7 +1749,7 @@ function trendingPanel(){
   var t = catArticles("trending").slice(0,5);
   return '<aside class="panel"><h3>\uD83D\uDD25 Trending Now</h3><p class="mini" style="margin:0 0 6px">What readers in the US, Canada and the UK are following today.</p>' + rankList(t) + '</aside>';
 }
-function newsletterHTML(){
+function newsletterHTML(){ return ""; /* Briefing banner removed 24 Dec per Majid */
   return '<section class="newsletter"><div><h3>The Our News Briefing</h3><p>The day\u2019s essential stories \u2014 AI first, then the world \u2014 in one short email. No noise, no spam, unsubscribe any time.</p></div>' +
    (OWNER_CONFIG.newsletterEndpoint ? '<form id="nlForm"><label class="sr-only" for="nlEmail">Email address</label><input id="nlEmail" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Subscribe</button><p id="nlMsg" role="status" aria-live="polite"></p></form>' : '<p role="status"><strong>Newsletter signup is not set up yet.</strong> No email address is collected here until a newsletter provider is configured.</p>') + '</section>';
 }
@@ -1957,7 +1957,13 @@ function viewCategory(slug){
     /* Photo cards in a scrolling row, exactly like the homepage sections:
        swipe sideways on mobile, a polished multi-column row on desktop. */
     var wide = (slug==="latest" || slug==="ai" || slug==="trending");
-    h += '<div class="grid ' + (wide ? 'c4' : 'c3') + ' scroller" style="margin-top:14px">' + list.map(function(a){ return cardHTML(a); }).join("") + '</div>';
+    /* Top: horizontal swipe row. Below: full vertical grid so readers
+       scroll down and browse every story in this section. */
+    h += '<div class="grid ' + (wide ? 'c4' : 'c3') + ' scroller" style="margin-top:14px">' + list.slice(0,8).map(function(a){ return cardHTML(a); }).join("") + '</div>';
+    var rest = list.slice(8);
+    var below = rest.length ? rest : list;
+    h += '<div class="section-head" style="margin-top:28px"><h2><span class="bar">|</span> ' + (rest.length ? 'More ' : 'All ') + esc(c.name) + ' Stories</h2></div>';
+    h += '<div class="grid ' + (wide ? 'c4' : 'c3') + '" style="margin-top:14px">' + below.map(function(a){ return cardHTML(a); }).join("") + '</div>';
   } else {
     h += '<div class="panel" style="margin-top:16px"><h2>No stories filed here yet today</h2><p style="color:var(--ink-2);line-height:1.6">Our newsroom is following developments in ' + esc(c.name) + ' and will publish as soon as a story is verified. Meanwhile, here is the latest from across Our News:</p>' +
       published().slice(0,4).map(rowHTML).join("") + '</div>';
