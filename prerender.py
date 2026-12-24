@@ -9,14 +9,25 @@ shell=open(os.path.join(repo,"index.html")).read()
 paths=["index.html","sw.js","sitemap.xml","robots.txt","feed.xml","news-sitemap.xml","_redirects","_headers","llms.txt"]
 # SPA routes get real folders: Cloudflare Pages rewrites to /index.html
 # 308-redirect to / (clean-URL handling), so _redirects cannot serve them.
-SPA_ROUTES={"latest":"Latest News","explore":"Explore — All Sections","categories":"Explore — All Sections","about":"About Us","contact":"Contact Us","editorial":"Editorial Policy","corrections":"Corrections Policy","privacy":"Privacy Policy","terms":"Terms & Conditions","sitemap":"Sitemap","search":"Search","section/latest":"Latest News"}
-for route,title in SPA_ROUTES.items():
-    page=re.sub(r"<title>.*?</title>",f"<title>{title} | Our News</title>",shell,count=1,flags=re.S)
-    page=re.sub(r'(<link rel="canonical"[^>]*href=")[^"]*(")',lambda m:m.group(1)+f"{BASE}/{route}"+m.group(2),page,count=1)
+def esc(s): return html.escape(s or "",quote=True)
+SPA_ROUTES={'latest': ('Latest News: USA, Canada, UK, World & AI Updates', 'The latest Our News stories from the USA, Canada, the UK and around the world, newest first, with AI, politics, business and trending coverage.'), 'explore': ('Explore All Sections: USA, Canada, UK & AI News', 'Explore every Our News section in one place: AI, USA, Canada, UK, China, world, business, sport, trending and latest stories, updated daily.'), 'categories': ('News Categories: AI, USA, Canada, UK & World News', 'Browse Our News by category: AI, USA, Canada, UK, China, world, business and finance, sport, Pakistan, trending and the latest stories daily.'), 'about': ('About Our News: Trusted USA, Canada & UK Coverage', 'About Our News: who we are, how stories are researched from named reputable sources, and our standards for accuracy, corrections and transparency.'), 'contact': ('Contact Our News: Tips, Corrections & Advertising', 'Contact Our News by email with news tips, corrections, feedback or advertising enquiries. We read every message and reply where a response is needed.'), 'editorial': ('Editorial Policy: Accuracy, Sources, Independence', 'Our News editorial policy: how we verify facts, attribute sources, separate news from opinion, handle allegations and keep coverage independent.'), 'corrections': ('Corrections Policy: How Our News Fixes Errors', 'How Our News corrects errors: report a mistake, what we check, how updates are labelled and how readers can see exactly what changed in a story.'), 'privacy': ('Privacy Policy: Data, Cookies and Analytics', 'Our News privacy policy: what data the site collects, how analytics and cookies are used, the current advertising status and how to contact us.'), 'terms': ('Terms & Conditions for Using the Our News Website', 'Terms for using Our News: acceptable use, copyright in our articles and images, external links, advertising enquiries and changes to these terms.'), 'sitemap': ('Sitemap: All Our News Sections & Latest Articles', 'The Our News sitemap: every section and published article in one place, from AI, USA, Canada and UK news to world, business and sport coverage.'), 'search': ('Search Our News: Find USA, Canada, UK & AI News', 'Search Our News for stories on AI, the USA, Canada, the UK, China, world events, business, sport and trending topics, with newest results first.'), 'section/latest': ('Latest News: USA, Canada, UK, World & AI Updates', 'The latest Our News stories from the USA, Canada, the UK and around the world, newest first, with AI, politics, business and trending coverage.')}
+def set_meta(page,title,desc,url):
+    page=re.sub(r"<title>.*?</title>",f"<title>{esc(title)} | Our News</title>",page,count=1,flags=re.S)
+    page=re.sub(r'(<link rel="canonical"[^>]*href=")[^"]*(")',lambda m:m.group(1)+url+m.group(2),page,count=1)
+    page=re.sub(r'(<meta name="description"[^>]*content=")[^"]*(")',lambda m:m.group(1)+esc(desc)+m.group(2),page,count=1)
+    page=re.sub(r'(<meta property="og:url"[^>]*content=")[^"]*(")',lambda m:m.group(1)+url+m.group(2),page,count=1)
+    page=re.sub(r'(<meta property="og:title"[^>]*content=")[^"]*(")',lambda m:m.group(1)+esc(title)+" | Our News"+m.group(2),page,count=1)
+    page=re.sub(r'(<meta property="og:description"[^>]*content=")[^"]*(")',lambda m:m.group(1)+esc(desc)+m.group(2),page,count=1)
+    page=re.sub(r'(<meta name="twitter:title"[^>]*content=")[^"]*(")',lambda m:m.group(1)+esc(title)+" | Our News"+m.group(2),page,count=1)
+    page=re.sub(r'(<meta name="twitter:description"[^>]*content=")[^"]*(")',lambda m:m.group(1)+esc(desc)+m.group(2),page,count=1)
+    return page
+for route,(title,desc) in SPA_ROUTES.items():
+    page=set_meta(shell,title,desc,f"{BASE}/{route}")
+    if route=="search":
+        page=page.replace('content="index, follow, max-image-preview:large"','content="noindex, follow"',1)
     d=os.path.join(repo,route); os.makedirs(d,exist_ok=True)
     open(os.path.join(d,"index.html"),"w").write(page)
     paths.append(f"{route}/index.html")
-def esc(s): return html.escape(s or "",quote=True)
 for a in arts:
     page=shell
     title=esc(a.get("seo_title") or a["title"]); desc=esc(a.get("seo_description") or a.get("excerpt") or "")
@@ -42,28 +53,9 @@ for a in arts:
     d=os.path.join(repo,"news",a["slug"]); os.makedirs(d,exist_ok=True)
     open(os.path.join(d,"index.html"),"w").write(page)
     paths.append(f"news/{a['slug']}/index.html")
-SECTIONS={
- "ai":("AI News","Latest artificial intelligence news: AI models, safety, regulation and the companies building them, covered for readers in the USA, Canada and the UK."),
- "usa":("USA","Latest news from the United States: politics, policy, business and the stories shaping America, reported for an international audience."),
- "canada":("Canada","Latest news from Canada: politics, trade, business and national stories, reported for readers in Canada, the USA and the UK."),
- "uk":("UK","Latest news from the United Kingdom: politics, policy, business and sport, reported for readers in the UK, USA and Canada."),
- "world":("World","Major world news and international developments, reported clearly with the context readers in the USA, Canada and the UK need."),
- "business":("Business & Finance","Business and finance news: markets, companies, trade and the economy, explained without hype."),
- "sport":("Sport","Sports news and results from the UK, USA, Canada and around the world."),
- "pakistan":("Pakistan","News from Pakistan with international relevance: politics, business, technology and major national stories."),
- "china":("China","News from China covering artificial intelligence, technology, trade and its impact on the USA, Canada and the UK."),
- "trending":("Trending","Recent stories from every Our News desk, newest first, ordered by publication time."),
-}
-for slug,(name,desc) in SECTIONS.items():
-    page=shell; url=f"{BASE}/section/{slug}"; title=f"{name} | Our News"
-    page=re.sub(r"<title>.*?</title>",f"<title>{esc(title)}</title>",page,count=1,flags=re.S)
-    page=re.sub(r'(<link rel="canonical"[^>]*href=")[^"]*(")',r"\g<1>"+url+r"\g<2>",page,count=1)
-    page=re.sub(r'(<meta name="description"[^>]*content=")[^"]*(")',lambda m:m.group(1)+esc(desc)+m.group(2),page,count=1)
-    page=re.sub(r'(<meta property="og:url"[^>]*content=")[^"]*(")',r"\g<1>"+url+r"\g<2>",page,count=1)
-    page=re.sub(r'(<meta property="og:title"[^>]*content=")[^"]*(")',lambda m:m.group(1)+esc(title)+m.group(2),page,count=1)
-    page=re.sub(r'(<meta property="og:description"[^>]*content=")[^"]*(")',lambda m:m.group(1)+esc(desc)+m.group(2),page,count=1)
-    page=re.sub(r'(<meta name="twitter:title"[^>]*content=")[^"]*(")',lambda m:m.group(1)+esc(title)+m.group(2),page,count=1)
-    page=re.sub(r'(<meta name="twitter:description"[^>]*content=")[^"]*(")',lambda m:m.group(1)+esc(desc)+m.group(2),page,count=1)
+SECTIONS={'ai': ('AI News: Models, Safety, Regulation & Companies', 'Latest artificial intelligence news: AI models, safety, regulation and the companies building them, covered for readers in the USA, Canada and UK.'), 'usa': ('USA News: Politics, Policy, Business & America', 'Latest news from the United States: politics, policy, business and the stories shaping America, reported clearly for an international audience.'), 'canada': ('Canada News: Politics, Trade, Business & National', 'Latest news from Canada: politics, trade, business and national stories, reported for readers in Canada, the United States and the United Kingdom.'), 'uk': ('UK News: Politics, Policy, Business, Sport & More', 'Latest news from the United Kingdom: politics, policy, business and sport, reported for readers in the UK, the United States and Canada daily.'), 'world': ('World News: Major International Stories & Context', 'Major world news and international developments, reported clearly with the context readers in the USA, Canada and the United Kingdom need most.'), 'business': ('Business & Finance News: Markets, Trade & Economy', 'Business and finance news: markets, companies, trade and the economy, explained without hype for readers in the USA, Canada and the United Kingdom.'), 'sport': ('Sport News: Results & Stories From UK, USA & More', 'Sports news and results from the UK, USA, Canada and around the world, with the key facts, context and what happens next in every story told.'), 'pakistan': ('Pakistan News: Politics, Business & Major Stories', 'News from Pakistan with international relevance: politics, business, technology and major national stories, reported with clear context for readers.'), 'china': ('China News: AI, Technology, Trade & Global Impact', 'News from China covering artificial intelligence, technology, trade and its impact on the USA, Canada and the United Kingdom, updated as it develops.'), 'trending': ('Trending News: Recent Stories, Newest First Daily', 'Recent stories from every Our News desk, newest first and ordered by publication time, covering AI, the USA, Canada, the UK and world events.')}
+for slug,(title,desc) in SECTIONS.items():
+    page=set_meta(shell,title,desc,f"{BASE}/section/{slug}")
     d=os.path.join(repo,"section",slug); os.makedirs(d,exist_ok=True)
     open(os.path.join(d,"index.html"),"w").write(page)
     paths.append(f"section/{slug}/index.html")
