@@ -1911,9 +1911,7 @@ function viewHome(){
   /* Row 5 — The Latest: compact mini cards, newest first */
   h += rowHead("The Latest", "/section/latest", "All Latest News", "rowLatest");
   h += '<div class="hrow" id="rowLatest">' + all.slice(0,8).map(function(a){ return miniCardHTML(a); }).join("") + '</div>';
-  /* Explore band — every section, one row, straight into Explore */
-  h += '<div class="section-head"><h2><span class="bar">|</span> Explore News From Every Country</h2><a href="/categories">Open Explore \u2192</a></div>';
-  h += chipRowHTML("");
+  /* Bottom categories/explore band removed 24 Dec 2026 at owner request. */
   h += newsletterHTML();
   return h;
 }
