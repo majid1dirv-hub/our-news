@@ -270,20 +270,22 @@ form textarea{min-height:110px;resize:vertical}
 .newsletter input{flex:1;border-radius:10px;border:0;padding:0 14px;font-size:.95rem;min-height:2.8rem;min-width:0}
 .newsletter button{background:var(--red);color:#fff;border:0;border-radius:10px;padding:0 20px;font-weight:800;cursor:pointer;min-height:2.8rem}
 .newsletter button:hover{background:var(--red-dark)}
-footer{background:var(--navy-2);color:#c9d6f2;margin-top:44px}
-footer .cols{display:grid;grid-template-columns:1.5fr 1.4fr 1fr;gap:30px;padding:28px 0 2px}
-footer .f-head{color:#fff;margin:0 0 10px;font-size:.92rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-footer ul{list-style:none;margin:0;padding:0;line-height:1.95}
+footer{background:var(--navy-2);color:#c9d6f2;margin-top:32px}
+footer .cols{display:grid;grid-template-columns:1.5fr 1.4fr 1.2fr;gap:22px;padding:20px 0 2px}
+footer .f-head{color:#dbe6fb;margin:0 0 6px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+footer ul{list-style:none;margin:0;padding:0;line-height:1.65}
+footer .foot-company ul{columns:2;column-gap:18px}
+footer .foot-company ul li{break-inside:avoid}
 footer ul.twocol{columns:2;column-gap:24px}
 footer ul.twocol li{break-inside:avoid}
-footer ul a{font-size:.9rem}
+footer ul a{font-size:.84rem}
 footer ul a:hover{color:#fff;text-decoration:underline}
 footer .brandline{display:flex;gap:12px;align-items:center}
-footer .brandline img{width:44px;height:44px;border-radius:50%;background:#fff;object-fit:contain;flex:none}
-footer .brandline .name{color:#fff;font-weight:900;font-size:1.35rem}
+footer .brandline img{width:38px;height:38px;border-radius:50%;background:#fff;object-fit:contain;flex:none}
+footer .brandline .name{color:#fff;font-weight:900;font-size:1.2rem}
 footer .brandline .name em{font-style:normal;color:#ff6b6b}
-footer p.small{font-size:.85rem;line-height:1.6;color:#93a7cf}
-footer .bottom{border-top:1px solid rgba(255,255,255,.14);padding:16px 0 22px;font-size:.82rem;color:#93a7cf;display:flex;gap:14px;flex-wrap:wrap}
+footer p.small{font-size:.82rem;line-height:1.5;color:#93a7cf}
+footer .bottom{border-top:1px solid rgba(255,255,255,.14);padding:10px 0 14px;margin-top:8px;font-size:.78rem;color:#93a7cf;display:flex;gap:14px;flex-wrap:wrap}
 footer .socials a:hover{background:rgba(255,255,255,.14)}
 .bottomnav{display:none}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--navy-2);color:#fff;padding:12px 18px;border-radius:999px;font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:200;box-shadow:var(--shadow);max-width:92vw;text-align:center}
@@ -443,17 +445,18 @@ form input[type="text"],form input[type="email"],form input[type="datetime-local
 .newsletter h3{font-size:1.15rem}
 .newsletter button{min-height:48px}
 footer{margin-top:30px;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-footer .cols{grid-template-columns:1fr;gap:14px;padding:20px 0 4px}
+footer .cols{grid-template-columns:1fr;gap:10px;padding:16px 0 2px}
 footer .cols>div{grid-column:1/-1}
 footer .foot-sections{display:none}
-footer .brandline img{width:38px;height:38px}
-footer .brandline .name{font-size:1.2rem}
-footer p.small{margin:8px 0 0;font-size:.84rem;line-height:1.55}
-footer .f-head{margin:0 0 6px;font-size:.85rem}
-footer ul{line-height:1.9}
+footer .brandline img{width:34px;height:34px}
+footer .brandline .name{font-size:1.1rem}
+footer p.small{margin:6px 0 0;font-size:.8rem;line-height:1.45}
+footer .f-head{margin:0 0 4px;font-size:.75rem}
+footer ul{line-height:1.6}
+footer ul a{font-size:.82rem}
 footer .foot-company ul{columns:2;column-gap:20px}
 footer .foot-company ul li{break-inside:avoid}
-footer .bottom{flex-direction:column;gap:5px;padding:12px 0 16px;margin-top:4px}
+footer .bottom{flex-direction:column;gap:3px;padding:8px 0 12px;margin-top:6px}
 body{padding-bottom:0}
 .bottomnav{background:color-mix(in srgb,var(--paper) 92%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(12px);backdrop-filter:saturate(1.5) blur(12px);box-shadow:0 -4px 18px rgba(7,30,69,.08);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
 .bottomnav a{position:relative;min-height:54px;font-size:.66rem}
@@ -839,7 +842,6 @@ a:not(.active):hover .nav-icon .ic-f,button:not(.active):hover .nav-icon .ic-f{o
         <ul id="footSections" class="twocol"></ul>
       </div>
       <div class="foot-company">
-        <p class="f-head">Company</p>
         <ul>
           <li><a href="/about">About Us</a></li>
           <li><a href="/contact">Contact Us</a></li>
