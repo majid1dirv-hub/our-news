@@ -241,7 +241,7 @@ main{padding:22px 0 40px}
 .faq-box .faq-item{margin-top:14px}
 .faq-box .faq-item h3{margin:0 0 4px;font-size:.97rem;font-family:"Libre Franklin",sans-serif}
 .faq-box .faq-item p{margin:0;font-size:.93rem;line-height:1.65;color:var(--ink-2)}
-.cat-intro{color:var(--ink-2);line-height:1.5;font-size:.92rem;max-width:70ch;margin:0 0 6px}
+.cat-intro{color:var(--ink-2);line-height:1.45;font-size:.9rem;max-width:62ch;margin:-6px 0 4px}
 .author-box .ab-pub{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.83rem;color:var(--muted);line-height:1.6}
 .author-box .ab-pub strong{color:var(--ink-2)}
 .author-box .ab-pub a{color:var(--navy-3);font-weight:700;text-decoration:underline}
@@ -955,24 +955,30 @@ var AUTHORS = [
   {name:"Our News Desk", role:"Newsroom"}
 ];
 function catName(slug){ for(var i=0;i<CATEGORIES.length;i++) if(CATEGORIES[i].slug===slug) return CATEGORIES[i].name; return slug; }
-/* Section introductions — one descriptive paragraph per category page,
-   written for readers and for topical authority: what the desk covers,
-   for whom, and the standard every story is held to. Shown under the
-   section heading on /section/<slug> pages. */
+/* Section introductions — one short professional line per category
+   page (Majid, 24 Dec: long intros looked unprofessional). Shown
+   under the section heading on /section/<slug> pages. */
 var CAT_INTROS = {
-  ai: "AI models, companies, research and regulation — verified against named sources.",
-  usa: "News from the United States — Washington politics, the White House and Congress, the economy, the courts, severe weather and the stories shaping American life. Our USA coverage is reported where it happens and written for readers in the United States, Canada and the United Kingdom.",
-  uk: "News from the United Kingdom — Westminster and government, the economy, the NHS, education, sport and culture. Stories are reported from the place they happen, with the context readers need to understand what a decision in London means for the rest of the country.",
-  canada: "News from Canada — Ottawa and federal politics, the provinces, the economy, immigration, weather and Canadian life, from Toronto and Vancouver to the smallest communities in between. Coverage is written for Canadian readers and for the wider audience that follows Canada closely.",
-  china: "News from China — its economy, technology sector, foreign policy and society, and what decisions taken in Beijing mean for the United States, Canada, the United Kingdom and the wider world. Reporting is sourced and attributed, with background explainers on the issues behind each development.",
-  business: "Business and finance news from Our News — markets, major companies, jobs, interest rates, energy and personal money, explained in plain language. Our business desk focuses on the numbers that matter to households, workers and investors, and on what changes in the economy mean in practice.",
-  sports: "Sport from the Our News sports desk — football, boxing, Formula 1, tennis, cricket, the NFL and more, with results, match reports and the stories behind the scorelines. Fixtures, transfers and records are checked against official sources before publication.",
-  trending: "Recent stories from every Our News desk, newest first. This section is ordered by publication time, not by reader popularity — we do not publish view counts here.",
-  world: "World news beyond our home desks — major developments across Europe, Asia, the Middle East, Africa and Latin America. Stories are reported naturally, with the place inside the story rather than a country label on the headline, and background context where events need it.",
-  pakistan: "News from Pakistan — politics, the economy, society, sport and the stories from the region that matter to our readers. Pakistan coverage appears when a story is significant in its own right or relevant to the wider audience following events in South Asia.",
-  politics: "Politics reported and explained — elections, parliaments and congresses, policy decisions and the people behind them. Alongside daily reporting, the politics desk publishes background guides that set out how processes such as passing a law actually work.",
-  technology: "Technology news from Our News — the devices, platforms, software and science shaping daily life, plus the business deals and policy fights around them. Product claims are checked, and explainers break down how the technology works in plain language.",
-  latest: "The latest stories published by the Our News newsroom, newest first — every desk and every section in one feed, as stories are verified and filed through the day."
+  ai: "New AI models, progress, companies and the issues that matter.",
+  usa: "The biggest US stories — politics, economy and everyday life.",
+  uk: "UK politics, economy, health, sport and culture — in brief.",
+  canada: "Canada's top stories — politics, economy, weather and life.",
+  china: "China's economy, technology and world role — explained clearly.",
+  business: "Markets, companies, jobs and money — the numbers that matter.",
+  sports: "Results, big matches and the stories behind the scorelines.",
+  sport: "Results, big matches and the stories behind the scorelines.",
+  trending: "Recent stories from every desk, newest first.",
+  world: "The world's biggest stories, with clear background and context.",
+  pakistan: "Pakistan's key stories — politics, economy, society and sport.",
+  politics: "Elections, governments and policy — reported and explained.",
+  technology: "Devices, platforms and software shaping everyday life.",
+  entertainment: "Film, TV, music and the stories everyone is talking about.",
+  health: "Health news and guidance that matters to you and your family.",
+  lifestyle: "Life, culture and ideas for living well, every day.",
+  science: "Discoveries and research that change how we see the world.",
+  education: "Schools, universities and learning — news for students and parents.",
+  travel: "Destinations, flights and travel news for your next trip.",
+  latest: "World latest news — every section, newest stories first."
 };
 function catIntro(slug){ return CAT_INTROS[slug] || ""; }
 
@@ -1943,15 +1949,12 @@ function viewCategory(slug){
   CATEGORIES.forEach(function(x){ if(x.slug===slug) c = x; });
   if(!c) return view404();
   var list = catArticles(slug);
-  var topic = slug==="ai" ? (new URLSearchParams(location.search).get("topic") || "") : "";
-  if(topic) list = list.filter(function(a){ return (a.tags||[]).some(function(t){return t.toLowerCase()===topic.toLowerCase();}); });
   var h = '<div class="crumbs"><a href="/">Home</a> \u203A ' + esc(c.name) + '</div>';
   /* One professional row of sections at the top — no Home inside it */
   h += chipRowHTML(slug);
   h += '<div class="page"><h1>' + (slug==="trending" ? 'Latest Stories' : esc(c.name) + (slug==="ai" || slug==="latest" ? ' News' : '')) + '</h1></div>';
   var intro = catIntro(slug);
   if(intro) h += '<p class="cat-intro">' + intro + '</p>';
-  if(slug==="ai"){ var topics={}; catArticles("ai").forEach(function(a){(a.tags||[]).forEach(function(t){topics[t]=(topics[t]||0)+1;});}); var tl=Object.keys(topics).sort(function(a,b){return topics[b]-topics[a];}).slice(0,12); if(tl.length) h += '<nav class="filterrow" aria-label="Filter AI news by topic" style="margin:8px 0"><a class="btn small' + (!topic?'':' ghost') + '" href="/section/ai">All AI</a>' + tl.map(function(t){return '<a class="btn small' + (topic===t?'':' ghost') + '" href="/section/ai?topic=' + encodeURIComponent(t) + '">' + esc(t) + ' (' + topics[t] + ')</a>';}).join("") + '</nav>'; }
   if(list.length && list.length<5) h += '<p class="notice" role="status">Coverage in this section is currently limited — ' + list.length + (list.length===1?' story is':' stories are') + ' published here so far. We add stories only when verified.</p>';
   if(list.length){
     /* Photo cards in a scrolling row, exactly like the homepage sections:
