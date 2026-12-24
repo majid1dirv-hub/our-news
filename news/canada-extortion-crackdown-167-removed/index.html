@@ -821,6 +821,19 @@ a:active .nav-icon,button:active .nav-icon{transform:scale(.85)}
  .keypoints{padding:16px}
 }
 @media(prefers-reduced-motion:reduce){.sharebar a{transition:none}}
+/* Compact navigation (24 Dec): smaller icons, names always visible */
+.navbar a{padding:8px 10px;font-size:.84rem;gap:6px;min-height:40px}
+.navbar .nav-icon{width:16px;height:16px;flex-basis:16px}
+.nav-more-btn{min-height:40px;font-size:.84rem;padding:0 10px}
+@media(max-width:760px){
+  .bottomnav{left:10px;right:10px;bottom:10px;padding:5px 6px;gap:2px;border-radius:20px}
+  .bottomnav .bn-item{flex:1;flex-direction:column;gap:2px;min-height:48px;padding:6px 2px 4px;border-radius:14px;font-size:.64rem;font-weight:700}
+  .bottomnav .bn-item .nav-icon{width:19px;height:19px;flex:0 0 19px}
+  .bottomnav .bn-label{max-width:none;margin-left:0;opacity:1;overflow:visible;line-height:1.1}
+  .bottomnav .bn-item.active{padding:6px 2px 4px}
+  .bottomnav .bn-item.active .bn-label{margin-left:0}
+  body{padding-bottom:78px}
+}
 </style>
 <meta property="article:published_time" content="2026-12-08 06:25:04.710791+00" /><meta property="article:author" content="Our News Desk" /></head>
 <body>
