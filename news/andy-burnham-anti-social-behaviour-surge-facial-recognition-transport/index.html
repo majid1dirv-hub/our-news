@@ -758,6 +758,13 @@ box-shadow:0 16px 40px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.14);
 @media(prefers-reduced-motion:reduce){
 .bottomnav .bn-item,.navbar a{transition:none}
 }
+
+/* Professional navigation icons (24 Dec): one 24px-grid drawing per item,
+   clean rounded geometry; outline and active-filled are the same shape. */
+.nav-icon .ic-o{fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.nav-icon .ic-f{fill:currentColor;fill-opacity:.16;stroke:currentColor;stroke-width:2.35;stroke-linecap:round;stroke-linejoin:round}
+a:not(.active):hover .nav-icon .ic-f,button:not(.active):hover .nav-icon .ic-f{opacity:.35}
+.navbar .country-flag{width:18px;height:18px;flex-basis:18px;font-size:14.5px}
 </style>
 <meta property="article:published_time" content="2026-12-20 04:46:19.490435+00" /><meta property="article:author" content="Our News Desk" /></head>
 <body>
@@ -852,10 +859,10 @@ box-shadow:0 16px 40px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.14);
 </footer>
 
 <nav class="bottomnav" aria-label="Mobile navigation">
-  <a class="bn-item" href="/" data-nav="home" aria-label="Home"><span class="nav-icon" aria-hidden="true"><svg class="ic-o" viewBox="0 0 24 24"><path d="M12 2.6 1.9 11.5c-.45.4-.12 1.15.5 1.15H4v7.6c0 .55.45 1 1 1h4.5v-6h5v6H19c.55 0 1-.45 1-1v-7.6h1.6c.62 0 .95-.75.5-1.15L12 2.6z"/></svg><svg class="ic-f" viewBox="0 0 24 24"><path d="M12 2.6 1.9 11.5c-.45.4-.12 1.15.5 1.15H4v7.6c0 .55.45 1 1 1h4.5v-6h5v6H19c.55 0 1-.45 1-1v-7.6h1.6c.62 0 .95-.75.5-1.15L12 2.6z"/></svg></span><span class="bn-label">Home</span></a>
+  <a class="bn-item" href="/" data-nav="home" aria-label="Home"><span class="nav-icon" aria-hidden="true"><svg class="ic-o" viewBox="0 0 24 24"><path d="M11 3.5c.45 4.15 2.35 6.05 6.5 6.5-4.15.45-6.05 2.35-6.5 6.5-.45-4.15-2.35-6.05-6.5-6.5 4.15-.45 6.05-2.35 6.5-6.5Z"/><path d="M18.6 14.8c.22 2 1.18 2.96 3.18 3.18-2 .22-2.96 1.18-3.18 3.18-.22-2-1.18-2.96-3.18-3.18 2-.22 2.96-1.18 3.18-3.18Z"/><path d="M5.2 16.2c.16 1.45.85 2.14 2.3 2.3-1.45.16-2.14.85-2.3 2.3-.16-1.45-.85-2.14-2.3-2.3 1.45-.16 2.14-.85 2.3-2.3Z"/></svg><svg class="ic-f" viewBox="0 0 24 24"><path d="M11 3.5c.45 4.15 2.35 6.05 6.5 6.5-4.15.45-6.05 2.35-6.5 6.5-.45-4.15-2.35-6.05-6.5-6.5 4.15-.45 6.05-2.35 6.5-6.5Z"/><path d="M18.6 14.8c.22 2 1.18 2.96 3.18 3.18-2 .22-2.96 1.18-3.18 3.18-.22-2-1.18-2.96-3.18-3.18 2-.22 2.96-1.18 3.18-3.18Z"/><path d="M5.2 16.2c.16 1.45.85 2.14 2.3 2.3-1.45.16-2.14.85-2.3 2.3-.16-1.45-.85-2.14-2.3-2.3 1.45-.16 2.14-.85 2.3-2.3Z"/></svg></span><span class="bn-label">Home</span></a>
   <a class="bn-item" href="/section/ai" data-nav="ai" aria-label="AI News"><span class="nav-icon" aria-hidden="true"><svg class="ic-o" viewBox="0 0 24 24"><path d="M10.5 3c.5 4.6 2.9 7 7.5 7.5-4.6.5-7 2.9-7.5 7.5-.5-4.6-2.9-7-7.5-7.5C7.6 10 10 7.6 10.5 3z"/><path d="M18.5 14.6c.22 2.05 1.13 2.96 3.18 3.18-2.05.22-2.96 1.13-3.18 3.18-.22-2.05-1.13-2.96-3.18-3.18 2.05-.22 2.96-1.13 3.18-3.18z"/></svg><svg class="ic-f" viewBox="0 0 24 24"><path d="M10.5 3c.5 4.6 2.9 7 7.5 7.5-4.6.5-7 2.9-7.5 7.5-.5-4.6-2.9-7-7.5-7.5C7.6 10 10 7.6 10.5 3z"/><path d="M18.5 14.6c.22 2.05 1.13 2.96 3.18 3.18-2.05.22-2.96 1.13-3.18 3.18-.22-2.05-1.13-2.96-3.18-3.18 2.05-.22 2.96-1.13 3.18-3.18z"/></svg></span><span class="bn-label">AI News</span></a>
-  <a class="bn-item" href="/section/latest" data-nav="category/latest" aria-label="Latest News"><span class="nav-icon" aria-hidden="true"><svg class="ic-o" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1.2 4.8h-2.4v6.4l5 3 1.2-2-3.8-2.3V6.8z"/></svg><svg class="ic-f" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1.2 4.8h-2.4v6.4l5 3 1.2-2-3.8-2.3V6.8z"/></svg></span><span class="bn-label">Latest</span></a>
-  <button type="button" class="bn-item" id="bnSearch" aria-haspopup="dialog" aria-label="Search"><span class="nav-icon" aria-hidden="true"><svg class="ic-o" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19 15.5 14zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg><svg class="ic-f" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19 15.5 14zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg></span><span class="bn-label">Search</span></button>
+  <a class="bn-item" href="/section/latest" data-nav="category/latest" aria-label="Latest News"><span class="nav-icon" aria-hidden="true"><svg class="ic-o" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 7.2V12l3.4 2.1"/></svg><svg class="ic-f" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 7.2V12l3.4 2.1"/></svg></span><span class="bn-label">Latest</span></a>
+  <button type="button" class="bn-item" id="bnSearch" aria-haspopup="dialog" aria-label="Search"><span class="nav-icon" aria-hidden="true"><svg class="ic-o" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 5 5"/></svg><svg class="ic-f" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 5 5"/></svg></span><span class="bn-label">Search</span></button>
 </nav>
 
 <div class="search-overlay" id="searchOverlay" hidden>
@@ -884,35 +891,35 @@ var LOGO_URL = "https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/publi
    .active. Both states share one path, so the shape can never change
    between outline and filled — only the rendering does. */
 var ICON_PATHS={
-  home:'<path d="M12 2.6 1.9 11.5c-.45.4-.12 1.15.5 1.15H4v7.6c0 .55.45 1 1 1h4.5v-6h5v6H19c.55 0 1-.45 1-1v-7.6h1.6c.62 0 .95-.75.5-1.15L12 2.6z"/>',
-  ai:'<path d="M10.5 3c.5 4.6 2.9 7 7.5 7.5-4.6.5-7 2.9-7.5 7.5-.5-4.6-2.9-7-7.5-7.5C7.6 10 10 7.6 10.5 3z"/><path d="M18.5 14.6c.22 2.05 1.13 2.96 3.18 3.18-2.05.22-2.96 1.13-3.18 3.18-.22-2.05-1.13-2.96-3.18-3.18 2.05-.22 2.96-1.13 3.18-3.18z"/>',
-  usa:'<path fill-rule="evenodd" d="M3.5 4.5h17a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1zM3.5 8.8h17v1.9h-17V8.8zm0 4.4h17v1.9h-17v-1.9z"/>',
-  canada:'<path d="m12 3 2 4 3-1-1 4 4 2-5 2 1 6-4-3-4 3 1-6-5-2 4-2-1-4 3 1z"/>',
-  uk:'<path fill-rule="evenodd" d="M3.5 4.5h17a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1zM10.9 4.5h2.2v15h-2.2V4.5zM3.5 10.9h17v2.2h-17v-2.2z"/>',
-  china:'<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/>',
-  world:'<path fill-rule="evenodd" d="M12 2.4a9.6 9.6 0 1 0 0 19.2 9.6 9.6 0 0 0 0-19.2zm0 1.6c2.6 0 4 3.6 4 8s-1.4 8-4 8-4-3.6-4-8 1.4-8 4-8zM3 10.9h18v2.2H3v-2.2z"/>',
-  pakistan:'<path d="M20.7 14.1A8.9 8.9 0 1 1 9.9 3.3a7.3 7.3 0 0 0 10.8 10.8z"/><path d="M17.6 3.4l.85 1.75 1.93.28-1.4 1.36.33 1.92-1.72-.9-1.73.9.33-1.92-1.4-1.36 1.93-.28L17.6 3.4z"/>',
-  politics:'<path d="M12 2.4 2.6 8c-.55.32-.3 1.15.35 1.15h18.1c.65 0 .9-.83.35-1.15L12 2.4zM3.6 11h2.2v7H3.6v-7zm4.9 0h2.2v7H8.5v-7zm4.9 0h2.2v7h-2.2v-7zm4.9 0h2.2v7h-2.2v-7zM3 19.6h18a.9.9 0 0 1 .9.9v.4a.9.9 0 0 1-.9.9H3a.9.9 0 0 1-.9-.9v-.4a.9.9 0 0 1 .9-.9z"/>',
-  business:'<path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4C8.89 2 8 2.89 8 4v2H4C2.89 6 2 6.89 2 8v11c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/>',
-  technology:'<path fill-rule="evenodd" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-5.6l1.9 2.6a.6.6 0 0 1-.5.9H8.2a.6.6 0 0 1-.5-.9L9.6 18H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm1.5 3v9h13V6h-13z"/>',
-  sports:'<path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4.4 3.6 2.6-1.4 4.2H9.8L8.4 9 12 6.4z"/>',
-  entertainment:'<path fill-rule="evenodd" d="M4 3h16a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm6 5.4v7.2L16.8 12 10 8.4z"/>',
-  health:'<path fill-rule="evenodd" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35zM10.9 6.8h2.2v2.9h2.9v2.2h-2.9v2.9h-2.2v-2.9H8V9.7h2.9V6.8z"/>',
-  science:'<path fill-rule="evenodd" d="M10.2 2h3.6v2h-.6v4.4l5 8.7A2.35 2.35 0 0 1 16.2 21H7.8a2.35 2.35 0 0 1-2-3.9l5-8.7V4h-.6V2zM8.3 13.6l-1.5 2.6h10.4l-1.5-2.6H8.3z"/>',
-  education:'<path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3z"/>',
-  lifestyle:'<path d="M3.5 8h14v6.2A6.3 6.3 0 0 1 11.2 20.5H9.8A6.3 6.3 0 0 1 3.5 14.2V8zm14 1.8h1a3.4 3.4 0 0 1 0 6.8h-1v-2h1a1.4 1.4 0 0 0 0-2.8h-1v-2zM7 5.4c-.6-1 .6-1.6.6-2.6h1.6c0 1-.6 1.6-.6 2.6H7zm4 0c-.6-1 .6-1.6.6-2.6h1.6c0 1-.6 1.6-.6 2.6H11zM3.8 21.8h13.4a.8.8 0 0 0 0-1.6H3.8a.8.8 0 0 0 0 1.6z"/>',
-  travel:'<path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/>',
-  trending:'<path d="M2.2 15.6 8.6 9.2a1.05 1.05 0 0 1 1.48 0l2.62 2.62 4.9-4.9h-3.35a.9.9 0 0 1-.9-.9V3.9a.9.9 0 0 1 .9-.9h7.2a.9.9 0 0 1 .9.9v7.2a.9.9 0 0 1-.9.9h-2.15a.9.9 0 0 1-.9-.9V7.75l-5.02 5.02a1.05 1.05 0 0 1-1.48 0L8.6 10.15l-4.9 4.9a1.05 1.05 0 0 1-1.5-1.45z"/>',
-  latest:'<path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1.2 4.8h-2.4v6.4l5 3 1.2-2-3.8-2.3V6.8z"/>',
-  categories:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
-  dashboard:'<rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/>',
-  articles:'<path fill-rule="evenodd" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 4h10v2.2H7V7zm0 4.4h10V13H7v-1.6zM7 15h7v2.2H7V15z"/>',
-  editor:'<path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.05a1 1 0 0 0 0-1.42l-2.33-2.33a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>',
-  authors:'<path d="M12 11.6a4.8 4.8 0 1 0-4.8-4.8 4.8 4.8 0 0 0 4.8 4.8zm0 2.15c-3.45 0-9.6 1.73-9.6 5.2V21h19.2v-2.05c0-3.47-6.15-5.2-9.6-5.2z"/>',
-  seo:'<path fill-rule="evenodd" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19 15.5 14zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/>',
-  reports:'<path d="M4 20V11h3.2v9H4zm6.4 0V4h3.2v16h-3.2zM16.8 20V7.5h3.2V20h-3.2z"/><path d="M2.5 21.5h19v-2h-19v2z"/>',
-  history:'<path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.77 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>',
-  external:'<path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/>'
+  home:'<path d="M3.5 10.5 12 3l8.5 7.5"/><path d="M5.5 9v11.5h13V9"/><path d="M9.5 20.5v-6h5v6"/>',
+  ai:'<path d="M11 3.5c.45 4.15 2.35 6.05 6.5 6.5-4.15.45-6.05 2.35-6.5 6.5-.45-4.15-2.35-6.05-6.5-6.5 4.15-.45 6.05-2.35 6.5-6.5Z"/><path d="M18.6 14.8c.22 2 1.18 2.96 3.18 3.18-2 .22-2.96 1.18-3.18 3.18-.22-2-1.18-2.96-3.18-3.18 2-.22 2.96-1.18 3.18-3.18Z"/><path d="M5.2 16.2c.16 1.45.85 2.14 2.3 2.3-1.45.16-2.14.85-2.3 2.3-.16-1.45-.85-2.14-2.3-2.3 1.45-.16 2.14-.85 2.3-2.3Z"/>',
+  usa:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9.5h18M3 14h18M10 5v9"/>',
+  canada:'<path d="m12 3 1.8 3.7 3.2-1.2-1.2 3.7 3.7 1.8-4.3 1.7.9 4.8-4.1-2.7-4.1 2.7.9-4.8L4.5 11l3.7-1.8L7 5.5l3.2 1.2Z"/><path d="M12 17.8V21"/>',
+  uk:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 12h18M5 5l14 14M19 5 5 19"/>',
+  china:'<path d="m12 3.2 2.65 5.55 6.1.8-4.45 4.2 1.1 6.05L12 16.9l-5.4 2.9 1.1-6.05L3.25 9.55l6.1-.8Z"/>',
+  world:'<circle cx="12" cy="12" r="8.8"/><path d="M3.2 12h17.6"/><path d="M12 3.2c2.45 2.55 3.65 5.55 3.65 8.8S14.45 18.25 12 20.8c-2.45-2.55-3.65-5.55-3.65-8.8S9.55 5.75 12 3.2Z"/>',
+  pakistan:'<path d="M20 14.6A8.8 8.8 0 1 1 9.4 4a7.2 7.2 0 0 0 10.6 10.6Z"/><path d="m17.4 3.6.75 1.55 1.7.25-1.23 1.2.29 1.7-1.51-.8-1.52.8.3-1.7-1.24-1.2 1.7-.25Z"/>',
+  politics:'<path d="M3 21h18M4.5 17.8h15"/><path d="M6.2 17.8v-6.3M10.1 17.8v-6.3M13.9 17.8v-6.3M17.8 17.8v-6.3"/><path d="M2.8 9.2 12 3.4l9.2 5.8Z"/>',
+  business:'<rect x="3" y="7.5" width="18" height="12.5" rx="2.2"/><path d="M9 7.5V5.4A1.9 1.9 0 0 1 10.9 3.5h2.2A1.9 1.9 0 0 1 15 5.4v2.1"/><path d="M3 12.6h18"/><path d="M10 12.6v1.7h4v-1.7"/>',
+  technology:'<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
+  sports:'<path d="M7.5 4h9v5.2a4.5 4.5 0 0 1-9 0Z"/><path d="M7.5 5.5H4.8a2.7 2.7 0 0 0 2.9 4.4M16.5 5.5h2.7a2.7 2.7 0 0 1-2.9 4.4"/><path d="M12 13.7V17M8.5 20.5h7M10 17h4l.7 3.5H9.3Z"/>',
+  entertainment:'<circle cx="12" cy="12" r="8.8"/><path d="m10 8.7 5.4 3.3L10 15.3Z"/>',
+  health:'<path d="M12 20.5C6.8 16.8 3.5 13.7 3.5 9.9A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 3.3c0 3.8-3.3 6.9-8.5 10.6Z"/><path d="M6.8 12h3l1.4-2.6 2 4.4 1.2-1.8h2.8"/>',
+  science:'<path d="M10 3h4M10.8 3v5.2L5.9 17a2.2 2.2 0 0 0 2 3.2h8.2a2.2 2.2 0 0 0 2-3.2L13.2 8.2V3"/><path d="M8.2 14.5h7.6"/><circle cx="10.6" cy="17.2" r=".7"/><circle cx="14" cy="16.2" r=".55"/>',
+  education:'<path d="m2.8 9.2 9.2-4.7 9.2 4.7-9.2 4.7Z"/><path d="M6.5 11.4v4.4c0 1.5 2.5 2.7 5.5 2.7s5.5-1.2 5.5-2.7v-4.4"/><path d="M21.2 9.2v5.3"/>',
+  lifestyle:'<path d="M5.5 19.5C5.5 11 10.5 5.5 19.5 4.5c-.8 9-6 14.2-14 15Z"/><path d="M5.5 19.5c2.8-5 6.8-9 11.5-11.5"/>',
+  travel:'<circle cx="12" cy="12" r="8.8"/><path d="m15.8 8.2-1.9 5.7-5.7 1.9 1.9-5.7Z"/><circle cx="12" cy="12" r=".8"/>',
+  trending:'<path d="M3.5 17.5 9 12l3.8 3.8L19.5 9"/><path d="M14.8 8.6h4.9v4.9"/><path d="M3.5 21h17"/>',
+  latest:'<circle cx="12" cy="12" r="8.8"/><path d="M12 7.2V12l3.4 2.1"/>',
+  categories:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/>',
+  dashboard:'<rect x="3.5" y="3.5" width="7" height="10" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="6" rx="1.8"/><rect x="13.5" y="12.5" width="7" height="8" rx="1.8"/><rect x="3.5" y="16.5" width="7" height="4" rx="1.8"/>',
+  articles:'<path d="M5 4.5h11.5v15H5Z"/><path d="M16.5 8.5H19v9a2 2 0 0 1-2 2h-.5"/><path d="M8 8.5h5.5M8 12h5.5M8 15.5h3.5"/>',
+  editor:'<path d="M4 20l1-4L16.6 4.4a2.1 2.1 0 0 1 3 3L8 19Z"/><path d="m14.8 6.2 3 3"/>',
+  authors:'<circle cx="9" cy="8.5" r="3.6"/><path d="M3.5 20c.6-3.4 2.7-5 5.5-5s4.9 1.6 5.5 5"/><path d="M15.5 5.4a3.6 3.6 0 0 1 0 6.2M17.8 15.4c1.7.7 2.7 2.2 3 4.6"/>',
+  seo:'<circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 5 5"/>',
+  reports:'<path d="M4 20.5h16.5"/><path d="M7 20.5v-6M12 20.5V8M17 20.5V5"/>',
+  history:'<path d="M4.5 12a7.5 7.5 0 1 1 2.2 5.3"/><path d="M4.5 17.5v-5h5"/><path d="M12 8v4.4l3 1.8"/>',
+  external:'<path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M19 13.5V19a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 19V7a1.5 1.5 0 0 1 1.5-1.5H11"/>'
 };
 function navIcon(name){
   var p = ICON_PATHS[name] || ICON_PATHS.latest;
