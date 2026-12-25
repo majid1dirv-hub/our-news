@@ -225,18 +225,27 @@ main{padding:22px 0 40px}
 .keypoints ul{margin:0;padding-left:18px;line-height:1.65;font-size:.95rem}
 .sourcebox{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;font-size:.88rem;color:var(--ink-2);margin:22px 0;background:var(--card)}
 .sourcebox a{color:var(--navy-3);font-weight:700;text-decoration:underline}
-/* Disputed-figures / editor's note box (25 Dec 2026): reusable.
-   In an article body, a paragraph starting "Note on figures:" or
-   "Editor's note:" is lifted out of the prose and rendered in this
-   box at the end of the story. Markdown links [text](https://...)
-   inside the note become real source links; everything else is
-   escaped. See noteBoxHTML(). */
-.note-box{border:1px solid #ecd9a8;border-left:5px solid #d9a400;border-radius:16px;padding:16px 18px;margin:26px 0;background:#fffaf0;color:#4a3d14}
-.note-box h2{margin:0 0 8px;font-size:1.02rem;font-family:"Libre Franklin",sans-serif;color:#7a5c00}
-.note-box p{margin:0 0 10px;font-size:.95rem;line-height:1.7}
+/* Note box (25 Dec 2026, compacted same day at Majid's direction):
+   reusable, and only where a note is genuinely needed. In an article
+   body, a paragraph starting "Note on figures:", "Editor's note:" or
+   "Note: Own title | text" is lifted out of the prose and rendered in
+   this small box at the end of the story, under its own title.
+   Markdown links [text](https://...) inside the note become real
+   source links; everything else is escaped. See noteBoxHTML(). */
+.note-box{border:1px solid #ecd9a8;border-left:4px solid #d9a400;border-radius:12px;padding:11px 14px;margin:18px 0;background:#fffaf0;color:#4a3d14}
+.note-box h2{margin:0 0 4px;font-size:.86rem;font-family:"Libre Franklin",sans-serif;letter-spacing:.02em;color:#7a5c00}
+.note-box p{margin:0 0 6px;font-size:.88rem;line-height:1.6}
 .note-box p:last-child{margin-bottom:0}
 .note-box a{color:#8a6500;font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
 @media(prefers-color-scheme:dark){.note-box{background:#2a2410;border-color:#6b5a1e;color:#f0e3bb}.note-box h2{color:#f5cf5e}.note-box a{color:#f5cf5e}}
+/* Inline article images (25 Dec 2026): a body paragraph that is only
+   ![alt text](https://image-url "Caption / credit") renders as a
+   captioned figure inside the story. URL only, never embedded;
+   relevant pictures only, at most three per article. */
+.article figure.inline-img{margin:20px 0}
+.article figure.inline-img img{border-radius:12px;aspect-ratio:16/9;max-height:460px}
+.article figure.inline-img figcaption{border-bottom:0;padding-bottom:0}
+@media(max-width:760px){.article figure.inline-img{margin:16px 0}.article figure.inline-img img{border-radius:12px;max-height:62vw}.article figure.inline-img figcaption{padding:0}}
 .bg-context{border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:22px 0;background:var(--card)}
 .bg-context h2{margin:0 0 6px;font-size:1.02rem;font-family:"Libre Franklin",sans-serif}
 .bg-context>p{margin:0 0 10px;font-size:.9rem;line-height:1.6;color:var(--ink-2)}
@@ -617,8 +626,8 @@ body{padding-bottom:88px}
 @media(max-width:760px){.read-btn{width:100%}.grid.stack .read-btn{width:auto}}
 .read-progress{position:fixed;top:0;left:0;right:0;height:3px;background:transparent;z-index:200}
 .read-progress span{display:block;height:100%;width:0;background:var(--red);transition:width .08s linear}
-.article .prose p:first-of-type::first-letter{font-size:3.2em;float:left;line-height:.82;padding:4px 10px 0 0;font-weight:700;color:var(--navy)}
-@media(prefers-color-scheme:dark){.article .prose p:first-of-type::first-letter{color:#9db9ec}}
+/* No drop cap (Majid, 25 Dec 2026): the oversized first letter
+   confused readers, so article text starts at normal size. */
 .author-box{display:flex;gap:14px;align-items:flex-start;background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:16px;margin:22px 0}
 .author-box img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;background:var(--card)}
 .author-box .ab-name{font-weight:800}
@@ -1993,35 +2002,80 @@ function viewCategory(slug){
    story's own summary, key points and dates. The same items feed the
    visible block and the FAQPage structured data, so the two always
    match exactly. */
-/* ================= Note box (disputed figures) =================
-   Majid rule, 25 Dec 2026: where sources disagree on a number, the
-   story writes the range (for example 22\u201327 killed) and ends with
-   a note explaining that some sources say one figure and some
-   another, with source links where possible. Reusable system: any
-   body paragraph starting "Note on figures:" or "Editor's note:"
-   (case-insensitive) is removed from the prose flow and rendered in
-   a styled note box at the end of the article. Markdown-style links
-   [label](https://example.com) inside the note become source links;
-   all other text is escaped, so a note can never inject markup.
-   Example for a future story:
-   Note on figures: Reports put the death toll at 22\u201327. Some
-   sources say 22, others say 27; the higher figure has not been
-   independently confirmed. See [source name](https://example.com). */
-function isNotePara(p){ return /^\s*(note on figures|editor'?s note|note)\s*:/i.test(String(p||"")); }
+/* ================= Note box + inline images =================
+   Majid rules, 25 Dec 2026: where sources disagree on a number, the
+   story writes the range (for example 22–27 killed) and ends with a
+   small note explaining that some sources say one figure and some
+   another, with source links where possible. A note is used ONLY
+   where one is genuinely needed, and every note carries its OWN
+   title. Reusable syntax in the article body (one paragraph):
+     Note on figures: text...          -> "Note on disputed figures"
+     Editor's note: text...            -> "Editor's note"
+     Note: Why the toll differs | text -> that exact title
+     Note [Why the toll differs]: text -> that exact title
+   Markdown-style links [label](https://example.com) inside the note
+   become source links; all other text is escaped, so a note can
+   never inject markup.
+   Inline images: a paragraph that is only
+     ![Alt text](https://image-url "Caption / credit")
+   renders as a captioned figure inside the story (URL only, lazy
+   loaded). Relevant pictures only, at most three per article;
+   extra image paragraphs are dropped. */
+function parseNote(p){
+  var t = String(p||"").trim();
+  var m = t.match(/^(note on figures|editor'?s note|note)(?:\s*\[([^\]]{1,80})\])?\s*:\s*/i);
+  if(!m) return null;
+  var text = t.slice(m[0].length).trim();
+  var head = m[2] ? m[2].trim() : (/figures/i.test(m[1]) ? "Note on disputed figures" : "Editor\u2019s note");
+  if(!m[2] && /^note$/i.test(m[1])){
+    var pipe = text.match(/^([^|]{3,80})\|\s*([\s\S]+)$/);
+    if(pipe){ head = pipe[1].trim(); text = pipe[2].trim(); }
+  }
+  head = head.replace(/[<>"']/g,"").slice(0,80).trim() || "Editor\u2019s note";
+  return {head:head, text:text};
+}
+function isNotePara(p){ return !!parseNote(p); }
 function noteLinks(t){
   return esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, function(m,label,url){
     return '<a href="' + url.replace(/"/g,"%22") + '" target="_blank" rel="noopener">' + label + '</a>';
   });
 }
 function noteBoxHTML(a){
-  var notes = (a.body||[]).filter(isNotePara);
+  var notes = (a.body||[]).map(parseNote).filter(Boolean);
   if(!notes.length) return "";
   return notes.map(function(n){
-    var t = String(n).trim();
-    var m = t.match(/^(note on figures|editor'?s note|note)\s*:\s*/i);
-    var head = m && /figures/i.test(m[1]) ? "Note on disputed figures" : "Editor\u2019s note";
-    var text = m ? t.slice(m[0].length) : t;
-    return '<aside class="note-box" role="note" aria-label="' + head + '"><h2>' + head + '</h2><p>' + noteLinks(text) + '</p></aside>';
+    return '<aside class="note-box" role="note" aria-label="' + esc(n.head) + '"><h2>' + esc(n.head) + '</h2><p>' + noteLinks(n.text) + '</p></aside>';
+  }).join("");
+}
+function parseInlineImage(p){
+  var t = String(p||"").trim();
+  var m = t.match(/^!\[([^\]]*)\]\((https?:\/\/[^\s)]+)(?:\s+"([^"]*)")?\)$/);
+  if(!m) return null;
+  return {alt:m[1].trim(), url:m[2], caption:(m[3]||"").trim()};
+}
+function isInlineImagePara(p){ return !!parseInlineImage(p); }
+function inlineImageHTML(img){
+  var ss = srcsetImg(img.url);
+  return '<figure class="inline-img"><img loading="lazy" decoding="async" width="800" height="450" src="' + esc(sizedImg(img.url,800)) + '"' +
+    (ss ? ' srcset="' + esc(ss) + '" sizes="(max-width:860px) 100vw, 800px"' : '') +
+    ' alt="' + esc(img.alt) + '">' +
+    (img.caption ? '<figcaption>' + esc(img.caption) + '</figcaption>' : '') + '</figure>';
+}
+function proseHTML(a){
+  var imgCount = 0, textCount = 0;
+  return (a.body||[]).filter(function(p){ return !/^sources:/i.test(String(p).trim()) && !isNotePara(p); }).map(function(p){
+    var img = parseInlineImage(p);
+    if(img){
+      if(imgCount >= 3) return "";
+      imgCount++;
+      return inlineImageHTML(img);
+    }
+    var t = String(p).replace(/^#{1,6}\s+/,"").trim();
+    var html = (t.length<140 && /\?$/.test(t)) ? '<h2>' + esc(t) + '</h2>' : '<p>' + t + '</p>';
+    textCount++;
+    if(textCount === 3 && a.keypoints && a.keypoints.length)
+      html += '<aside class="pullquote">' + esc(String(a.keypoints[0]).replace(/^#{1,6}\s+/,"")) + '</aside>';
+    return html;
   }).join("");
 }
 function faqItems(a){
@@ -2035,7 +2089,7 @@ function faqItems(a){
   }
   /* 1) Q&A headings already inside the story body: a short paragraph
         that is itself a question, answered by the paragraph after it. */
-  var paras = (a.body || []).filter(function(p){ return !isNotePara(p); });
+  var paras = (a.body || []).filter(function(p){ return !isNotePara(p) && !isInlineImagePara(p); });
   for(var i=0;i<paras.length && items.length<3;i++){
     var t = plain(paras[i]).trim().replace(/^#{1,6}\s+/,"");
     if(t.length>12 && t.length<140 && /\?$/.test(t) && i+1<paras.length){
@@ -2105,7 +2159,7 @@ function viewArticle(id){
     '</span></div>' +
      '<div class="keypoints"><h2>Key points</h2><ul>' + a.keypoints.map(function(k){ return '<li>' + esc(String(k).replace(/^#{1,6}\s+/,"")) + '</li>'; }).join("") + '</ul></div>' +
     '<figure><img fetchpriority="high" loading="eager" decoding="async" width="800" height="500" src="' + sizedImg(a.img, 800) + '" srcset="' + srcsetImg(a.img) + '" sizes="(max-width:860px) 100vw, 800px" alt="' + esc(a.imgAlt) + '"><figcaption>' + esc(a.imgCaption) + ' (Our News)</figcaption></figure>' +
-     '<div class="prose">' + a.body.filter(function(p){return !/^sources:/i.test(String(p).trim()) && !isNotePara(p);}).map(function(p,i){ var t=String(p).replace(/^#{1,6}\s+/,"").trim(); var html=(t.length<140 && /\?$/.test(t)) ? '<h2>' + esc(t) + '</h2>' : '<p>' + t + '</p>'; if(i===2 && a.keypoints && a.keypoints.length) html += '<aside class="pullquote">' + esc(String(a.keypoints[0]).replace(/^#{1,6}\s+/,"")) + '</aside>'; return html; }).join("") + '</div>' + noteBoxHTML(a) +
+     '<div class="prose">' + proseHTML(a) + '</div>' + noteBoxHTML(a) +
     backgroundHTML(a, rel) +
     '<div class="author-box">' + '<img src="' + LOGO_URL + '" alt="Our News" loading="lazy" decoding="async" style="object-fit:contain;background:#fff;padding:4px;box-sizing:border-box">' + '<div><div class="ab-name">' + esc(a.author) + '</div><div class="ab-role">' + esc(authorRole(a.author)) + ' · Our News Desk</div><p>Reporting for Our News — verified, sourced and updated as this story develops. Follow Our News for the latest ' + esc(catName(a.cat)) + ' coverage.</p><div class="ab-pub">Publisher: <strong>Our News</strong> — an independent newsroom publishing for readers in the USA, Canada and the UK. This story was produced under our <a href="/editorial/">Editorial Policy</a>; errors are handled openly under our <a href="/corrections/">Corrections Policy</a>. <a href="/about/">About Our News</a></div></div></div>' +
     faqHTML(a) +
@@ -2178,11 +2232,11 @@ var STATIC_PAGES = {
     '<li>Facts are cross-checked against at least two reputable, independent sources before publication.</li>' +
     '<li>Stories that are still developing are labelled \u201cDeveloping\u201d; stories reported by others but not yet confirmed are labelled \u201cReported\u201d.</li>' +
     '<li>Headlines must match what the story actually establishes \u2014 no claim in a headline that the reporting does not support.</li>' +
-    '<li>Where sources disagree on a figure \u2014 for example a death toll \u2014 the story gives the range (such as 22\u201327) and ends with a note explaining which sources say what, with links where possible, rather than presenting one contested number as settled fact.</li></ul>' +
+    '<li>Where sources disagree on a figure \u2014 for example a death toll \u2014 the story gives the range (such as 22\u201327) and ends with a short note, under its own heading, explaining which sources say what, with links where possible, rather than presenting one contested number as settled fact. A note is added only where one is genuinely needed.</li></ul>' +
     '<h2>Sourcing and attribution</h2><ul>' +
     '<li>Sources are named and linked in every article so readers can check the reporting themselves.</li>' +
     '<li>Quotes are reproduced faithfully and never taken out of context to change their meaning.</li>' +
-    '<li>Images are captioned with what they show and credited to their source.</li></ul>' +
+    '<li>Images are captioned with what they show and credited to their source. Pictures inside a story are used only where they genuinely illustrate the reporting \u2014 never as decoration.</li></ul>' +
     '<h2>Fairness and independence</h2><ul>' +
     '<li>People and organisations facing criticism in a story are given a fair chance to respond.</li>' +
     '<li>News coverage is never bought: advertising and commercial relationships do not influence what we publish or how we report it.</li>' +

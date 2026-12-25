@@ -48,18 +48,43 @@ for a in arts:
     page=re.sub(r'(<meta name="twitter:description"[^>]*content=")[^"]*(")',lambda m:m.group(1)+desc+m.group(2),page,count=1)
     iso=(a.get("published_at") or "")[:19].replace(" ","T")+"Z"
     page=page.replace("</head>",f'<meta property="article:published_time" content="{iso}" /><meta property="article:modified_time" content="{iso}" /><meta property="article:author" content="Our News Desk" /><meta name="twitter:image:alt" content="{title}" />'+(f'<link rel="preload" as="image" fetchpriority="high" href="{img}" />' if img else "")+'</head>',1)
-    schema={"@context":"https://schema.org","@type":"NewsArticle","headline":a["title"],"description":a.get("excerpt") or "","image":[a["hero_image_url"]] if a.get("hero_image_url") else [],"datePublished":iso,"dateModified":iso,"author":{"@type":"Organization","name":"Our News Desk"},"publisher":{"@type":"NewsMediaOrganization","name":"Our News","logo":{"@type":"ImageObject","url":"https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png"}},"mainEntityOfPage":url,"url":url}
-    # Disputed-figures note box (25 Dec 2026): a body paragraph starting
-    # "Note on figures:" / "Editor's note:" renders as a styled aside in
-    # the noscript copy too, markdown links become source links.
+    _inline_urls=re.findall(r"^!\[[^\]]*\]\((https?://[^\s)]+)(?:\s+\"[^\"]*\")?\)\s*$",a.get("body") or "",re.M)[:3]
+    _schema_imgs=([a["hero_image_url"]] if a.get("hero_image_url") else [])+[u for u in _inline_urls if u!=a.get("hero_image_url")]
+    schema={"@context":"https://schema.org","@type":"NewsArticle","headline":a["title"],"description":a.get("excerpt") or "","image":_schema_imgs,"datePublished":iso,"dateModified":iso,"author":{"@type":"Organization","name":"Our News Desk"},"publisher":{"@type":"NewsMediaOrganization","name":"Our News","logo":{"@type":"ImageObject","url":"https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png"}},"mainEntityOfPage":url,"url":url}
+    # Note box + inline images (25 Dec 2026, compacted same day): a body
+    # paragraph "Note on figures: ..." / "Editor's note: ..." /
+    # "Note: Own title | ..." / "Note [Own title]: ..." renders as a
+    # small styled aside under its own title in the noscript copy too,
+    # markdown links become source links. A paragraph that is only
+    # ![alt](https://url "Caption") renders as a captioned inline
+    # figure (URL only, lazy, relevant pictures only, max 3/article).
     def _note(p):
-        m=re.match(r"\s*(note on figures|editor'?s note|note)\s*:\s*",p,re.I)
+        m=re.match(r"\s*(note on figures|editor'?s note|note)(?:\s*\[([^\]]{1,80})\])?\s*:\s*",p,re.I)
         if not m: return None
-        head="Note on disputed figures" if "figures" in m.group(1).lower() else "Editor\u2019s note"
-        text=esc(p[m.end():].strip())
+        text=p[m.end():].strip()
+        head=(m.group(2) or "").strip() or ("Note on disputed figures" if "figures" in m.group(1).lower() else "Editor\u2019s note")
+        if not m.group(2) and m.group(1).lower()=="note":
+            pipe=re.match(r"^([^|]{3,80})\|\s*(.+)$",text,re.S)
+            if pipe: head,text=pipe.group(1).strip(),pipe.group(2).strip()
+        head=re.sub(r"[<>\"']","",head)[:80].strip() or "Editor\u2019s note"
+        text=esc(text)
         text=re.sub(r"\[([^\]]+)\]\((https?://[^\s)]+)\)",r'<a href="\2" target="_blank" rel="noopener">\1</a>',text)
-        return f'<aside class="note-box" role="note" aria-label="{head}"><h2>{head}</h2><p>{text}</p></aside>'
-    body_html="".join((_note(p) or (f"<h2>{esc(p.lstrip(chr(35)).strip())}</h2>" if p.strip().startswith("##") else f"<p>{esc(p)}</p>")) for p in (a.get("body") or "").split("\n\n") if p.strip())
+        return f'<aside class="note-box" role="note" aria-label="{esc(head)}"><h2>{esc(head)}</h2><p>{text}</p></aside>'
+    _img_count=[0]
+    def _inline_img(p):
+        m=re.match(r'^!\[([^\]]*)\]\((https?://[^\s)]+)(?:\s+"([^"]*)")?\)$',p.strip())
+        if not m: return None
+        if _img_count[0]>=3: return ""
+        _img_count[0]+=1
+        cap=f"<figcaption>{esc(m.group(3).strip())}</figcaption>" if (m.group(3) or "").strip() else ""
+        return f'<figure class="inline-img"><img loading="lazy" decoding="async" width="800" height="450" src="{esc(m.group(2))}" alt="{esc(m.group(1).strip())}">{cap}</figure>'
+    def _para(p):
+        n=_note(p)
+        if n is not None: return n
+        im=_inline_img(p)
+        if im is not None: return im
+        return f"<h2>{esc(p.lstrip(chr(35)).strip())}</h2>" if p.strip().startswith("##") else f"<p>{esc(p)}</p>"
+    body_html="".join(_para(p) for p in (a.get("body") or "").split("\n\n") if p.strip())
     crumbs={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE+"/"},{"@type":"ListItem","position":2,"name":a["title"],"item":url}]}
     page=page.replace("</head>",f'<script type="application/ld+json">{json.dumps(schema)}</script><script type="application/ld+json">{json.dumps(crumbs)}</script></head>',1)
     page=page.replace("</body>",f'<noscript><article><h1>{esc(a["title"])}</h1>{body_html}</article></noscript></body>',1)
