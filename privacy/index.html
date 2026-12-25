@@ -599,7 +599,17 @@ body{padding-bottom:88px}
 .hero-dots button{width:28px;height:24px;min-height:24px;border:0;background:transparent;padding:0;cursor:pointer;position:relative}
 .hero-dots button::after{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:999px;background:rgba(255,255,255,.42);transition:background .25s ease}
 .hero-dots button.active{width:42px}
-.hero-dots button.active::after{background:#fff}
+.hero-dots button.active::after{background:rgba(255,255,255,.35)}
+/* Professional banner (25 Dec 2026): auto-rotate progress fills the
+   active dot over the 5.5s slide interval; gentle Ken Burns zoom on
+   the active photo. Paused states freeze both. */
+.hero-dots button .fill{position:absolute;left:0;top:50%;height:4px;margin-top:-2px;width:0;border-radius:999px;background:#fff}
+.hero-dots button.active .fill{animation:heroFill 5.5s linear forwards}
+.hero-carousel.paused .hero-dots button.active .fill{animation-play-state:paused}
+@keyframes heroFill{from{width:0}to{width:100%}}
+.hero-slide img.bg{transform:scale(1.02);transition:transform 6s ease}
+.hero-slide.active-slide img.bg{transform:scale(1.08)}
+@media(prefers-reduced-motion:reduce){.hero-dots button.active .fill{animation:none;width:100%}.hero-slide img.bg{transition:none;transform:none}}
 .hero-counter{position:absolute;right:18px;bottom:16px;background:rgba(0,0,0,.64);color:#fff;font-size:.72rem;font-weight:700;padding:5px 9px;border-radius:999px;letter-spacing:.06em;z-index:3;backdrop-filter:blur(4px)}
 .hero-read{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--red);color:#fff;font-weight:800;font-size:.88rem;padding:11px 18px;border-radius:999px}
 .hero-read:hover{background:var(--red-dark)}
@@ -1796,7 +1806,12 @@ function initHeroCarousel(){
     updateDots();
   }
   function updateDots(){
-    if(dotsWrap) dotsWrap.querySelectorAll("button").forEach(function(b, bi){ b.classList.toggle("active", bi === idx); });
+    if(dotsWrap) dotsWrap.querySelectorAll("button").forEach(function(b, bi){
+      var on = bi === idx;
+      if(on && !b.classList.contains("active")){ b.classList.remove("active"); void b.offsetWidth; }
+      b.classList.toggle("active", on);
+    });
+    Array.prototype.forEach.call(track.children, function(s, si){ s.classList.toggle("active-slide", si === idx); });
     if(counter) counter.textContent = (idx + 1) + " / " + slides;
   }
   var scrollTick = false;
@@ -1815,14 +1830,17 @@ function initHeroCarousel(){
   if(dotsWrap) dotsWrap.querySelectorAll("button").forEach(function(b){
     b.addEventListener("click", function(){ goTo(parseInt(b.getAttribute("data-slide"), 10) || 0); restart(); });
   });
-  function restart(){ if(_heroTimer) clearInterval(_heroTimer); if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; _heroTimer = setInterval(function(){ goTo(idx + 1); }, 5500); }
   var carousel = document.getElementById("heroCarousel");
+  function pause(){ if(_heroTimer){ clearInterval(_heroTimer); _heroTimer = null; } if(carousel) carousel.classList.add("paused"); }
+  function restart(){ pause(); if(carousel) carousel.classList.remove("paused"); updateDots(); if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; _heroTimer = setInterval(function(){ goTo(idx + 1); }, 5500); }
   if(carousel){
-    carousel.addEventListener("mouseenter", function(){ if(_heroTimer) clearInterval(_heroTimer); });
+    carousel.addEventListener("mouseenter", pause);
     carousel.addEventListener("mouseleave", restart);
-    carousel.addEventListener("touchstart", function(){ if(_heroTimer) clearInterval(_heroTimer); }, {passive:true});
+    carousel.addEventListener("touchstart", pause, {passive:true});
     carousel.addEventListener("touchend", function(){ setTimeout(restart, 3000); }, {passive:true});
+    document.addEventListener("visibilitychange", function(){ if(document.hidden) pause(); else restart(); });
   }
+  updateDots();
   restart();
 }
 function initArticleProgress(){
@@ -1882,7 +1900,7 @@ function viewHome(){
       '<a class="hero-read" href="/news/' + a.id + '">Read Details →</a></div></article>';
     }).join("") +
     '</div>' +
-    (heroPool.length > 1 ? '<button type="button" class="hero-nav prev" id="heroPrev" aria-label="Previous story">‹</button><button type="button" class="hero-nav next" id="heroNext" aria-label="Next story">›</button><div class="hero-dots" id="heroDots" role="group" aria-label="Choose story">' + heroPool.map(function(_, i){ return '<button type="button" data-slide="' + i + '" class="' + (i===0 ? 'active' : '') + '" aria-label="Story ' + (i+1) + '"></button>'; }).join("") + '</div><span class="hero-counter" id="heroCounter">1 / ' + heroPool.length + '</span>' : '') +
+    (heroPool.length > 1 ? '<button type="button" class="hero-nav prev" id="heroPrev" aria-label="Previous story">‹</button><button type="button" class="hero-nav next" id="heroNext" aria-label="Next story">›</button><div class="hero-dots" id="heroDots" role="group" aria-label="Choose story">' + heroPool.map(function(_, i){ return '<button type="button" data-slide="' + i + '" class="' + (i===0 ? 'active' : '') + '" aria-label="Story ' + (i+1) + '"><span class="fill"></span></button>'; }).join("") + '</div><span class="hero-counter" id="heroCounter">1 / ' + heroPool.length + '</span>' : '') +
     '</section>';
   /* The homepage below the hero is a step-by-step stack of horizontal
      scroll rows — never just one. Each row has its own form: big
