@@ -225,6 +225,18 @@ main{padding:22px 0 40px}
 .keypoints ul{margin:0;padding-left:18px;line-height:1.65;font-size:.95rem}
 .sourcebox{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;font-size:.88rem;color:var(--ink-2);margin:22px 0;background:var(--card)}
 .sourcebox a{color:var(--navy-3);font-weight:700;text-decoration:underline}
+/* Disputed-figures / editor's note box (25 Dec 2026): reusable.
+   In an article body, a paragraph starting "Note on figures:" or
+   "Editor's note:" is lifted out of the prose and rendered in this
+   box at the end of the story. Markdown links [text](https://...)
+   inside the note become real source links; everything else is
+   escaped. See noteBoxHTML(). */
+.note-box{border:1px solid #ecd9a8;border-left:5px solid #d9a400;border-radius:16px;padding:16px 18px;margin:26px 0;background:#fffaf0;color:#4a3d14}
+.note-box h2{margin:0 0 8px;font-size:1.02rem;font-family:"Libre Franklin",sans-serif;color:#7a5c00}
+.note-box p{margin:0 0 10px;font-size:.95rem;line-height:1.7}
+.note-box p:last-child{margin-bottom:0}
+.note-box a{color:#8a6500;font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
+@media(prefers-color-scheme:dark){.note-box{background:#2a2410;border-color:#6b5a1e;color:#f0e3bb}.note-box h2{color:#f5cf5e}.note-box a{color:#f5cf5e}}
 .bg-context{border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:22px 0;background:var(--card)}
 .bg-context h2{margin:0 0 6px;font-size:1.02rem;font-family:"Libre Franklin",sans-serif}
 .bg-context>p{margin:0 0 10px;font-size:.9rem;line-height:1.6;color:var(--ink-2)}
@@ -1981,6 +1993,37 @@ function viewCategory(slug){
    story's own summary, key points and dates. The same items feed the
    visible block and the FAQPage structured data, so the two always
    match exactly. */
+/* ================= Note box (disputed figures) =================
+   Majid rule, 25 Dec 2026: where sources disagree on a number, the
+   story writes the range (for example 22\u201327 killed) and ends with
+   a note explaining that some sources say one figure and some
+   another, with source links where possible. Reusable system: any
+   body paragraph starting "Note on figures:" or "Editor's note:"
+   (case-insensitive) is removed from the prose flow and rendered in
+   a styled note box at the end of the article. Markdown-style links
+   [label](https://example.com) inside the note become source links;
+   all other text is escaped, so a note can never inject markup.
+   Example for a future story:
+   Note on figures: Reports put the death toll at 22\u201327. Some
+   sources say 22, others say 27; the higher figure has not been
+   independently confirmed. See [source name](https://example.com). */
+function isNotePara(p){ return /^\s*(note on figures|editor'?s note|note)\s*:/i.test(String(p||"")); }
+function noteLinks(t){
+  return esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, function(m,label,url){
+    return '<a href="' + url.replace(/"/g,"%22") + '" target="_blank" rel="noopener">' + label + '</a>';
+  });
+}
+function noteBoxHTML(a){
+  var notes = (a.body||[]).filter(isNotePara);
+  if(!notes.length) return "";
+  return notes.map(function(n){
+    var t = String(n).trim();
+    var m = t.match(/^(note on figures|editor'?s note|note)\s*:\s*/i);
+    var head = m && /figures/i.test(m[1]) ? "Note on disputed figures" : "Editor\u2019s note";
+    var text = m ? t.slice(m[0].length) : t;
+    return '<aside class="note-box" role="note" aria-label="' + head + '"><h2>' + head + '</h2><p>' + noteLinks(text) + '</p></aside>';
+  }).join("");
+}
 function faqItems(a){
   var items = [], seen = {};
   function push(q, ans){
@@ -1992,7 +2035,7 @@ function faqItems(a){
   }
   /* 1) Q&A headings already inside the story body: a short paragraph
         that is itself a question, answered by the paragraph after it. */
-  var paras = a.body || [];
+  var paras = (a.body || []).filter(function(p){ return !isNotePara(p); });
   for(var i=0;i<paras.length && items.length<3;i++){
     var t = plain(paras[i]).trim().replace(/^#{1,6}\s+/,"");
     if(t.length>12 && t.length<140 && /\?$/.test(t) && i+1<paras.length){
@@ -2062,7 +2105,7 @@ function viewArticle(id){
     '</span></div>' +
      '<div class="keypoints"><h2>Key points</h2><ul>' + a.keypoints.map(function(k){ return '<li>' + esc(String(k).replace(/^#{1,6}\s+/,"")) + '</li>'; }).join("") + '</ul></div>' +
     '<figure><img fetchpriority="high" loading="eager" decoding="async" width="800" height="500" src="' + sizedImg(a.img, 800) + '" srcset="' + srcsetImg(a.img) + '" sizes="(max-width:860px) 100vw, 800px" alt="' + esc(a.imgAlt) + '"><figcaption>' + esc(a.imgCaption) + ' (Our News)</figcaption></figure>' +
-     '<div class="prose">' + a.body.filter(function(p){return !/^sources:/i.test(String(p).trim());}).map(function(p,i){ var t=String(p).replace(/^#{1,6}\s+/,"").trim(); var html=(t.length<140 && /\?$/.test(t)) ? '<h2>' + esc(t) + '</h2>' : '<p>' + t + '</p>'; if(i===2 && a.keypoints && a.keypoints.length) html += '<aside class="pullquote">' + esc(String(a.keypoints[0]).replace(/^#{1,6}\s+/,"")) + '</aside>'; return html; }).join("") + '</div>' +
+     '<div class="prose">' + a.body.filter(function(p){return !/^sources:/i.test(String(p).trim()) && !isNotePara(p);}).map(function(p,i){ var t=String(p).replace(/^#{1,6}\s+/,"").trim(); var html=(t.length<140 && /\?$/.test(t)) ? '<h2>' + esc(t) + '</h2>' : '<p>' + t + '</p>'; if(i===2 && a.keypoints && a.keypoints.length) html += '<aside class="pullquote">' + esc(String(a.keypoints[0]).replace(/^#{1,6}\s+/,"")) + '</aside>'; return html; }).join("") + '</div>' + noteBoxHTML(a) +
     backgroundHTML(a, rel) +
     '<div class="author-box">' + '<img src="' + LOGO_URL + '" alt="Our News" loading="lazy" decoding="async" style="object-fit:contain;background:#fff;padding:4px;box-sizing:border-box">' + '<div><div class="ab-name">' + esc(a.author) + '</div><div class="ab-role">' + esc(authorRole(a.author)) + ' · Our News Desk</div><p>Reporting for Our News — verified, sourced and updated as this story develops. Follow Our News for the latest ' + esc(catName(a.cat)) + ' coverage.</p><div class="ab-pub">Publisher: <strong>Our News</strong> — an independent newsroom publishing for readers in the USA, Canada and the UK. This story was produced under our <a href="/editorial/">Editorial Policy</a>; errors are handled openly under our <a href="/corrections/">Corrections Policy</a>. <a href="/about/">About Our News</a></div></div></div>' +
     faqHTML(a) +
@@ -2134,7 +2177,8 @@ var STATIC_PAGES = {
     '<h2>Accuracy and verification</h2><ul>' +
     '<li>Facts are cross-checked against at least two reputable, independent sources before publication.</li>' +
     '<li>Stories that are still developing are labelled \u201cDeveloping\u201d; stories reported by others but not yet confirmed are labelled \u201cReported\u201d.</li>' +
-    '<li>Headlines must match what the story actually establishes \u2014 no claim in a headline that the reporting does not support.</li></ul>' +
+    '<li>Headlines must match what the story actually establishes \u2014 no claim in a headline that the reporting does not support.</li>' +
+    '<li>Where sources disagree on a figure \u2014 for example a death toll \u2014 the story gives the range (such as 22\u201327) and ends with a note explaining which sources say what, with links where possible, rather than presenting one contested number as settled fact.</li></ul>' +
     '<h2>Sourcing and attribution</h2><ul>' +
     '<li>Sources are named and linked in every article so readers can check the reporting themselves.</li>' +
     '<li>Quotes are reproduced faithfully and never taken out of context to change their meaning.</li>' +
@@ -2698,5 +2742,5 @@ function render(keepScroll){
   else setTimeout(function(){ loadFromSupabase(); }, 60);
 })();
 </script>
-<noscript><article><h1>Trump Threatens to Pull Troops and Cut Ukraine Aid if Government Shuts Down</h1><p>Washington — President Donald Trump has raised the stakes in the congressional spending fight, warning that a government shutdown would force the United States to pull troops from overseas bases and stop foreign aid to Ukraine.</p><p>&quot;If the Democrats force a Shutdown, we will be forced to move our Troops from Asia, Europe (including Ukraine and NATO), Africa, and other parts of the World,&quot; Trump wrote on Truth Social on Monday. &quot;In addition, we will not be in a position to give any further Foreign Aid, including to Ukraine.&quot;</p><h2>Draft Pentagon order</h2><p>The threat is backed by paperwork. Defence Secretary Pete Hegseth has prepared a draft memorandum that would suspend all Pentagon support to Ukraine and begin redeploying American forces from Europe if Congress fails to pass a spending deal, according to the Wall Street Journal, CNN and Reuters, which reviewed the document.</p><p>The unsigned memo orders US European Command and other components to &quot;suspend all activities in support of Ukraine.&quot; A Pentagon official told reporters the halt would include intelligence sharing, munitions and logistics support, and that the memo would be signed immediately if a shutdown begins. The number of troops to be withdrawn is not specified; US law bars cutting the force in Europe below 76,000 unless specific conditions are met.</p><h2>Friday deadline</h2><p>Current government funding runs out after midnight on Friday, raising the prospect of a shutdown just ahead of the year-end holidays. Trump has also requested $1.5 trillion for the Defence Department in 2027, well above the $901 billion Congress approved for 2026, and there is no agreement on that request either.</p><p>Asked in the Oval Office on Monday whether he was concerned about a shutdown, Trump replied: &quot;No, it will be good.&quot; For Kyiv, which has pleaded for more air defence systems as Russia escalates airstrikes, the draft order would mark a sharp break in American backing.</p><p>Sources: Wall Street Journal, CNN, Reuters, USA TODAY.</p><p>Note: this report was published on 8 December 2026, ahead of the 11 December funding deadline it describes, and is kept as a record of that moment.</p></article></noscript></body>
+<noscript><article><h1>Trump Threatens to Pull Troops and Cut Ukraine Aid if Government Shuts Down</h1><p>Washington — President Donald Trump has raised the stakes in the congressional spending fight, warning that a government shutdown would force the United States to pull troops from overseas bases and stop foreign aid to Ukraine.</p><p>&quot;If the Democrats force a Shutdown, we will be forced to move our Troops from Asia, Europe (including Ukraine and NATO), Africa, and other parts of the World,&quot; Trump wrote on Truth Social on Monday. &quot;In addition, we will not be in a position to give any further Foreign Aid, including to Ukraine.&quot;</p><h2>Draft Pentagon order</h2><p>The threat is backed by paperwork. Defence Secretary Pete Hegseth has prepared a draft memorandum that would suspend all Pentagon support to Ukraine and begin redeploying American forces from Europe if Congress fails to pass a spending deal, according to the Wall Street Journal, CNN and Reuters, which reviewed the document.</p><p>The unsigned memo orders US European Command and other components to &quot;suspend all activities in support of Ukraine.&quot; A Pentagon official told reporters the halt would include intelligence sharing, munitions and logistics support, and that the memo would be signed immediately if a shutdown begins. The number of troops to be withdrawn is not specified; US law bars cutting the force in Europe below 76,000 unless specific conditions are met.</p><h2>Friday deadline</h2><p>Current government funding runs out after midnight on Friday, raising the prospect of a shutdown just ahead of the year-end holidays. Trump has also requested $1.5 trillion for the Defence Department in 2027, well above the $901 billion Congress approved for 2026, and there is no agreement on that request either.</p><p>Asked in the Oval Office on Monday whether he was concerned about a shutdown, Trump replied: &quot;No, it will be good.&quot; For Kyiv, which has pleaded for more air defence systems as Russia escalates airstrikes, the draft order would mark a sharp break in American backing.</p><p>Sources: Wall Street Journal, CNN, Reuters, USA TODAY.</p><aside class="note-box" role="note" aria-label="Editor’s note"><h2>Editor’s note</h2><p>this report was published on 8 December 2026, ahead of the 11 December funding deadline it describes, and is kept as a record of that moment.</p></aside></article></noscript></body>
 </html>

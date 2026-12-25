@@ -49,7 +49,17 @@ for a in arts:
     iso=(a.get("published_at") or "")[:19].replace(" ","T")+"Z"
     page=page.replace("</head>",f'<meta property="article:published_time" content="{iso}" /><meta property="article:modified_time" content="{iso}" /><meta property="article:author" content="Our News Desk" /><meta name="twitter:image:alt" content="{title}" />'+(f'<link rel="preload" as="image" fetchpriority="high" href="{img}" />' if img else "")+'</head>',1)
     schema={"@context":"https://schema.org","@type":"NewsArticle","headline":a["title"],"description":a.get("excerpt") or "","image":[a["hero_image_url"]] if a.get("hero_image_url") else [],"datePublished":iso,"dateModified":iso,"author":{"@type":"Organization","name":"Our News Desk"},"publisher":{"@type":"NewsMediaOrganization","name":"Our News","logo":{"@type":"ImageObject","url":"https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png"}},"mainEntityOfPage":url,"url":url}
-    body_html="".join((f"<h2>{esc(p.lstrip(chr(35)).strip())}</h2>" if p.strip().startswith("##") else f"<p>{esc(p)}</p>") for p in (a.get("body") or "").split("\n\n") if p.strip())
+    # Disputed-figures note box (25 Dec 2026): a body paragraph starting
+    # "Note on figures:" / "Editor's note:" renders as a styled aside in
+    # the noscript copy too, markdown links become source links.
+    def _note(p):
+        m=re.match(r"\s*(note on figures|editor'?s note|note)\s*:\s*",p,re.I)
+        if not m: return None
+        head="Note on disputed figures" if "figures" in m.group(1).lower() else "Editor\u2019s note"
+        text=esc(p[m.end():].strip())
+        text=re.sub(r"\[([^\]]+)\]\((https?://[^\s)]+)\)",r'<a href="\2" target="_blank" rel="noopener">\1</a>',text)
+        return f'<aside class="note-box" role="note" aria-label="{head}"><h2>{head}</h2><p>{text}</p></aside>'
+    body_html="".join((_note(p) or (f"<h2>{esc(p.lstrip(chr(35)).strip())}</h2>" if p.strip().startswith("##") else f"<p>{esc(p)}</p>")) for p in (a.get("body") or "").split("\n\n") if p.strip())
     crumbs={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE+"/"},{"@type":"ListItem","position":2,"name":a["title"],"item":url}]}
     page=page.replace("</head>",f'<script type="application/ld+json">{json.dumps(schema)}</script><script type="application/ld+json">{json.dumps(crumbs)}</script></head>',1)
     page=page.replace("</body>",f'<noscript><article><h1>{esc(a["title"])}</h1>{body_html}</article></noscript></body>',1)
