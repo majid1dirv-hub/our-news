@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#0a2a5e" />
 <title>AI Attacks Hit Unemployment Systems in 17 States | Our News</title>
-<meta name="description" id="metaDesc" content="Officials assess AI tools were involved in cyberattacks on unemployment systems across 17 states, disrupting claims. Assessment came from officials." />
+<meta name="description" id="metaDesc" content="Officials assessed AI tools were involved in December 2026 cyberattacks on unemployment systems in at least 17 states, disrupting claims and payments." />
 <meta name="robots" id="robotsMeta" content="index, follow, max-image-preview:large" />
 <meta name="author" content="Our News" />
 <meta name="monetag" content="eadb71a5d1741a7780c9880af51bdb66" />
@@ -24,11 +24,11 @@
 <meta property="og:url" id="ogUrl" content="https://ournews.pages.dev/news/ai-cyberattack-unemployment-systems-17-states/" />
 <meta property="og:site_name" content="Our News" />
 <meta property="og:title" id="ogTitle" content="AI Attacks Hit Unemployment Systems in 17 States" />
-<meta property="og:description" id="ogDesc" content="Officials assess AI tools were involved in cyberattacks on unemployment systems across 17 states, disrupting claims. Assessment came from officials." />
+<meta property="og:description" id="ogDesc" content="Officials assessed AI tools were involved in December 2026 cyberattacks on unemployment systems in at least 17 states, disrupting claims and payments." />
 <meta property="og:image" id="ogImage" content="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?q=80&amp;w=1080" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" id="twTitle" content="AI Attacks Hit Unemployment Systems in 17 States" />
-<meta name="twitter:description" id="twDesc" content="Officials assess AI tools were involved in cyberattacks on unemployment systems across 17 states, disrupting claims. Assessment came from officials." />
+<meta name="twitter:description" id="twDesc" content="Officials assessed AI tools were involved in December 2026 cyberattacks on unemployment systems in at least 17 states, disrupting claims and payments." />
 <meta name="twitter:image" id="twImage" content="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?q=80&amp;w=1080" />
 <meta property="og:image:alt" id="ogImageAlt" content="AI Attacks Hit Unemployment Systems in 17 States" />
 <meta property="article:publisher" content="Our News" />
@@ -699,6 +699,8 @@ body{padding-bottom:88px}
 .article .prose p{font-size:1.12rem;line-height:1.82;margin-bottom:20px;text-wrap:pretty}
 .article .prose h2{font-size:1.38rem;line-height:1.3;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--red);text-wrap:balance}
 .article .prose a{color:var(--navy-3);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.article .prose ul{margin:0 0 20px;padding-left:22px;line-height:1.75;font-size:1.05rem}
+.article .prose li{margin:0 0 8px}
 .pullquote{font-family:"Source Serif 4",Georgia,serif;font-size:1.45rem;line-height:1.45;font-weight:700;color:var(--navy);border-top:3px solid var(--red);border-bottom:1px solid var(--line);padding:18px 4px;margin:30px 0;text-wrap:balance}
 .pullquote::before{content:"\201C";color:var(--red);font-size:1.6em;line-height:0;vertical-align:-.35em;margin-right:4px}
 @media(prefers-color-scheme:dark){.pullquote{color:#cfe1ff}.article .prose a{color:#9db9ec}}
@@ -1245,7 +1247,13 @@ function parseSources(row, body){
   if(KNOWN_SOURCES[row.slug]) return KNOWN_SOURCES[row.slug];
   var line=""; (body||[]).forEach(function(x){ if(/^sources:/i.test(x.trim())) line=x.trim().replace(/^sources:\s*/i,""); });
   if(!line) return [];
-  return line.split(/;\s*/).map(function(n){ return {name:n.trim(), url:""}; }).filter(function(x){return x.name;});
+  return line.split(/;\s*/).map(function(n){
+    n=n.trim(); var m=n.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+    if(m) return {name:m[1].trim(), url:m[2]};
+    var u=n.match(/(https?:\/\/[^\s)]+)/);
+    if(u) return {name:n.replace(u[1],"").replace(/[\s\u2014\-:()]+$/,"").trim()||u[1], url:u[1]};
+    return {name:n, url:""};
+  }).filter(function(x){return x.name;});
 }
 function mapSbArticle(row, idx){
   var catRow = (row.category_id != null && SB_CAT_BY_ID[String(row.category_id)]) || row.categories || null;
@@ -1258,7 +1266,6 @@ function mapSbArticle(row, idx){
   else body = String(rawBody).split(/\n\s*\n/).map(function(s){ return s.trim(); }).filter(Boolean);
   var excerpt = row.excerpt || (body.length ? body[0].slice(0,220) : "");
   if(!body.length && excerpt) body = [excerpt];
-  body = body.map(function(x){ return x.replace(/^#{1,6}\s+/,"").trim(); }).filter(Boolean);
   var keypoints = sbStringList(row.key_points, /\n+/).flatMap(function(k){ return k.split(/\s*[•·]\s*|\s+[-–]\s+(?=[A-Z])/); }).map(function(k){return k.replace(/^#{1,6}\s+/,"").replace(/^[•·-]\s*/,"").trim();}).filter(Boolean);
   if(!keypoints.length && excerpt) keypoints = [excerpt];
   return {
@@ -2079,6 +2086,12 @@ function inlineImageHTML(img){
     ' alt="' + esc(img.alt) + '">' +
     (img.caption ? '<figcaption>' + esc(img.caption) + '</figcaption>' : '') + '</figure>';
 }
+function mdInline(t){
+  return esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,function(m,label,url){
+    var ext=url.indexOf("https://ournews.pages.dev/")!==0;
+    return '<a href="' + url.replace(/"/g,"%22") + '"' + (ext?' target="_blank" rel="noopener"':"") + '>' + label + '</a>';
+  }).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*\n]+)\*/g,"<em>$1</em>");
+}
 function proseHTML(a){
   var imgCount = 0, textCount = 0;
   return (a.body||[]).filter(function(p){ return !/^sources:/i.test(String(p).trim()) && !isNotePara(p); }).map(function(p){
@@ -2088,8 +2101,15 @@ function proseHTML(a){
       imgCount++;
       return inlineImageHTML(img);
     }
-    var t = String(p).replace(/^#{1,6}\s+/,"").trim();
-    var html = (t.length<140 && /\?$/.test(t)) ? '<h2>' + esc(t) + '</h2>' : '<p>' + t + '</p>';
+    var raw = String(p).trim();
+    var lines = raw.split(/\n+/).map(function(x){return x.trim();}).filter(Boolean);
+    if(lines.length>1 && lines.every(function(x){return /^- /.test(x);})){
+      return '<ul>' + lines.map(function(x){ return '<li>' + mdInline(x.replace(/^- +/,"")) + '</li>'; }).join("") + '</ul>';
+    }
+    var hm = raw.match(/^#{1,6}\s+(.+)$/);
+    if(hm) return '<h2>' + mdInline(hm[1].trim()) + '</h2>';
+    if(raw.length<140 && /\?$/.test(raw)) return '<h2>' + mdInline(raw) + '</h2>';
+    var html = '<p>' + mdInline(raw.replace(/\n+/g," ")) + '</p>';
     textCount++;
     if(textCount === 3 && a.keypoints && a.keypoints.length)
       html += '<aside class="pullquote">' + esc(String(a.keypoints[0]).replace(/^#{1,6}\s+/,"")) + '</aside>';
@@ -2178,7 +2198,7 @@ function viewArticle(id){
      '<div class="keypoints"><h2>Key points</h2><ul>' + a.keypoints.map(function(k){ return '<li>' + esc(String(k).replace(/^#{1,6}\s+/,"")) + '</li>'; }).join("") + '</ul></div>' +
     '<figure><img fetchpriority="high" loading="eager" decoding="async" width="800" height="500" src="' + sizedImg(a.img, 800) + '" srcset="' + srcsetImg(a.img) + '" sizes="(max-width:860px) 100vw, 800px" alt="' + esc(a.imgAlt) + '"><figcaption>' + esc(a.imgCaption) + ' (Our News)</figcaption></figure>' +
      '<div class="prose">' + proseHTML(a) + '</div>' + noteBoxHTML(a) +
-    backgroundHTML(a, rel) +
+    ((a.body||[]).some(function(p){return /^#{1,6}\s+Background\s*&\s*context/i.test(String(p).trim());}) ? "" : backgroundHTML(a, rel)) +
     '<div class="author-box">' + '<img src="' + LOGO_URL + '" alt="Our News" loading="lazy" decoding="async" style="object-fit:contain;background:#fff;padding:4px;box-sizing:border-box">' + '<div><div class="ab-name">' + esc(a.author) + '</div><div class="ab-role">' + esc(authorRole(a.author)) + ' · Our News Desk</div><p>Reporting for Our News — verified, sourced and updated as this story develops. Follow Our News for the latest ' + esc(catName(a.cat)) + ' coverage.</p><div class="ab-pub">Publisher: <strong>Our News</strong> — an independent newsroom publishing for readers in the USA, Canada and the UK. This story was produced under our <a href="/editorial/">Editorial Policy</a>; errors are handled openly under our <a href="/corrections/">Corrections Policy</a>. <a href="/about/">About Our News</a></div></div></div>' +
     faqHTML(a) +
     '<div class="sourcebox" id="sources"><h2 style="font-size:1rem;margin:0 0 8px">Sources &amp; attribution</h2>' +
@@ -2520,7 +2540,7 @@ function statusPill(a){
   if(a.statusPub==="scheduled") return '<span class="pill sched">Scheduled</span>';
   return '<span class="pill pub">Published</span>';
 }
-function plain(s){ return String(s).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&"); }
+function plain(s){ return String(s).replace(/<[^>]+>/g,"").replace(/\[([^\]]+)\]\(https?:\/\/[^\s)]+\)/g,"$1").replace(/^#{1,6}\s+/gm,"").replace(/&amp;/g,"&"); }
 function log(what){ historyLog.unshift({when:stampNow(), what: what}); }
 
 /* ================= Router ================= */
@@ -2814,5 +2834,5 @@ function render(keepScroll){
   else setTimeout(function(){ loadFromSupabase(); }, 60);
 })();
 </script>
-<noscript><article><h1>AI-Involved Cyberattacks Hit Unemployment Systems in at Least 17 States, Officials Say</h1><p>Online systems that out-of-work Americans rely on went dark this week after a wave of cyberattacks on state unemployment programmes. At least 17 states were targeted over about six days beginning Friday, 4 December 2026, a government official told the Associated Press, citing information shared with the US Labor Department at a meeting with states on Wednesday.</p><p>The Labor Department confirmed that an open criminal investigation is under way. Inspector General Anthony D&#x27;Esposito said federal and state agencies are taking swift action in coordination with partners and described a whole-of-government response to safeguard the programmes and hold those responsible accountable. The FBI declined to comment.</p><p>What officials say about AI involvement</p><p>Officials assess that artificial intelligence tools were involved in some, if not all, of the attacks. A private-sector cybersecurity source briefed on some cases told CNN there was AI tool involvement, and officials pointed to suspicious activity unfolding so quickly that they believe humans could not have done it alone. That is an official and expert assessment at this stage, not a proven finding, and investigators have not publicly identified who is behind the attacks or which tools were used.</p><p>The activity that raised the alarm was fraud-shaped rather than destructive: a large number of changes to claimants&#x27; email and banking records, and spikes in unemployment claims filed in the names of deceased people, the AP reported. Security experts quoted by CNN described it as automated fraud at a speed and scale beyond manual effort, aimed at redirecting benefit money.</p><p>Which states were affected</p><p>At one point on Wednesday evening, the AP found unemployment insurance websites offline in at least nine states: Kansas, Maryland, Missouri, New Jersey, Pennsylvania, South Carolina, South Dakota, Texas and Wisconsin. The AP cautioned that not every outage was necessarily related to the attacks, and some states took portals down deliberately to protect claimant data. Wisconsin said it temporarily took its portal offline to protect information while addressing security concerns. Maryland said its BEACON system was offline in response to a cybersecurity incident. Texas advised people to call for service while online tools were unavailable, and Utah warned payments might be delayed.</p><p>It is not yet clear whether the attacks on at least 17 states came from one coordinated campaign or from a weakness the states share, such as common software or similar account-recovery processes. More than a dozen states told the AP they had seen signs of attacks, and the number could grow.</p><p>Data exposed in some states</p><p>In South Carolina, officials said an unauthorised user downloaded documents containing full names, wages earned in a single quarter and the last four digits of Social Security numbers for approximately 2,400 workers, through the unemployment insurance tax system employers use. The state said the breach did not prevent people from receiving benefits. In New Jersey, officials said personal information for 112 people was compromised and no bank account information was exposed.</p><p>Separately, Illinois and Iowa reported statewide payroll disruption linked to a vendor security issue, and the company CGI said a cybersecurity incident was affecting some state and local clients. Whether those payroll incidents are related to the unemployment attacks is unclear.</p><p>What claimants should do</p><p>It is not known how many benefit recipients have been affected, with about 1.7 million Americans unemployed in the Labor Department&#x27;s latest seasonally adjusted figure. For claimants, experts advise using official state phone numbers or in-person offices while portals are down, and, once sites return, logging in to check that passwords still work and that bank account and routing numbers, email addresses and contact details have not been changed. Anyone who finds changes they did not make should contact their state agency immediately through official channels, not links in unsolicited messages.</p><p>The attacks arrive amid wider warnings about AI-enabled intrusion. On 30 November, the Cybersecurity and Infrastructure Security Agency warned of a rise in hackers using agentic offensive frameworks to increase the speed and scale of intrusions. Whether that warning describes this campaign has not been established.</p><p>Sources: Associated Press reporting via CNN and other outlets, US Labor Department statements, 9-10 December 2026.</p></article></noscript></body>
+<noscript><article><h1>AI-Involved Cyberattacks Hit Unemployment Systems in at Least 17 States, Officials Say</h1><p>As of 11 December 2026: online systems that out-of-work Americans rely on went dark in December 2026 after a wave of cyberattacks on state unemployment programmes. At least 17 states were targeted over about six days beginning Friday, 4 December 2026, a government official told the Associated Press, citing information shared with the US Labor Department at a meeting with states on Wednesday.</p><p>The Labor Department confirmed that an open criminal investigation is under way. Inspector General Anthony D&#x27;Esposito said federal and state agencies are taking swift action in coordination with partners and described a whole-of-government response to safeguard the programmes and hold those responsible accountable. The FBI declined to comment.</p><h2>What officials say about AI involvement</h2><p>Officials assess that artificial intelligence tools were involved in some, if not all, of the attacks. A private-sector cybersecurity source briefed on some cases told CNN there was AI tool involvement, and officials pointed to suspicious activity unfolding so quickly that they believe humans could not have done it alone. That is an official and expert assessment at this stage, not a proven finding, and investigators have not publicly identified who is behind the attacks or which tools were used.</p><p>The activity that raised the alarm was fraud-shaped rather than destructive: a large number of changes to claimants&#x27; email and banking records, and spikes in unemployment claims filed in the names of deceased people, the AP reported. Security experts quoted by CNN described it as automated fraud at a speed and scale beyond manual effort, aimed at redirecting benefit money.</p><h2>Which states were affected</h2><p>At one point on Wednesday evening, the AP found unemployment insurance websites offline in at least nine states: Kansas, Maryland, Missouri, New Jersey, Pennsylvania, South Carolina, South Dakota, Texas and Wisconsin. The AP cautioned that not every outage was necessarily related to the attacks, and some states took portals down deliberately to protect claimant data. Wisconsin said it temporarily took its portal offline to protect information while addressing security concerns. Maryland said its BEACON system was offline in response to a cybersecurity incident. Texas advised people to call for service while online tools were unavailable, and Utah warned payments might be delayed.</p><p>It is not yet clear whether the attacks on at least 17 states came from one coordinated campaign or from a weakness the states share, such as common software or similar account-recovery processes. More than a dozen states told the AP they had seen signs of attacks, and the number could grow.</p><h2>Data exposed in some states</h2><p>In South Carolina, officials said an unauthorised user downloaded documents containing full names, wages earned in a single quarter and the last four digits of Social Security numbers for approximately 2,400 workers, through the unemployment insurance tax system employers use. The state said the breach did not prevent people from receiving benefits. In New Jersey, officials said personal information for 112 people was compromised and no bank account information was exposed.</p><p>Separately, Illinois and Iowa reported statewide payroll disruption linked to a vendor security issue, and the company CGI said a cybersecurity incident was affecting some state and local clients. Whether those payroll incidents are related to the unemployment attacks is unclear.</p><h2>What claimants were advised to do</h2><p>It is not known how many benefit recipients have been affected, with about 1.7 million Americans unemployed in the Labor Department&#x27;s latest seasonally adjusted figure. For claimants, experts advise using official state phone numbers or in-person offices while portals are down, and, once sites return, logging in to check that passwords still work and that bank account and routing numbers, email addresses and contact details have not been changed. Anyone who finds changes they did not make should contact their state agency immediately through official channels, not links in unsolicited messages.</p><p>The attacks arrive amid wider warnings about AI-enabled intrusion. On 30 November, the Cybersecurity and Infrastructure Security Agency warned of a rise in hackers using agentic offensive frameworks to increase the speed and scale of intrusions. Whether that warning describes this campaign has not been established.</p><h2>How many states were targeted?</h2><p>At least 17, over about six days beginning 4 December 2026, a government official told the Associated Press, citing Labor Department information. The number could grow.</p><h2>Was AI involvement proven?</h2><p>No. Officials assessed AI tools were involved because activity moved faster than humans alone could manage; that was an assessment, not a proven finding.</p><h2>What should claimants do?</h2><p>Use official state phone numbers or in-person offices while portals are down, then check passwords and bank, email and contact details once sites return, experts advised.</p><h2>Background &amp; context</h2><ul><li><a href="https://ournews.pages.dev/news/uk-national-cyber-action-plan-ransomware-ban/">Britain Launches National Cyber Action Plan and Plans to Ban Ransomware Payments by Hospitals and Schools — Not Yet Law</a></li><li><a href="https://ournews.pages.dev/news/ai-encryption-scare-bank-account-safe-explained/">Is Your Bank Account Safe? The AI Encryption Scare, Explained</a></li><li><a href="https://ournews.pages.dev/news/principal-financial-401k-outage-what-to-do/">Principal Financial 401(k) Outage: Is Your Money Safe, and What Should You Do Now?</a></li></ul><p>Sources: Associated Press reporting via CNN and other outlets; US Labor Department statements</p></article></noscript></body>
 </html>

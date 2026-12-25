@@ -699,6 +699,8 @@ body{padding-bottom:88px}
 .article .prose p{font-size:1.12rem;line-height:1.82;margin-bottom:20px;text-wrap:pretty}
 .article .prose h2{font-size:1.38rem;line-height:1.3;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--red);text-wrap:balance}
 .article .prose a{color:var(--navy-3);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.article .prose ul{margin:0 0 20px;padding-left:22px;line-height:1.75;font-size:1.05rem}
+.article .prose li{margin:0 0 8px}
 .pullquote{font-family:"Source Serif 4",Georgia,serif;font-size:1.45rem;line-height:1.45;font-weight:700;color:var(--navy);border-top:3px solid var(--red);border-bottom:1px solid var(--line);padding:18px 4px;margin:30px 0;text-wrap:balance}
 .pullquote::before{content:"\201C";color:var(--red);font-size:1.6em;line-height:0;vertical-align:-.35em;margin-right:4px}
 @media(prefers-color-scheme:dark){.pullquote{color:#cfe1ff}.article .prose a{color:#9db9ec}}
@@ -1245,7 +1247,13 @@ function parseSources(row, body){
   if(KNOWN_SOURCES[row.slug]) return KNOWN_SOURCES[row.slug];
   var line=""; (body||[]).forEach(function(x){ if(/^sources:/i.test(x.trim())) line=x.trim().replace(/^sources:\s*/i,""); });
   if(!line) return [];
-  return line.split(/;\s*/).map(function(n){ return {name:n.trim(), url:""}; }).filter(function(x){return x.name;});
+  return line.split(/;\s*/).map(function(n){
+    n=n.trim(); var m=n.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+    if(m) return {name:m[1].trim(), url:m[2]};
+    var u=n.match(/(https?:\/\/[^\s)]+)/);
+    if(u) return {name:n.replace(u[1],"").replace(/[\s\u2014\-:()]+$/,"").trim()||u[1], url:u[1]};
+    return {name:n, url:""};
+  }).filter(function(x){return x.name;});
 }
 function mapSbArticle(row, idx){
   var catRow = (row.category_id != null && SB_CAT_BY_ID[String(row.category_id)]) || row.categories || null;
@@ -1258,7 +1266,6 @@ function mapSbArticle(row, idx){
   else body = String(rawBody).split(/\n\s*\n/).map(function(s){ return s.trim(); }).filter(Boolean);
   var excerpt = row.excerpt || (body.length ? body[0].slice(0,220) : "");
   if(!body.length && excerpt) body = [excerpt];
-  body = body.map(function(x){ return x.replace(/^#{1,6}\s+/,"").trim(); }).filter(Boolean);
   var keypoints = sbStringList(row.key_points, /\n+/).flatMap(function(k){ return k.split(/\s*[•·]\s*|\s+[-–]\s+(?=[A-Z])/); }).map(function(k){return k.replace(/^#{1,6}\s+/,"").replace(/^[•·-]\s*/,"").trim();}).filter(Boolean);
   if(!keypoints.length && excerpt) keypoints = [excerpt];
   return {
@@ -2079,6 +2086,12 @@ function inlineImageHTML(img){
     ' alt="' + esc(img.alt) + '">' +
     (img.caption ? '<figcaption>' + esc(img.caption) + '</figcaption>' : '') + '</figure>';
 }
+function mdInline(t){
+  return esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,function(m,label,url){
+    var ext=url.indexOf("https://ournews.pages.dev/")!==0;
+    return '<a href="' + url.replace(/"/g,"%22") + '"' + (ext?' target="_blank" rel="noopener"':"") + '>' + label + '</a>';
+  }).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*\n]+)\*/g,"<em>$1</em>");
+}
 function proseHTML(a){
   var imgCount = 0, textCount = 0;
   return (a.body||[]).filter(function(p){ return !/^sources:/i.test(String(p).trim()) && !isNotePara(p); }).map(function(p){
@@ -2088,8 +2101,15 @@ function proseHTML(a){
       imgCount++;
       return inlineImageHTML(img);
     }
-    var t = String(p).replace(/^#{1,6}\s+/,"").trim();
-    var html = (t.length<140 && /\?$/.test(t)) ? '<h2>' + esc(t) + '</h2>' : '<p>' + t + '</p>';
+    var raw = String(p).trim();
+    var lines = raw.split(/\n+/).map(function(x){return x.trim();}).filter(Boolean);
+    if(lines.length>1 && lines.every(function(x){return /^- /.test(x);})){
+      return '<ul>' + lines.map(function(x){ return '<li>' + mdInline(x.replace(/^- +/,"")) + '</li>'; }).join("") + '</ul>';
+    }
+    var hm = raw.match(/^#{1,6}\s+(.+)$/);
+    if(hm) return '<h2>' + mdInline(hm[1].trim()) + '</h2>';
+    if(raw.length<140 && /\?$/.test(raw)) return '<h2>' + mdInline(raw) + '</h2>';
+    var html = '<p>' + mdInline(raw.replace(/\n+/g," ")) + '</p>';
     textCount++;
     if(textCount === 3 && a.keypoints && a.keypoints.length)
       html += '<aside class="pullquote">' + esc(String(a.keypoints[0]).replace(/^#{1,6}\s+/,"")) + '</aside>';
@@ -2178,7 +2198,7 @@ function viewArticle(id){
      '<div class="keypoints"><h2>Key points</h2><ul>' + a.keypoints.map(function(k){ return '<li>' + esc(String(k).replace(/^#{1,6}\s+/,"")) + '</li>'; }).join("") + '</ul></div>' +
     '<figure><img fetchpriority="high" loading="eager" decoding="async" width="800" height="500" src="' + sizedImg(a.img, 800) + '" srcset="' + srcsetImg(a.img) + '" sizes="(max-width:860px) 100vw, 800px" alt="' + esc(a.imgAlt) + '"><figcaption>' + esc(a.imgCaption) + ' (Our News)</figcaption></figure>' +
      '<div class="prose">' + proseHTML(a) + '</div>' + noteBoxHTML(a) +
-    backgroundHTML(a, rel) +
+    ((a.body||[]).some(function(p){return /^#{1,6}\s+Background\s*&\s*context/i.test(String(p).trim());}) ? "" : backgroundHTML(a, rel)) +
     '<div class="author-box">' + '<img src="' + LOGO_URL + '" alt="Our News" loading="lazy" decoding="async" style="object-fit:contain;background:#fff;padding:4px;box-sizing:border-box">' + '<div><div class="ab-name">' + esc(a.author) + '</div><div class="ab-role">' + esc(authorRole(a.author)) + ' · Our News Desk</div><p>Reporting for Our News — verified, sourced and updated as this story develops. Follow Our News for the latest ' + esc(catName(a.cat)) + ' coverage.</p><div class="ab-pub">Publisher: <strong>Our News</strong> — an independent newsroom publishing for readers in the USA, Canada and the UK. This story was produced under our <a href="/editorial/">Editorial Policy</a>; errors are handled openly under our <a href="/corrections/">Corrections Policy</a>. <a href="/about/">About Our News</a></div></div></div>' +
     faqHTML(a) +
     '<div class="sourcebox" id="sources"><h2 style="font-size:1rem;margin:0 0 8px">Sources &amp; attribution</h2>' +
@@ -2520,7 +2540,7 @@ function statusPill(a){
   if(a.statusPub==="scheduled") return '<span class="pill sched">Scheduled</span>';
   return '<span class="pill pub">Published</span>';
 }
-function plain(s){ return String(s).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&"); }
+function plain(s){ return String(s).replace(/<[^>]+>/g,"").replace(/\[([^\]]+)\]\(https?:\/\/[^\s)]+\)/g,"$1").replace(/^#{1,6}\s+/gm,"").replace(/&amp;/g,"&"); }
 function log(what){ historyLog.unshift({when:stampNow(), what: what}); }
 
 /* ================= Router ================= */
@@ -2814,8 +2834,5 @@ function render(keepScroll){
   else setTimeout(function(){ loadFromSupabase(); }, 60);
 })();
 </script>
-<noscript><article><h1>Anthropic Claude Safeguards: Next Opus Will Block LLM Pretraining Research — Who Is Affected and Who Is Not</h1><p>Anthropic co-founder Sam McCandlish announced on 18 December 2026 that, starting with the next Opus model, Claude will block research on large-language-model pretraining for all users by default. The block covers pretraining data, tokenizers, model architectures, optimizers and scaling, at all model sizes.</p><p>The blocks will be visible. In Anthropic&#x27;s apps, blocked work falls back automatically to an earlier Claude model; API developers can opt in to the same fallback. No release date for the next Opus was given.</p><h2>Why will Claude refuse pretraining research?
-Anthropic&#x27;s argument is about compute multipliers: algorithmic improvements that let a model reach the same capability with far less compute. It says a method published in the morning could be in use at labs worldwide by the afternoon, and that it often cannot tell who is behind a request, so the block applies to everyone by default. The goal is to keep released Claude models from advancing substantially beyond Claude Opus 5.5 at AI research.</h2><h2>What will the next Claude Opus block?
-Pretraining research, as listed above. Most reinforcement-learning and kernel work will not be blocked on the next Opus, though Anthropic expects more blocks in future models. Coding, writing and machine-learning work on non-LLM models — financial models, recommendation systems, fraud tools — is explicitly not targeted.</h2><h2>Does Claude block AI research now?
-Not under this new rule, which starts with the next Opus. Anthropic admitted it quietly applied a similar safeguard in June 2026 and now calls that a mistake; the new blocks are meant to be visible instead. Since Claude Fable 5.2, the company has also trained public models to improve more slowly at LLM research.</h2><p>Critics focus on one line in the post: Anthropic&#x27;s internal research models do not have these limits. Anthropic answers that internal discoveries can be guarded and slowed, while customer discoveries cannot, and notes it delayed its own next major pretraining run by at least six weeks.</p><p>Sources: Anthropic, Expanding our safeguards on AI research, Sam McCandlish, 18 December 2026; Reuters reporting.</p></article></noscript></body>
+<noscript><article><h1>Anthropic Claude Safeguards: Next Opus Will Block LLM Pretraining Research — Who Is Affected and Who Is Not</h1><p>Anthropic co-founder Sam McCandlish announced on 18 December 2026 that, starting with the next Opus model, Claude will block research on large-language-model pretraining for all users by default. The block covers pretraining data, tokenizers, model architectures, optimizers and scaling, at all model sizes.</p><p>The blocks will be visible. In Anthropic&#x27;s apps, blocked work falls back automatically to an earlier Claude model; API developers can opt in to the same fallback. No release date for the next Opus was given.</p><p>## Why will Claude refuse pretraining research? Anthropic&#x27;s argument is about compute multipliers: algorithmic improvements that let a model reach the same capability with far less compute. It says a method published in the morning could be in use at labs worldwide by the afternoon, and that it often cannot tell who is behind a request, so the block applies to everyone by default. The goal is to keep released Claude models from advancing substantially beyond Claude Opus 5.5 at AI research.</p><p>## What will the next Claude Opus block? Pretraining research, as listed above. Most reinforcement-learning and kernel work will not be blocked on the next Opus, though Anthropic expects more blocks in future models. Coding, writing and machine-learning work on non-LLM models — financial models, recommendation systems, fraud tools — is explicitly not targeted.</p><p>## Does Claude block AI research now? Not under this new rule, which starts with the next Opus. Anthropic admitted it quietly applied a similar safeguard in June 2026 and now calls that a mistake; the new blocks are meant to be visible instead. Since Claude Fable 5.2, the company has also trained public models to improve more slowly at LLM research.</p><p>Critics focus on one line in the post: Anthropic&#x27;s internal research models do not have these limits. Anthropic answers that internal discoveries can be guarded and slowed, while customer discoveries cannot, and notes it delayed its own next major pretraining run by at least six weeks.</p><p>Sources: Anthropic, Expanding our safeguards on AI research, Sam McCandlish, 18 December 2026; Reuters reporting.</p></article></noscript></body>
 </html>

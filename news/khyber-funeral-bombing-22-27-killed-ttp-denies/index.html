@@ -699,6 +699,8 @@ body{padding-bottom:88px}
 .article .prose p{font-size:1.12rem;line-height:1.82;margin-bottom:20px;text-wrap:pretty}
 .article .prose h2{font-size:1.38rem;line-height:1.3;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--red);text-wrap:balance}
 .article .prose a{color:var(--navy-3);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.article .prose ul{margin:0 0 20px;padding-left:22px;line-height:1.75;font-size:1.05rem}
+.article .prose li{margin:0 0 8px}
 .pullquote{font-family:"Source Serif 4",Georgia,serif;font-size:1.45rem;line-height:1.45;font-weight:700;color:var(--navy);border-top:3px solid var(--red);border-bottom:1px solid var(--line);padding:18px 4px;margin:30px 0;text-wrap:balance}
 .pullquote::before{content:"\201C";color:var(--red);font-size:1.6em;line-height:0;vertical-align:-.35em;margin-right:4px}
 @media(prefers-color-scheme:dark){.pullquote{color:#cfe1ff}.article .prose a{color:#9db9ec}}
@@ -1245,7 +1247,13 @@ function parseSources(row, body){
   if(KNOWN_SOURCES[row.slug]) return KNOWN_SOURCES[row.slug];
   var line=""; (body||[]).forEach(function(x){ if(/^sources:/i.test(x.trim())) line=x.trim().replace(/^sources:\s*/i,""); });
   if(!line) return [];
-  return line.split(/;\s*/).map(function(n){ return {name:n.trim(), url:""}; }).filter(function(x){return x.name;});
+  return line.split(/;\s*/).map(function(n){
+    n=n.trim(); var m=n.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+    if(m) return {name:m[1].trim(), url:m[2]};
+    var u=n.match(/(https?:\/\/[^\s)]+)/);
+    if(u) return {name:n.replace(u[1],"").replace(/[\s\u2014\-:()]+$/,"").trim()||u[1], url:u[1]};
+    return {name:n, url:""};
+  }).filter(function(x){return x.name;});
 }
 function mapSbArticle(row, idx){
   var catRow = (row.category_id != null && SB_CAT_BY_ID[String(row.category_id)]) || row.categories || null;
@@ -1258,7 +1266,6 @@ function mapSbArticle(row, idx){
   else body = String(rawBody).split(/\n\s*\n/).map(function(s){ return s.trim(); }).filter(Boolean);
   var excerpt = row.excerpt || (body.length ? body[0].slice(0,220) : "");
   if(!body.length && excerpt) body = [excerpt];
-  body = body.map(function(x){ return x.replace(/^#{1,6}\s+/,"").trim(); }).filter(Boolean);
   var keypoints = sbStringList(row.key_points, /\n+/).flatMap(function(k){ return k.split(/\s*[•·]\s*|\s+[-–]\s+(?=[A-Z])/); }).map(function(k){return k.replace(/^#{1,6}\s+/,"").replace(/^[•·-]\s*/,"").trim();}).filter(Boolean);
   if(!keypoints.length && excerpt) keypoints = [excerpt];
   return {
@@ -2079,6 +2086,12 @@ function inlineImageHTML(img){
     ' alt="' + esc(img.alt) + '">' +
     (img.caption ? '<figcaption>' + esc(img.caption) + '</figcaption>' : '') + '</figure>';
 }
+function mdInline(t){
+  return esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,function(m,label,url){
+    var ext=url.indexOf("https://ournews.pages.dev/")!==0;
+    return '<a href="' + url.replace(/"/g,"%22") + '"' + (ext?' target="_blank" rel="noopener"':"") + '>' + label + '</a>';
+  }).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*\n]+)\*/g,"<em>$1</em>");
+}
 function proseHTML(a){
   var imgCount = 0, textCount = 0;
   return (a.body||[]).filter(function(p){ return !/^sources:/i.test(String(p).trim()) && !isNotePara(p); }).map(function(p){
@@ -2088,8 +2101,15 @@ function proseHTML(a){
       imgCount++;
       return inlineImageHTML(img);
     }
-    var t = String(p).replace(/^#{1,6}\s+/,"").trim();
-    var html = (t.length<140 && /\?$/.test(t)) ? '<h2>' + esc(t) + '</h2>' : '<p>' + t + '</p>';
+    var raw = String(p).trim();
+    var lines = raw.split(/\n+/).map(function(x){return x.trim();}).filter(Boolean);
+    if(lines.length>1 && lines.every(function(x){return /^- /.test(x);})){
+      return '<ul>' + lines.map(function(x){ return '<li>' + mdInline(x.replace(/^- +/,"")) + '</li>'; }).join("") + '</ul>';
+    }
+    var hm = raw.match(/^#{1,6}\s+(.+)$/);
+    if(hm) return '<h2>' + mdInline(hm[1].trim()) + '</h2>';
+    if(raw.length<140 && /\?$/.test(raw)) return '<h2>' + mdInline(raw) + '</h2>';
+    var html = '<p>' + mdInline(raw.replace(/\n+/g," ")) + '</p>';
     textCount++;
     if(textCount === 3 && a.keypoints && a.keypoints.length)
       html += '<aside class="pullquote">' + esc(String(a.keypoints[0]).replace(/^#{1,6}\s+/,"")) + '</aside>';
@@ -2178,7 +2198,7 @@ function viewArticle(id){
      '<div class="keypoints"><h2>Key points</h2><ul>' + a.keypoints.map(function(k){ return '<li>' + esc(String(k).replace(/^#{1,6}\s+/,"")) + '</li>'; }).join("") + '</ul></div>' +
     '<figure><img fetchpriority="high" loading="eager" decoding="async" width="800" height="500" src="' + sizedImg(a.img, 800) + '" srcset="' + srcsetImg(a.img) + '" sizes="(max-width:860px) 100vw, 800px" alt="' + esc(a.imgAlt) + '"><figcaption>' + esc(a.imgCaption) + ' (Our News)</figcaption></figure>' +
      '<div class="prose">' + proseHTML(a) + '</div>' + noteBoxHTML(a) +
-    backgroundHTML(a, rel) +
+    ((a.body||[]).some(function(p){return /^#{1,6}\s+Background\s*&\s*context/i.test(String(p).trim());}) ? "" : backgroundHTML(a, rel)) +
     '<div class="author-box">' + '<img src="' + LOGO_URL + '" alt="Our News" loading="lazy" decoding="async" style="object-fit:contain;background:#fff;padding:4px;box-sizing:border-box">' + '<div><div class="ab-name">' + esc(a.author) + '</div><div class="ab-role">' + esc(authorRole(a.author)) + ' · Our News Desk</div><p>Reporting for Our News — verified, sourced and updated as this story develops. Follow Our News for the latest ' + esc(catName(a.cat)) + ' coverage.</p><div class="ab-pub">Publisher: <strong>Our News</strong> — an independent newsroom publishing for readers in the USA, Canada and the UK. This story was produced under our <a href="/editorial/">Editorial Policy</a>; errors are handled openly under our <a href="/corrections/">Corrections Policy</a>. <a href="/about/">About Our News</a></div></div></div>' +
     faqHTML(a) +
     '<div class="sourcebox" id="sources"><h2 style="font-size:1rem;margin:0 0 8px">Sources &amp; attribution</h2>' +
@@ -2520,7 +2540,7 @@ function statusPill(a){
   if(a.statusPub==="scheduled") return '<span class="pill sched">Scheduled</span>';
   return '<span class="pill pub">Published</span>';
 }
-function plain(s){ return String(s).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&"); }
+function plain(s){ return String(s).replace(/<[^>]+>/g,"").replace(/\[([^\]]+)\]\(https?:\/\/[^\s)]+\)/g,"$1").replace(/^#{1,6}\s+/gm,"").replace(/&amp;/g,"&"); }
 function log(what){ historyLog.unshift({when:stampNow(), what: what}); }
 
 /* ================= Router ================= */
@@ -2814,8 +2834,5 @@ function render(keepScroll){
   else setTimeout(function(){ loadFromSupabase(); }, 60);
 })();
 </script>
-<noscript><article><h1>Khyber Funeral Bombing Kills 22 to 27, TTP Denies Role</h1><p>A funeral gathering became the scene of one of the deadliest attacks in Pakistan&#x27;s northwest this year. A suicide bomber struck during funeral prayers in Qambar Khel, in the Bara area of Khyber district, on 24 December 2026, killing between 22 and 27 people and injuring dozens more, according to official and media reports.</p><p>The exact toll differs between sources. Dawn reported on 25 December that 22 people were killed and 50 injured, citing a rescue official, while Geo, The Express Tribune, Business Recorder and Al Jazeera reported at least 27 killed and between 52 and 56 injured. Our News is therefore reporting the range rather than a single settled figure.</p><figure class="inline-img"><img loading="lazy" decoding="async" width="800" height="450" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/KhyberPassPakistan.jpg/960px-KhyberPassPakistan.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail&amp;_=20051115213134" alt="The Khyber Pass climbing towards Afghanistan"><figcaption>File photo: the Khyber Pass towards Afghanistan, near the district where the attack took place. This is not a photo of the attack. James Mollison, CC BY-SA 2.5, via Wikimedia Commons</figcaption></figure><p>How many people were killed in the Khyber funeral bombing?
-Reports put the death toll at 22 to 27. The lower figure came from Dawn&#x27;s 25 December report, while several other outlets reported at least 27 dead. The injured were reported at between 50 and 56.</p><p>Who carried out the Pakistan funeral suicide attack?
-No group had claimed responsibility in the reports reviewed. Police blamed militants they described as khawarij, an allegation reported by local media, while the Tehreek-e-Taliban Pakistan denied involvement, according to Dawn. Responsibility has not been independently established.</p><p>Whose funeral was attacked in Bara?
-Reports say mourners had gathered for funeral prayers in Qambar Khel. Details about those being buried differed between early reports, so Our News is not naming them until officials confirm the information.</p><p>In a separate incident, Dawn reported an attack on a condolence gathering in Orakzai district that killed one person and wounded eight. That attack was reported separately from the Khyber bombing and the two should not be combined into one toll.</p><figure class="inline-img"><img loading="lazy" decoding="async" width="800" height="450" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/City_center_Peshawar_city.jpg/500px-City_center_Peshawar_city.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail&amp;_=20180920162220" alt="Central Peshawar, Khyber Pakhtunkhwa"><figcaption>File photo: central Peshawar, where injured people were taken for treatment. This is not a photo of the attack. Mohammed Ahmed Arsalan Khan, CC BY-SA 4.0, via Wikimedia Commons</figcaption></figure><p>The bombing came a day after Pakistani strikes in Afghanistan&#x27;s Paktika province, where casualty figures also differed sharply between the Afghan Taliban, the United Nations and Pakistan&#x27;s government. No direct link between the Paktika strikes and the Khyber bombing had been established in the reports reviewed.</p><aside class="note-box" role="note" aria-label="Note on disputed figures"><h2>Note on disputed figures</h2><p>Reports put the death toll at 22-27. Dawn reported 22 killed and 50 injured, while Geo, The Express Tribune, Business Recorder and Al Jazeera reported at least 27 killed and 52-56 injured. That is why this article uses a range. Sources: <a href="https://www.dawn.com" target="_blank" rel="noopener">Dawn</a> and <a href="https://www.aljazeera.com/news/2026/12/24/bomb-kills-at-least-10-people-at-funeral-ceremony-in-northwestern-pakistan" target="_blank" rel="noopener">Al Jazeera</a>.</p></aside><p>Sources: Dawn, 25 December 2026; Geo News, updated 25 December 2026; Al Jazeera, 24 December 2026; Associated Press reporting, 24 December 2026.</p></article></noscript></body>
+<noscript><article><h1>Khyber Funeral Bombing Kills 22 to 27, TTP Denies Role</h1><p>A funeral gathering became the scene of one of the deadliest attacks in Pakistan&#x27;s northwest this year. A suicide bomber struck during funeral prayers in Qambar Khel, in the Bara area of Khyber district, on 24 December 2026, killing between 22 and 27 people and injuring dozens more, according to official and media reports.</p><p>The exact toll differs between sources. Dawn reported on 25 December that 22 people were killed and 50 injured, citing a rescue official, while Geo, The Express Tribune, Business Recorder and Al Jazeera reported at least 27 killed and between 52 and 56 injured. Our News is therefore reporting the range rather than a single settled figure.</p><figure class="inline-img"><img loading="lazy" decoding="async" width="800" height="450" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/KhyberPassPakistan.jpg/960px-KhyberPassPakistan.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail&amp;_=20051115213134" alt="The Khyber Pass climbing towards Afghanistan"><figcaption>File photo: the Khyber Pass towards Afghanistan, near the district where the attack took place. This is not a photo of the attack. James Mollison, CC BY-SA 2.5, via Wikimedia Commons</figcaption></figure><h2>How many people were killed in the Khyber funeral bombing?</h2><p>Reports put the death toll at 22 to 27. The lower figure came from Dawn&#x27;s 25 December report, while several other outlets reported at least 27 dead. The injured were reported at between 50 and 56.</p><h2>Who carried out the Pakistan funeral suicide attack?</h2><p>No group had claimed responsibility in the reports reviewed. Police blamed militants they described as khawarij, an allegation reported by local media, while the Tehreek-e-Taliban Pakistan denied involvement, according to Dawn. Responsibility has not been independently established.</p><h2>Whose funeral was attacked in Bara?</h2><p>Reports say mourners had gathered for funeral prayers in Qambar Khel. Details about those being buried differed between early reports, so Our News is not naming them until officials confirm the information.</p><p>In a separate incident, Dawn reported an attack on a condolence gathering in Orakzai district that killed one person and wounded eight. That attack was reported separately from the Khyber bombing and the two should not be combined into one toll.</p><figure class="inline-img"><img loading="lazy" decoding="async" width="800" height="450" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/City_center_Peshawar_city.jpg/500px-City_center_Peshawar_city.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail&amp;_=20180920162220" alt="Central Peshawar, Khyber Pakhtunkhwa"><figcaption>File photo: central Peshawar, where injured people were taken for treatment. This is not a photo of the attack. Mohammed Ahmed Arsalan Khan, CC BY-SA 4.0, via Wikimedia Commons</figcaption></figure><p>The bombing came a day after Pakistani strikes in Afghanistan&#x27;s Paktika province, where casualty figures also differed sharply between the Afghan Taliban, the United Nations and Pakistan&#x27;s government. No direct link between the Paktika strikes and the Khyber bombing had been established in the reports reviewed.</p><h2>Background &amp; context</h2><p>- <a href="https://ournews.pages.dev/news/pakistan-strikes-paktika-taliban-un-tolls-differ/">Pakistan strikes Paktika as Taliban and UN tolls differ</a></p><aside class="note-box" role="note" aria-label="Note on disputed figures"><h2>Note on disputed figures</h2><p>Reports put the death toll at 22-27. Dawn reported 22 killed and 50 injured, while Geo, The Express Tribune, Business Recorder and Al Jazeera reported at least 27 killed and 52-56 injured. That is why this article uses a range. Sources: <a href="https://www.dawn.com" target="_blank" rel="noopener">Dawn</a> and <a href="https://www.aljazeera.com/news/2026/12/24/bomb-kills-at-least-10-people-at-funeral-ceremony-in-northwestern-pakistan" target="_blank" rel="noopener">Al Jazeera</a>.</p></aside><p>Sources: Dawn, 25 December 2026; Geo News, updated 25 December 2026; <a href="https://www.aljazeera.com/news/2026/12/24/bomb-kills-at-least-10-people-at-funeral-ceremony-in-northwestern-pakistan" target="_blank" rel="noopener">Al Jazeera, 24 December 2026 ()</a></p></article></noscript></body>
 </html>

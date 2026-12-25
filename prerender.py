@@ -78,12 +78,24 @@ for a in arts:
         _img_count[0]+=1
         cap=f"<figcaption>{esc(m.group(3).strip())}</figcaption>" if (m.group(3) or "").strip() else ""
         return f'<figure class="inline-img"><img loading="lazy" decoding="async" width="800" height="450" src="{esc(m.group(2))}" alt="{esc(m.group(1).strip())}">{cap}</figure>'
+    def _md(s):
+        s=esc(s)
+        s=re.sub(r"\[([^\]]+)\]\((https?://[^\s)]+)\)",lambda m:'<a href="'+m.group(2).replace(chr(34),"%22")+'"'+(' target="_blank" rel="noopener"' if not m.group(2).startswith(BASE+"/") else "")+'>'+m.group(1)+'</a>',s)
+        s=re.sub(r"\*\*([^*]+)\*\*",r"<strong>\1</strong>",s)
+        return re.sub(r"\*([^*\n]+)\*",r"<em>\1</em>",s)
     def _para(p):
         n=_note(p)
         if n is not None: return n
         im=_inline_img(p)
         if im is not None: return im
-        return f"<h2>{esc(p.lstrip(chr(35)).strip())}</h2>" if p.strip().startswith("##") else f"<p>{esc(p)}</p>"
+        raw=p.strip()
+        lines=[x.strip() for x in raw.splitlines() if x.strip()]
+        if len(lines)>1 and all(x.startswith("- ") for x in lines):
+            return "<ul>"+"".join(f"<li>{_md(x[2:].strip())}</li>" for x in lines)+"</ul>"
+        hm=re.match(r"^#{1,6}\s+(.+)$",raw)
+        if hm: return f"<h2>{_md(hm.group(1).strip())}</h2>"
+        if len(raw)<140 and raw.endswith("?"): return f"<h2>{_md(raw)}</h2>"
+        return f"<p>{_md(' '.join(lines))}</p>"
     body_html="".join(_para(p) for p in (a.get("body") or "").split("\n\n") if p.strip())
     crumbs={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE+"/"},{"@type":"ListItem","position":2,"name":a["title"],"item":url}]}
     page=page.replace("</head>",f'<script type="application/ld+json">{json.dumps(schema)}</script><script type="application/ld+json">{json.dumps(crumbs)}</script></head>',1)

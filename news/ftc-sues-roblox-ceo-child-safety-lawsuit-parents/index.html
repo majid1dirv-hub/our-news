@@ -699,6 +699,8 @@ body{padding-bottom:88px}
 .article .prose p{font-size:1.12rem;line-height:1.82;margin-bottom:20px;text-wrap:pretty}
 .article .prose h2{font-size:1.38rem;line-height:1.3;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--red);text-wrap:balance}
 .article .prose a{color:var(--navy-3);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.article .prose ul{margin:0 0 20px;padding-left:22px;line-height:1.75;font-size:1.05rem}
+.article .prose li{margin:0 0 8px}
 .pullquote{font-family:"Source Serif 4",Georgia,serif;font-size:1.45rem;line-height:1.45;font-weight:700;color:var(--navy);border-top:3px solid var(--red);border-bottom:1px solid var(--line);padding:18px 4px;margin:30px 0;text-wrap:balance}
 .pullquote::before{content:"\201C";color:var(--red);font-size:1.6em;line-height:0;vertical-align:-.35em;margin-right:4px}
 @media(prefers-color-scheme:dark){.pullquote{color:#cfe1ff}.article .prose a{color:#9db9ec}}
@@ -800,7 +802,7 @@ box-shadow:0 16px 40px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.14);
 a:not(.active):hover .nav-icon .ic-f,button:not(.active):hover .nav-icon .ic-f{opacity:.35}
 .navbar .country-flag{width:18px;height:18px;flex-basis:18px;font-size:14.5px}
 </style>
-<meta property="article:published_time" content="2026-12-23T04:46:39Z" /><meta property="article:modified_time" content="2026-12-23T04:46:39Z" /><meta property="article:author" content="Our News Desk" /><meta name="twitter:image:alt" content="FTC Sues Roblox CEO Over Child Safety Claims" /><link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1548686304-89d188a80029?q=80&amp;w=1080" /><script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "FTC Sues Roblox and Its CEO Over Child Safety Claims Parents Trusted", "description": "A platform millions of parents were told was a safe playground is now facing a federal lawsuit over whether its safety promises matched reality.", "image": ["https://images.unsplash.com/photo-1548686304-89d188a80029?q=80&w=1080"], "datePublished": "2026-12-23T04:46:39Z", "dateModified": "2026-12-23T04:46:39Z", "author": {"@type": "Organization", "name": "Our News Desk"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Our News", "logo": {"@type": "ImageObject", "url": "https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png"}}, "mainEntityOfPage": "https://ournews.pages.dev/news/ftc-sues-roblox-ceo-child-safety-lawsuit-parents/", "url": "https://ournews.pages.dev/news/ftc-sues-roblox-ceo-child-safety-lawsuit-parents/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ournews.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "FTC Sues Roblox and Its CEO Over Child Safety Claims Parents Trusted", "item": "https://ournews.pages.dev/news/ftc-sues-roblox-ceo-child-safety-lawsuit-parents/"}]}</script></head>
+<meta property="article:published_time" content="2026-12-23T04:46:39Z" /><meta property="article:modified_time" content="2026-12-23T04:46:39Z" /><meta property="article:author" content="Our News Desk" /><meta name="twitter:image:alt" content="FTC Sues Roblox CEO Over Child Safety Claims" /><link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1548686304-89d188a80029?q=80&amp;w=1080" /><script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "FTC Sues Roblox and Its CEO Over Child Safety Claims Parents Trusted", "description": "US regulators sued Roblox and CEO David Baszucki on 21 December, alleging the platform's safety promises to parents were misleading. Roblox says the claims are flawed. The court will decide.", "image": ["https://images.unsplash.com/photo-1548686304-89d188a80029?q=80&w=1080"], "datePublished": "2026-12-23T04:46:39Z", "dateModified": "2026-12-23T04:46:39Z", "author": {"@type": "Organization", "name": "Our News Desk"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Our News", "logo": {"@type": "ImageObject", "url": "https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png"}}, "mainEntityOfPage": "https://ournews.pages.dev/news/ftc-sues-roblox-ceo-child-safety-lawsuit-parents/", "url": "https://ournews.pages.dev/news/ftc-sues-roblox-ceo-child-safety-lawsuit-parents/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ournews.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "FTC Sues Roblox and Its CEO Over Child Safety Claims Parents Trusted", "item": "https://ournews.pages.dev/news/ftc-sues-roblox-ceo-child-safety-lawsuit-parents/"}]}</script></head>
 <body>
 
 <header>
@@ -1245,7 +1247,13 @@ function parseSources(row, body){
   if(KNOWN_SOURCES[row.slug]) return KNOWN_SOURCES[row.slug];
   var line=""; (body||[]).forEach(function(x){ if(/^sources:/i.test(x.trim())) line=x.trim().replace(/^sources:\s*/i,""); });
   if(!line) return [];
-  return line.split(/;\s*/).map(function(n){ return {name:n.trim(), url:""}; }).filter(function(x){return x.name;});
+  return line.split(/;\s*/).map(function(n){
+    n=n.trim(); var m=n.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+    if(m) return {name:m[1].trim(), url:m[2]};
+    var u=n.match(/(https?:\/\/[^\s)]+)/);
+    if(u) return {name:n.replace(u[1],"").replace(/[\s\u2014\-:()]+$/,"").trim()||u[1], url:u[1]};
+    return {name:n, url:""};
+  }).filter(function(x){return x.name;});
 }
 function mapSbArticle(row, idx){
   var catRow = (row.category_id != null && SB_CAT_BY_ID[String(row.category_id)]) || row.categories || null;
@@ -1258,7 +1266,6 @@ function mapSbArticle(row, idx){
   else body = String(rawBody).split(/\n\s*\n/).map(function(s){ return s.trim(); }).filter(Boolean);
   var excerpt = row.excerpt || (body.length ? body[0].slice(0,220) : "");
   if(!body.length && excerpt) body = [excerpt];
-  body = body.map(function(x){ return x.replace(/^#{1,6}\s+/,"").trim(); }).filter(Boolean);
   var keypoints = sbStringList(row.key_points, /\n+/).flatMap(function(k){ return k.split(/\s*[•·]\s*|\s+[-–]\s+(?=[A-Z])/); }).map(function(k){return k.replace(/^#{1,6}\s+/,"").replace(/^[•·-]\s*/,"").trim();}).filter(Boolean);
   if(!keypoints.length && excerpt) keypoints = [excerpt];
   return {
@@ -2079,6 +2086,12 @@ function inlineImageHTML(img){
     ' alt="' + esc(img.alt) + '">' +
     (img.caption ? '<figcaption>' + esc(img.caption) + '</figcaption>' : '') + '</figure>';
 }
+function mdInline(t){
+  return esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,function(m,label,url){
+    var ext=url.indexOf("https://ournews.pages.dev/")!==0;
+    return '<a href="' + url.replace(/"/g,"%22") + '"' + (ext?' target="_blank" rel="noopener"':"") + '>' + label + '</a>';
+  }).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*\n]+)\*/g,"<em>$1</em>");
+}
 function proseHTML(a){
   var imgCount = 0, textCount = 0;
   return (a.body||[]).filter(function(p){ return !/^sources:/i.test(String(p).trim()) && !isNotePara(p); }).map(function(p){
@@ -2088,8 +2101,15 @@ function proseHTML(a){
       imgCount++;
       return inlineImageHTML(img);
     }
-    var t = String(p).replace(/^#{1,6}\s+/,"").trim();
-    var html = (t.length<140 && /\?$/.test(t)) ? '<h2>' + esc(t) + '</h2>' : '<p>' + t + '</p>';
+    var raw = String(p).trim();
+    var lines = raw.split(/\n+/).map(function(x){return x.trim();}).filter(Boolean);
+    if(lines.length>1 && lines.every(function(x){return /^- /.test(x);})){
+      return '<ul>' + lines.map(function(x){ return '<li>' + mdInline(x.replace(/^- +/,"")) + '</li>'; }).join("") + '</ul>';
+    }
+    var hm = raw.match(/^#{1,6}\s+(.+)$/);
+    if(hm) return '<h2>' + mdInline(hm[1].trim()) + '</h2>';
+    if(raw.length<140 && /\?$/.test(raw)) return '<h2>' + mdInline(raw) + '</h2>';
+    var html = '<p>' + mdInline(raw.replace(/\n+/g," ")) + '</p>';
     textCount++;
     if(textCount === 3 && a.keypoints && a.keypoints.length)
       html += '<aside class="pullquote">' + esc(String(a.keypoints[0]).replace(/^#{1,6}\s+/,"")) + '</aside>';
@@ -2178,7 +2198,7 @@ function viewArticle(id){
      '<div class="keypoints"><h2>Key points</h2><ul>' + a.keypoints.map(function(k){ return '<li>' + esc(String(k).replace(/^#{1,6}\s+/,"")) + '</li>'; }).join("") + '</ul></div>' +
     '<figure><img fetchpriority="high" loading="eager" decoding="async" width="800" height="500" src="' + sizedImg(a.img, 800) + '" srcset="' + srcsetImg(a.img) + '" sizes="(max-width:860px) 100vw, 800px" alt="' + esc(a.imgAlt) + '"><figcaption>' + esc(a.imgCaption) + ' (Our News)</figcaption></figure>' +
      '<div class="prose">' + proseHTML(a) + '</div>' + noteBoxHTML(a) +
-    backgroundHTML(a, rel) +
+    ((a.body||[]).some(function(p){return /^#{1,6}\s+Background\s*&\s*context/i.test(String(p).trim());}) ? "" : backgroundHTML(a, rel)) +
     '<div class="author-box">' + '<img src="' + LOGO_URL + '" alt="Our News" loading="lazy" decoding="async" style="object-fit:contain;background:#fff;padding:4px;box-sizing:border-box">' + '<div><div class="ab-name">' + esc(a.author) + '</div><div class="ab-role">' + esc(authorRole(a.author)) + ' · Our News Desk</div><p>Reporting for Our News — verified, sourced and updated as this story develops. Follow Our News for the latest ' + esc(catName(a.cat)) + ' coverage.</p><div class="ab-pub">Publisher: <strong>Our News</strong> — an independent newsroom publishing for readers in the USA, Canada and the UK. This story was produced under our <a href="/editorial/">Editorial Policy</a>; errors are handled openly under our <a href="/corrections/">Corrections Policy</a>. <a href="/about/">About Our News</a></div></div></div>' +
     faqHTML(a) +
     '<div class="sourcebox" id="sources"><h2 style="font-size:1rem;margin:0 0 8px">Sources &amp; attribution</h2>' +
@@ -2520,7 +2540,7 @@ function statusPill(a){
   if(a.statusPub==="scheduled") return '<span class="pill sched">Scheduled</span>';
   return '<span class="pill pub">Published</span>';
 }
-function plain(s){ return String(s).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&"); }
+function plain(s){ return String(s).replace(/<[^>]+>/g,"").replace(/\[([^\]]+)\]\(https?:\/\/[^\s)]+\)/g,"$1").replace(/^#{1,6}\s+/gm,"").replace(/&amp;/g,"&"); }
 function log(what){ historyLog.unshift({when:stampNow(), what: what}); }
 
 /* ================= Router ================= */
@@ -2814,10 +2834,5 @@ function render(keepScroll){
   else setTimeout(function(){ loadFromSupabase(); }, 60);
 })();
 </script>
-<noscript><article><h1>FTC Sues Roblox and Its CEO Over Child Safety Claims Parents Trusted</h1><p>For millions of families, Roblox was sold as a safe digital playground. On 21 December, US regulators alleged that promise was misleading — and sued both the company and its chief executive.</p><h2>What the FTC alleges
-The Federal Trade Commission, with Pennsylvania and Utah, filed suit in federal court in Utah against Roblox and co-founder and CEO David Baszucki. The complaint alleges the company promoted itself as safe for children while design choices put children and teens at risk, deceived parents about safety controls, and violated the Children&#x27;s Online Privacy Protection Rule and state laws. These are allegations; the court will decide the case.</h2><p>The FTC alleges text chat was not filtered in numerous places despite safety assurances, voice chat was not filtered, and personal information from children under 13 was collected or disclosed in some instances without required parental consent. It seeks a permanent injunction, civil penalties and other relief.</p><h2>How Roblox responded
-Roblox said it disagrees with what it called flawed claims, noting it has for years been certified by an FTC-approved children&#x27;s privacy programme and remains certified. In January 2026 it rolled out mandatory age verification for chat access; regulators allege those steps do not go far enough.</h2><h2>What should parents do now?
-Check chat and voice settings, review parental controls, confirm age information is accurate, and talk with children about never sharing personal details or moving conversations off the platform. Settings differ by account, so review them inside the account rather than relying on general assurances.</h2><h2>Is Roblox banned for children?
-No. The lawsuit does not ban the platform; it asks the court to stop alleged violations and impose penalties.</h2><h2>Has Roblox been found guilty?
-No. A complaint is an allegation, and the FTC itself notes the case will be decided by the court.</h2><p>Sources: Federal Trade Commission press release, 22 December 2026; TechCrunch, 22 December 2026; Channel News Asia, 22 December 2026.</p></article></noscript></body>
+<noscript><article><h1>FTC Sues Roblox and Its CEO Over Child Safety Claims Parents Trusted</h1><p>For millions of families, Roblox was sold as a safe digital playground. On 21 December, US regulators alleged that promise was misleading — and sued both the company and its chief executive.</p><h2>What the FTC alleges</h2><p>The Federal Trade Commission, with Pennsylvania and Utah, filed suit in federal court in Utah against Roblox and co-founder and CEO David Baszucki. The complaint alleges the company promoted itself as safe for children while design choices put children and teens at risk, deceived parents about safety controls, and violated the Children&#x27;s Online Privacy Protection Rule and state laws. These are allegations; the court will decide the case.</p><p>The FTC alleges text chat was not filtered in numerous places despite safety assurances, voice chat was not filtered, and personal information from children under 13 was collected or disclosed in some instances without required parental consent. It seeks a permanent injunction, civil penalties and other relief.</p><h2>How Roblox responded</h2><p>Roblox said it disagrees with what it called flawed claims, noting it has for years been certified by an FTC-approved children&#x27;s privacy programme and remains certified. In January 2026 it rolled out mandatory age verification for chat access; regulators allege those steps do not go far enough. That January date is as reported in the sources cited below; the reporting cited does not explain the timeline further, and readers should treat the certification and age-verification points as the company&#x27;s stated position, not findings.</p><h2>What should parents do now?</h2><p>Check chat and voice settings, review parental controls, confirm age information is accurate, and talk with children about never sharing personal details or moving conversations off the platform. Settings differ by account, so review them inside the account rather than relying on general assurances.</p><h2>Is Roblox banned for children?</h2><p>No. The lawsuit does not ban the platform; it asks the court to stop alleged violations and impose penalties.</p><h2>Has Roblox been found guilty?</h2><p>No. A complaint is an allegation, and the FTC itself notes the case will be decided by the court.</p><h2>Background &amp; context</h2><ul><li><a href="https://ournews.pages.dev/news/uk-under-16-social-media-ban-apps/">Britain to ban under-16s from social media — which apps are hit?</a></li><li><a href="https://ournews.pages.dev/news/meta-15-million-teen-accounts-removed-australia-ban/">Meta says 1.5 million teen accounts removed under Australia ban</a></li><li><a href="https://ournews.pages.dev/news/google-1-billion-ftc-settlement-schools-turn-off-ai-search/">Google FTC settlement: schools and parents and AI in Search</a></li></ul><p>Sources: Federal Trade Commission press release, 22 December 2026; TechCrunch, 22 December 2026; Channel News Asia, 22 December 2026</p></article></noscript></body>
 </html>

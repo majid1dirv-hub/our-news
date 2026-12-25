@@ -699,6 +699,8 @@ body{padding-bottom:88px}
 .article .prose p{font-size:1.12rem;line-height:1.82;margin-bottom:20px;text-wrap:pretty}
 .article .prose h2{font-size:1.38rem;line-height:1.3;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--red);text-wrap:balance}
 .article .prose a{color:var(--navy-3);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.article .prose ul{margin:0 0 20px;padding-left:22px;line-height:1.75;font-size:1.05rem}
+.article .prose li{margin:0 0 8px}
 .pullquote{font-family:"Source Serif 4",Georgia,serif;font-size:1.45rem;line-height:1.45;font-weight:700;color:var(--navy);border-top:3px solid var(--red);border-bottom:1px solid var(--line);padding:18px 4px;margin:30px 0;text-wrap:balance}
 .pullquote::before{content:"\201C";color:var(--red);font-size:1.6em;line-height:0;vertical-align:-.35em;margin-right:4px}
 @media(prefers-color-scheme:dark){.pullquote{color:#cfe1ff}.article .prose a{color:#9db9ec}}
@@ -800,7 +802,7 @@ box-shadow:0 16px 40px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.14);
 a:not(.active):hover .nav-icon .ic-f,button:not(.active):hover .nav-icon .ic-f{opacity:.35}
 .navbar .country-flag{width:18px;height:18px;flex-basis:18px;font-size:14.5px}
 </style>
-<meta property="article:published_time" content="2026-12-17T04:46:44Z" /><meta property="article:modified_time" content="2026-12-17T04:46:44Z" /><meta property="article:author" content="Our News Desk" /><meta name="twitter:image:alt" content="Ukraine: 1,002 Prisoners Home Each, 700 More Due" /><link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1648455753098-8c448d1a45c0?q=80&amp;w=1080" /><script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Ukraine War Update: 1,002 Prisoners Home on Each Side After Two-Day Exchange, 700 More Planned", "description": "Ukraine war update: Zelensky says the three holiday ceasefires on 24-26 December, 31 December-2 January and 6-8 January could become a lasting truce, with Abu Dhabi talks proposed after the New Year.", "image": ["https://images.unsplash.com/photo-1648455753098-8c448d1a45c0?q=80&w=1080"], "datePublished": "2026-12-17T04:46:44Z", "dateModified": "2026-12-17T04:46:44Z", "author": {"@type": "Organization", "name": "Our News Desk"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Our News", "logo": {"@type": "ImageObject", "url": "https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png"}}, "mainEntityOfPage": "https://ournews.pages.dev/news/ukraine-war-update-prisoner-exchange-1002-each-next-700/", "url": "https://ournews.pages.dev/news/ukraine-war-update-prisoner-exchange-1002-each-next-700/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ournews.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Ukraine War Update: 1,002 Prisoners Home on Each Side After Two-Day Exchange, 700 More Planned", "item": "https://ournews.pages.dev/news/ukraine-war-update-prisoner-exchange-1002-each-next-700/"}]}</script></head>
+<meta property="article:published_time" content="2026-12-17T04:46:44Z" /><meta property="article:modified_time" content="2026-12-17T04:46:44Z" /><meta property="article:author" content="Our News Desk" /><meta name="twitter:image:alt" content="Ukraine: 1,002 Prisoners Home Each, 700 More Due" /><link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1648455753098-8c448d1a45c0?q=80&amp;w=1080" /><script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Ukraine War Update: 1,002 Prisoners Home on Each Side After Two-Day Exchange, 700 More Planned", "description": "Ukraine and Russia returned 1,002 prisoners on each side over two days, with about 700 more each planned. Zelensky says the three holiday ceasefires could become a lasting truce, with Abu Dhabi talks proposed after the New Year.", "image": ["https://images.unsplash.com/photo-1648455753098-8c448d1a45c0?q=80&w=1080"], "datePublished": "2026-12-17T04:46:44Z", "dateModified": "2026-12-17T04:46:44Z", "author": {"@type": "Organization", "name": "Our News Desk"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Our News", "logo": {"@type": "ImageObject", "url": "https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png"}}, "mainEntityOfPage": "https://ournews.pages.dev/news/ukraine-war-update-prisoner-exchange-1002-each-next-700/", "url": "https://ournews.pages.dev/news/ukraine-war-update-prisoner-exchange-1002-each-next-700/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ournews.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Ukraine War Update: 1,002 Prisoners Home on Each Side After Two-Day Exchange, 700 More Planned", "item": "https://ournews.pages.dev/news/ukraine-war-update-prisoner-exchange-1002-each-next-700/"}]}</script></head>
 <body>
 
 <header>
@@ -1245,7 +1247,13 @@ function parseSources(row, body){
   if(KNOWN_SOURCES[row.slug]) return KNOWN_SOURCES[row.slug];
   var line=""; (body||[]).forEach(function(x){ if(/^sources:/i.test(x.trim())) line=x.trim().replace(/^sources:\s*/i,""); });
   if(!line) return [];
-  return line.split(/;\s*/).map(function(n){ return {name:n.trim(), url:""}; }).filter(function(x){return x.name;});
+  return line.split(/;\s*/).map(function(n){
+    n=n.trim(); var m=n.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+    if(m) return {name:m[1].trim(), url:m[2]};
+    var u=n.match(/(https?:\/\/[^\s)]+)/);
+    if(u) return {name:n.replace(u[1],"").replace(/[\s\u2014\-:()]+$/,"").trim()||u[1], url:u[1]};
+    return {name:n, url:""};
+  }).filter(function(x){return x.name;});
 }
 function mapSbArticle(row, idx){
   var catRow = (row.category_id != null && SB_CAT_BY_ID[String(row.category_id)]) || row.categories || null;
@@ -1258,7 +1266,6 @@ function mapSbArticle(row, idx){
   else body = String(rawBody).split(/\n\s*\n/).map(function(s){ return s.trim(); }).filter(Boolean);
   var excerpt = row.excerpt || (body.length ? body[0].slice(0,220) : "");
   if(!body.length && excerpt) body = [excerpt];
-  body = body.map(function(x){ return x.replace(/^#{1,6}\s+/,"").trim(); }).filter(Boolean);
   var keypoints = sbStringList(row.key_points, /\n+/).flatMap(function(k){ return k.split(/\s*[•·]\s*|\s+[-–]\s+(?=[A-Z])/); }).map(function(k){return k.replace(/^#{1,6}\s+/,"").replace(/^[•·-]\s*/,"").trim();}).filter(Boolean);
   if(!keypoints.length && excerpt) keypoints = [excerpt];
   return {
@@ -2079,6 +2086,12 @@ function inlineImageHTML(img){
     ' alt="' + esc(img.alt) + '">' +
     (img.caption ? '<figcaption>' + esc(img.caption) + '</figcaption>' : '') + '</figure>';
 }
+function mdInline(t){
+  return esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,function(m,label,url){
+    var ext=url.indexOf("https://ournews.pages.dev/")!==0;
+    return '<a href="' + url.replace(/"/g,"%22") + '"' + (ext?' target="_blank" rel="noopener"':"") + '>' + label + '</a>';
+  }).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*\n]+)\*/g,"<em>$1</em>");
+}
 function proseHTML(a){
   var imgCount = 0, textCount = 0;
   return (a.body||[]).filter(function(p){ return !/^sources:/i.test(String(p).trim()) && !isNotePara(p); }).map(function(p){
@@ -2088,8 +2101,15 @@ function proseHTML(a){
       imgCount++;
       return inlineImageHTML(img);
     }
-    var t = String(p).replace(/^#{1,6}\s+/,"").trim();
-    var html = (t.length<140 && /\?$/.test(t)) ? '<h2>' + esc(t) + '</h2>' : '<p>' + t + '</p>';
+    var raw = String(p).trim();
+    var lines = raw.split(/\n+/).map(function(x){return x.trim();}).filter(Boolean);
+    if(lines.length>1 && lines.every(function(x){return /^- /.test(x);})){
+      return '<ul>' + lines.map(function(x){ return '<li>' + mdInline(x.replace(/^- +/,"")) + '</li>'; }).join("") + '</ul>';
+    }
+    var hm = raw.match(/^#{1,6}\s+(.+)$/);
+    if(hm) return '<h2>' + mdInline(hm[1].trim()) + '</h2>';
+    if(raw.length<140 && /\?$/.test(raw)) return '<h2>' + mdInline(raw) + '</h2>';
+    var html = '<p>' + mdInline(raw.replace(/\n+/g," ")) + '</p>';
     textCount++;
     if(textCount === 3 && a.keypoints && a.keypoints.length)
       html += '<aside class="pullquote">' + esc(String(a.keypoints[0]).replace(/^#{1,6}\s+/,"")) + '</aside>';
@@ -2178,7 +2198,7 @@ function viewArticle(id){
      '<div class="keypoints"><h2>Key points</h2><ul>' + a.keypoints.map(function(k){ return '<li>' + esc(String(k).replace(/^#{1,6}\s+/,"")) + '</li>'; }).join("") + '</ul></div>' +
     '<figure><img fetchpriority="high" loading="eager" decoding="async" width="800" height="500" src="' + sizedImg(a.img, 800) + '" srcset="' + srcsetImg(a.img) + '" sizes="(max-width:860px) 100vw, 800px" alt="' + esc(a.imgAlt) + '"><figcaption>' + esc(a.imgCaption) + ' (Our News)</figcaption></figure>' +
      '<div class="prose">' + proseHTML(a) + '</div>' + noteBoxHTML(a) +
-    backgroundHTML(a, rel) +
+    ((a.body||[]).some(function(p){return /^#{1,6}\s+Background\s*&\s*context/i.test(String(p).trim());}) ? "" : backgroundHTML(a, rel)) +
     '<div class="author-box">' + '<img src="' + LOGO_URL + '" alt="Our News" loading="lazy" decoding="async" style="object-fit:contain;background:#fff;padding:4px;box-sizing:border-box">' + '<div><div class="ab-name">' + esc(a.author) + '</div><div class="ab-role">' + esc(authorRole(a.author)) + ' · Our News Desk</div><p>Reporting for Our News — verified, sourced and updated as this story develops. Follow Our News for the latest ' + esc(catName(a.cat)) + ' coverage.</p><div class="ab-pub">Publisher: <strong>Our News</strong> — an independent newsroom publishing for readers in the USA, Canada and the UK. This story was produced under our <a href="/editorial/">Editorial Policy</a>; errors are handled openly under our <a href="/corrections/">Corrections Policy</a>. <a href="/about/">About Our News</a></div></div></div>' +
     faqHTML(a) +
     '<div class="sourcebox" id="sources"><h2 style="font-size:1rem;margin:0 0 8px">Sources &amp; attribution</h2>' +
@@ -2520,7 +2540,7 @@ function statusPill(a){
   if(a.statusPub==="scheduled") return '<span class="pill sched">Scheduled</span>';
   return '<span class="pill pub">Published</span>';
 }
-function plain(s){ return String(s).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&"); }
+function plain(s){ return String(s).replace(/<[^>]+>/g,"").replace(/\[([^\]]+)\]\(https?:\/\/[^\s)]+\)/g,"$1").replace(/^#{1,6}\s+/gm,"").replace(/&amp;/g,"&"); }
 function log(what){ historyLog.unshift({when:stampNow(), what: what}); }
 
 /* ================= Router ================= */
@@ -2814,11 +2834,5 @@ function render(keepScroll){
   else setTimeout(function(){ loadFromSupabase(); }, 60);
 })();
 </script>
-<noscript><article><h1>Ukraine War Update: 1,002 Prisoners Home on Each Side After Two-Day Exchange, 700 More Planned</h1><p>UPDATE 19 December 2026: President Volodymyr Zelensky said on Friday 18 December that the three holiday ceasefires are three opportunities to enter a ceasefire and stay in it, if Russia wants that too. The pauses run 24-26 December, 31 December-2 January and 6-8 January, each from 00:01 Moscow time (21:01 GMT the previous evening) for 48 hours, and Zelensky said they should cover all of Ukraine including the Black Sea. He said he had discussed extending the ceasefire beyond 8 January with President Donald Trump, and that Ukraine has proposed a new round of talks in Abu Dhabi after the New Year holidays, which the United States would need to discuss with Russia; no date is set. Kyiv expects another prisoner exchange during the ceasefires, after 1,002 people were returned to each side on 15-16 December. Sources: Anadolu Agency and AFP reporting, 18 December 2026.</p><p>Ukraine and Russia exchanged 502 prisoners of war each on Wednesday 16 December, completing the second stage of the largest prisoner exchange of the war. President Volodymyr Zelensky said 502 Ukrainians returned home, and Russia&#x27;s ambassador to Belarus, Boris Gryzlov, confirmed the same figure for both sides. The handover took place at the Novaya Guta crossing on the Belarusian-Ukrainian border.</p><h2>The numbers, stage by stage
-On Tuesday 15 December, 500 prisoners were exchanged from each side. On Wednesday 16 December, a further 502 each followed. That makes 1,002 people returned to each side over two days, or 2,004 people in total. A further exchange of about 700 from each side is planned before the end of the year, according to Gryzlov and to David Arakhamia, parliamentary leader of Ukraine&#x27;s ruling Servant of the People party, who said preliminary agreement had been reached on another large-scale exchange of approximately 700 people.</h2><h2>Is it 1,002 each or 1,002 in total?
-It is 1,002 on each side. Some headlines have rounded the figure to 1,000 or described 2,000 people exchanged, which has caused confusion. The confirmed arithmetic is 500 plus 502 equals 1,002 per side, and 2,004 people in all.</h2><h2>Has the full 3,404 exchange happened?
-No. The 3,404 figure, 1,702 from each country, is the full plan announced by US President Donald Trump on 11 December after his call with Russian President Vladimir Putin. With 1,002 each already returned and about 700 each still planned, the exchange is on course to reach that total, but it is not complete until the final phase happens.</h2><h2>How the deal was reached
-The exchange was negotiated during US-mediated talks involving Russia, Ukraine and US envoys in Abu Dhabi in November, described as the only tangible outcome of that summit so far. US envoys Steve Witkoff and Jared Kushner were reported to be in Belarus during this week&#x27;s handovers.</h2><h2>When will the next 700 prisoners be exchanged?
-Officials say before the end of the year, or before the holidays, but no exact date had been confirmed when this article was published. The figure is described as approximately 700 from each side.</h2><h2>What about a Christmas ceasefire?
-Holiday ceasefire proposals have been discussed alongside the exchange, but the</h2><p>Sources: CNN, Deutsche Welle reporting via ABP Live, Hromadske and Anadolu Agency, 16 December 2026, citing President Zelensky, Russia&#x27;s Defence Ministry and Ambassador Gryzlov.</p></article></noscript></body>
+<noscript><article><h1>Ukraine War Update: 1,002 Prisoners Home on Each Side After Two-Day Exchange, 700 More Planned</h1><p>Ukraine and Russia exchanged 502 prisoners of war each on Wednesday, 16 December 2026, completing the second stage of the largest prisoner exchange of the war. President Volodymyr Zelensky said 502 Ukrainians returned home, and Russia&#x27;s ambassador to Belarus, Boris Gryzlov, confirmed the same figure for both sides. The handover took place at the Novaya Guta crossing on the Belarusian-Ukrainian border.</p><h2>The numbers, stage by stage</h2><p>On Tuesday, 15 December, 500 prisoners were exchanged from each side. On Wednesday, 16 December, a further 502 each followed. That makes 1,002 people returned to each side over two days, or 2,004 people in total. A further exchange of about 700 from each side is planned before the end of the year, according to Gryzlov and to David Arakhamia, parliamentary leader of Ukraine&#x27;s ruling Servant of the People party, who said preliminary agreement had been reached on another large-scale exchange of approximately 700 people.</p><h2>Is it 1,002 each or 1,002 in total?</h2><p>It is 1,002 on each side. Some headlines have rounded the figure to 1,000 or described 2,000 people exchanged, which has caused confusion. The confirmed arithmetic is 500 plus 502 equals 1,002 per side, and 2,004 people in all.</p><h2>Has the full 3,404 exchange happened?</h2><p>No. The 3,404 figure, 1,702 from each country, is the full plan announced by US President Donald Trump on 11 December after his call with Russian President Vladimir Putin. With 1,002 each already returned and about 700 each still planned, the exchange is on course to reach that total, but it is not complete until the final phase happens.</p><h2>How the deal was reached</h2><p>The exchange was negotiated during US-mediated talks involving Russia, Ukraine and US envoys in Abu Dhabi in November. US envoys Steve Witkoff and Jared Kushner were reported to be in Belarus during the handovers.</p><h2>When will the next 700 prisoners be exchanged?</h2><p>Officials said before the end of the year, or before the holidays, but no exact date had been confirmed as of 19 December 2026. The figure is described as approximately 700 from each side. Kyiv also expected another prisoner exchange during the holiday ceasefires.</p><h2>What about a Christmas ceasefire?</h2><p>Three holiday ceasefires are planned: 24-26 December, 31 December-2 January and 6-8 January, each from 00:01 Moscow time (21:01 GMT the previous evening) for 48 hours. On Friday, 18 December, Zelensky said the three pauses are three opportunities to enter a ceasefire and stay in it, if Russia wants that too, and that they should cover all of Ukraine including the Black Sea — Kyiv&#x27;s position, which Moscow has disputed. He said he had discussed extending the ceasefire beyond 8 January with President Trump, and that Ukraine has proposed a new round of talks in Abu Dhabi after the New Year holidays, which the United States would need to discuss with Russia; no date is set.</p><h2>Background &amp; context</h2><ul><li><a href="https://ournews.pages.dev/news/ukraine-russia-prisoner-swap-3404-holiday-ceasefires-explained/">Ukraine-Russia Prisoner Swap of 3,404 and Three Holiday Ceasefires, Explained</a></li><li><a href="https://ournews.pages.dev/news/ukraine-war-update-prisoner-swap-500-each-kyiv-strike-seven-killed/">Ukraine War Update: 500 Prisoners Swapped Each Side as Kyiv Strike Kills Seven</a></li><li><a href="https://ournews.pages.dev/news/ukraine-christmas-ceasefire-strikes-kill-20/">Ukraine Christmas Ceasefire Begins After Strikes Kill 20</a></li></ul><p>Sources: CNN, Deutsche Welle via ABP Live, Hromadske and Anadolu Agency, 16 December 2026, citing President Zelensky, Russia&#x27;s Defence Ministry and Ambassador Gryzlov; Anadolu Agency and AFP reporting, 18 December 2026; <a href="https://english.nv.ua/nation/ukraine-russia-pow-exchange-to-continue-with-new-stages-planned-this-year-50669654.html" target="_blank" rel="noopener">english.nv.ua</a>; <a href="https://www.kyivpost.com/post/93579" target="_blank" rel="noopener">kyivpost.com</a></p></article></noscript></body>
 </html>

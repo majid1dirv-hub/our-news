@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#0a2a5e" />
 <title>Carney at G20 With Deals, US Talks Unfinished | Our News</title>
-<meta name="description" id="metaDesc" content="Canada concluded deals with India and China and could become an EU first partner, but its US negotiation is unfinished. Trade led his G20 agenda." />
+<meta name="description" id="metaDesc" content="Mark Carney arrived at the G20 in Miami with India and China trade deals concluded and EU associate membership possible, but US talks unfinished." />
 <meta name="robots" id="robotsMeta" content="index, follow, max-image-preview:large" />
 <meta name="author" content="Our News" />
 <meta name="monetag" content="eadb71a5d1741a7780c9880af51bdb66" />
@@ -24,11 +24,11 @@
 <meta property="og:url" id="ogUrl" content="https://ournews.pages.dev/news/mark-carney-g20-miami-trump-trade-deals-canada/" />
 <meta property="og:site_name" content="Our News" />
 <meta property="og:title" id="ogTitle" content="Carney at G20 With Deals, US Talks Unfinished" />
-<meta property="og:description" id="ogDesc" content="Canada concluded deals with India and China and could become an EU first partner, but its US negotiation is unfinished. Trade led his G20 agenda." />
+<meta property="og:description" id="ogDesc" content="Mark Carney arrived at the G20 in Miami with India and China trade deals concluded and EU associate membership possible, but US talks unfinished." />
 <meta property="og:image" id="ogImage" content="https://images.unsplash.com/photo-1610141353646-14306dc6a9ab?q=80&amp;w=1080" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" id="twTitle" content="Carney at G20 With Deals, US Talks Unfinished" />
-<meta name="twitter:description" id="twDesc" content="Canada concluded deals with India and China and could become an EU first partner, but its US negotiation is unfinished. Trade led his G20 agenda." />
+<meta name="twitter:description" id="twDesc" content="Mark Carney arrived at the G20 in Miami with India and China trade deals concluded and EU associate membership possible, but US talks unfinished." />
 <meta name="twitter:image" id="twImage" content="https://images.unsplash.com/photo-1610141353646-14306dc6a9ab?q=80&amp;w=1080" />
 <meta property="og:image:alt" id="ogImageAlt" content="Carney at G20 With Deals, US Talks Unfinished" />
 <meta property="article:publisher" content="Our News" />
@@ -699,6 +699,8 @@ body{padding-bottom:88px}
 .article .prose p{font-size:1.12rem;line-height:1.82;margin-bottom:20px;text-wrap:pretty}
 .article .prose h2{font-size:1.38rem;line-height:1.3;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--red);text-wrap:balance}
 .article .prose a{color:var(--navy-3);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.article .prose ul{margin:0 0 20px;padding-left:22px;line-height:1.75;font-size:1.05rem}
+.article .prose li{margin:0 0 8px}
 .pullquote{font-family:"Source Serif 4",Georgia,serif;font-size:1.45rem;line-height:1.45;font-weight:700;color:var(--navy);border-top:3px solid var(--red);border-bottom:1px solid var(--line);padding:18px 4px;margin:30px 0;text-wrap:balance}
 .pullquote::before{content:"\201C";color:var(--red);font-size:1.6em;line-height:0;vertical-align:-.35em;margin-right:4px}
 @media(prefers-color-scheme:dark){.pullquote{color:#cfe1ff}.article .prose a{color:#9db9ec}}
@@ -1245,7 +1247,13 @@ function parseSources(row, body){
   if(KNOWN_SOURCES[row.slug]) return KNOWN_SOURCES[row.slug];
   var line=""; (body||[]).forEach(function(x){ if(/^sources:/i.test(x.trim())) line=x.trim().replace(/^sources:\s*/i,""); });
   if(!line) return [];
-  return line.split(/;\s*/).map(function(n){ return {name:n.trim(), url:""}; }).filter(function(x){return x.name;});
+  return line.split(/;\s*/).map(function(n){
+    n=n.trim(); var m=n.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+    if(m) return {name:m[1].trim(), url:m[2]};
+    var u=n.match(/(https?:\/\/[^\s)]+)/);
+    if(u) return {name:n.replace(u[1],"").replace(/[\s\u2014\-:()]+$/,"").trim()||u[1], url:u[1]};
+    return {name:n, url:""};
+  }).filter(function(x){return x.name;});
 }
 function mapSbArticle(row, idx){
   var catRow = (row.category_id != null && SB_CAT_BY_ID[String(row.category_id)]) || row.categories || null;
@@ -1258,7 +1266,6 @@ function mapSbArticle(row, idx){
   else body = String(rawBody).split(/\n\s*\n/).map(function(s){ return s.trim(); }).filter(Boolean);
   var excerpt = row.excerpt || (body.length ? body[0].slice(0,220) : "");
   if(!body.length && excerpt) body = [excerpt];
-  body = body.map(function(x){ return x.replace(/^#{1,6}\s+/,"").trim(); }).filter(Boolean);
   var keypoints = sbStringList(row.key_points, /\n+/).flatMap(function(k){ return k.split(/\s*[•·]\s*|\s+[-–]\s+(?=[A-Z])/); }).map(function(k){return k.replace(/^#{1,6}\s+/,"").replace(/^[•·-]\s*/,"").trim();}).filter(Boolean);
   if(!keypoints.length && excerpt) keypoints = [excerpt];
   return {
@@ -2079,6 +2086,12 @@ function inlineImageHTML(img){
     ' alt="' + esc(img.alt) + '">' +
     (img.caption ? '<figcaption>' + esc(img.caption) + '</figcaption>' : '') + '</figure>';
 }
+function mdInline(t){
+  return esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,function(m,label,url){
+    var ext=url.indexOf("https://ournews.pages.dev/")!==0;
+    return '<a href="' + url.replace(/"/g,"%22") + '"' + (ext?' target="_blank" rel="noopener"':"") + '>' + label + '</a>';
+  }).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*\n]+)\*/g,"<em>$1</em>");
+}
 function proseHTML(a){
   var imgCount = 0, textCount = 0;
   return (a.body||[]).filter(function(p){ return !/^sources:/i.test(String(p).trim()) && !isNotePara(p); }).map(function(p){
@@ -2088,8 +2101,15 @@ function proseHTML(a){
       imgCount++;
       return inlineImageHTML(img);
     }
-    var t = String(p).replace(/^#{1,6}\s+/,"").trim();
-    var html = (t.length<140 && /\?$/.test(t)) ? '<h2>' + esc(t) + '</h2>' : '<p>' + t + '</p>';
+    var raw = String(p).trim();
+    var lines = raw.split(/\n+/).map(function(x){return x.trim();}).filter(Boolean);
+    if(lines.length>1 && lines.every(function(x){return /^- /.test(x);})){
+      return '<ul>' + lines.map(function(x){ return '<li>' + mdInline(x.replace(/^- +/,"")) + '</li>'; }).join("") + '</ul>';
+    }
+    var hm = raw.match(/^#{1,6}\s+(.+)$/);
+    if(hm) return '<h2>' + mdInline(hm[1].trim()) + '</h2>';
+    if(raw.length<140 && /\?$/.test(raw)) return '<h2>' + mdInline(raw) + '</h2>';
+    var html = '<p>' + mdInline(raw.replace(/\n+/g," ")) + '</p>';
     textCount++;
     if(textCount === 3 && a.keypoints && a.keypoints.length)
       html += '<aside class="pullquote">' + esc(String(a.keypoints[0]).replace(/^#{1,6}\s+/,"")) + '</aside>';
@@ -2178,7 +2198,7 @@ function viewArticle(id){
      '<div class="keypoints"><h2>Key points</h2><ul>' + a.keypoints.map(function(k){ return '<li>' + esc(String(k).replace(/^#{1,6}\s+/,"")) + '</li>'; }).join("") + '</ul></div>' +
     '<figure><img fetchpriority="high" loading="eager" decoding="async" width="800" height="500" src="' + sizedImg(a.img, 800) + '" srcset="' + srcsetImg(a.img) + '" sizes="(max-width:860px) 100vw, 800px" alt="' + esc(a.imgAlt) + '"><figcaption>' + esc(a.imgCaption) + ' (Our News)</figcaption></figure>' +
      '<div class="prose">' + proseHTML(a) + '</div>' + noteBoxHTML(a) +
-    backgroundHTML(a, rel) +
+    ((a.body||[]).some(function(p){return /^#{1,6}\s+Background\s*&\s*context/i.test(String(p).trim());}) ? "" : backgroundHTML(a, rel)) +
     '<div class="author-box">' + '<img src="' + LOGO_URL + '" alt="Our News" loading="lazy" decoding="async" style="object-fit:contain;background:#fff;padding:4px;box-sizing:border-box">' + '<div><div class="ab-name">' + esc(a.author) + '</div><div class="ab-role">' + esc(authorRole(a.author)) + ' · Our News Desk</div><p>Reporting for Our News — verified, sourced and updated as this story develops. Follow Our News for the latest ' + esc(catName(a.cat)) + ' coverage.</p><div class="ab-pub">Publisher: <strong>Our News</strong> — an independent newsroom publishing for readers in the USA, Canada and the UK. This story was produced under our <a href="/editorial/">Editorial Policy</a>; errors are handled openly under our <a href="/corrections/">Corrections Policy</a>. <a href="/about/">About Our News</a></div></div></div>' +
     faqHTML(a) +
     '<div class="sourcebox" id="sources"><h2 style="font-size:1rem;margin:0 0 8px">Sources &amp; attribution</h2>' +
@@ -2520,7 +2540,7 @@ function statusPill(a){
   if(a.statusPub==="scheduled") return '<span class="pill sched">Scheduled</span>';
   return '<span class="pill pub">Published</span>';
 }
-function plain(s){ return String(s).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&"); }
+function plain(s){ return String(s).replace(/<[^>]+>/g,"").replace(/\[([^\]]+)\]\(https?:\/\/[^\s)]+\)/g,"$1").replace(/^#{1,6}\s+/gm,"").replace(/&amp;/g,"&"); }
 function log(what){ historyLog.unshift({when:stampNow(), what: what}); }
 
 /* ================= Router ================= */
@@ -2814,5 +2834,5 @@ function render(keepScroll){
   else setTimeout(function(){ loadFromSupabase(); }, 60);
 })();
 </script>
-<noscript><article><h1>Mark Carney Arrives at G20 Miami With Trade Deals in Hand — and a US Negotiation Unfinished</h1><p>Canadian Prime Minister Mark Carney arrived in Florida for the G20 leaders&#x27; summit on 14–15 December with something few leaders at Trump National Doral can claim: a run of concluded trade deals. Whether that stronger hand changes the one negotiation that matters most — with the United States — is the question hanging over his two days in Miami.</p><h2>A stronger hand</h2><p>Canada has struck trade deals with India, China and others in recent months. On 12 December, Canada and India concluded free trade negotiations on an agreement Carney said would reduce or eliminate tariffs on more than 95% of trade. Ottawa says Canada is on track for preferential access to markets covering about 3.5 billion consumers, and Canada could become the European Union&#x27;s first associate member. That EU status is a possibility under discussion, not an agreed outcome.</p><p>Carney&#x27;s stated aim is to double Canadian exports outside the United States by 2035. The starting point shows the scale of the task: the United States still bought about 70% of Canada&#x27;s goods exports in September.</p><h2>The unfinished negotiation</h2><p>Canada and the United States are still trying to negotiate a new trade agreement to stop a further rise in tit-for-tat tariffs. Canada&#x27;s minister for US trade, Dominic LeBlanc, and chief negotiator Janice Charette are continuing talks in Florida during the summit, Canadian officials said. Carney and Trump are expected to see each other at the summit, but a formal one-on-one meeting has not been confirmed.</p><p>Expectations are deliberately low. Secretary of State Marco Rubio said he did not expect a trade deal between Canada and the United States to emerge during the summit and hoped for one early next year. Carney said on Thursday the talks were pretty much the status quo.</p><h2>More than trade</h2><p>Carney also came to Miami to push international cooperation on AI security and regulation, meeting Anthropic chief executive Dario Amodei and OpenAI chief executive Sam Altman privately on Sunday. His arrival came on the day former prime minister Paul Martin died, 13 December, one of the G20&#x27;s founders — a reminder that the forum Carney is using was partly a Canadian creation.</p><h2>Will Carney meet Trump at the G20?</h2><p>They are expected to see each other at the summit, Canadian officials said, but a formal bilateral meeting has not been confirmed. Trade talks continue at ministerial level in Florida.</p><h2>Is Canada joining the European Union?</h2><p>No. Canada could become the EU&#x27;s first associate member, according to reporting from Ottawa, but that is a possibility, not an agreement, and it is not EU membership.</p><h2>What would count as success in Miami?</h2><p>On the evidence available, not a signed US deal — both sides have played that down. Progress in the LeBlanc–Charette talks and keeping Canada&#x27;s diversification deals moving are the realistic measures.</p><p>Sources: AP reporting from Doral, Florida, 13 December 2026.</p></article></noscript></body>
+<noscript><article><h1>Mark Carney Arrives at G20 Miami With Trade Deals in Hand — and a US Negotiation Unfinished</h1><aside class="note-box" role="note" aria-label="Editor’s note"><h2>Editor’s note</h2><p>this report was published on 14 December 2026, as the G20 summit in Miami opened on 14–15 December. Later Our News coverage of Canada&#x27;s trade talks is linked at the end.</p></aside><p>Canadian Prime Minister Mark Carney arrived in Florida for the G20 leaders&#x27; summit on 14–15 December with something few leaders at Trump National Doral can claim: a run of concluded trade deals. Whether that stronger hand changes the one negotiation that matters most — with the United States — is the question hanging over his two days in Miami.</p><h2>A stronger hand</h2><p>Canada has struck trade deals with India, China and others in recent months. On 12 December, Canada and India concluded free trade negotiations on an agreement Carney said would reduce or eliminate tariffs on more than 95% of trade. Ottawa says Canada is on track for preferential access to markets covering about 3.5 billion consumers, and Canada could become the European Union&#x27;s first associate member. That EU status is a possibility under discussion, not an agreed outcome.</p><p>Carney&#x27;s stated aim is to double Canadian exports outside the United States by 2035. The starting point shows the scale of the task: the United States still bought about 70% of Canada&#x27;s goods exports in September.</p><h2>The unfinished negotiation</h2><p>Canada and the United States are still trying to negotiate a new trade agreement to stop a further rise in tit-for-tat tariffs. Canada&#x27;s minister for US trade, Dominic LeBlanc, and chief negotiator Janice Charette are continuing talks in Florida during the summit, Canadian officials said. Carney and Trump are expected to see each other at the summit, but a formal one-on-one meeting has not been confirmed.</p><p>Expectations are deliberately low. Secretary of State Marco Rubio said he did not expect a trade deal between Canada and the United States to emerge during the summit and hoped for one early next year. Carney said on Thursday the talks were pretty much the status quo.</p><h2>More than trade</h2><p>Carney also came to Miami to push international cooperation on AI security and regulation, meeting Anthropic chief executive Dario Amodei and OpenAI chief executive Sam Altman privately on Sunday. His arrival came on the day former prime minister Paul Martin died, 13 December, one of the G20&#x27;s founders — a reminder that the forum Carney is using was partly a Canadian creation.</p><h2>Will Carney meet Trump at the G20?</h2><p>They are expected to see each other at the summit, Canadian officials said, but a formal bilateral meeting has not been confirmed. Trade talks continue at ministerial level in Florida.</p><h2>Is Canada joining the European Union?</h2><p>No. Canada could become the EU&#x27;s first associate member, according to reporting from Ottawa, but that is a possibility, not an agreement, and it is not EU membership.</p><h2>What would count as success in Miami?</h2><p>On the evidence available, not a signed US deal — both sides have played that down. Progress in the LeBlanc–Charette talks and keeping Canada&#x27;s diversification deals moving are the realistic measures.</p><h2>Background &amp; context</h2><ul><li><a href="https://ournews.pages.dev/news/india-canada-cepa-trade-deal-concluded-what-gets-cheaper/">India-Canada CEPA Trade Deal Concluded: What Gets Cheaper, What Stays Protected and When It Starts</a></li><li><a href="https://ournews.pages.dev/news/mark-carney-canada-brazil-free-trade-talks-g20-us-tariffs/">Mark Carney Opens Canada-Brazil Free Trade Talks at G20 as US Tariff Risk Lingers</a></li><li><a href="https://ournews.pages.dev/news/canada-us-tariff-deal-almost-there-january-1-50-percent-auto-tariff/">Canada US Tariff Deal &#x27;Almost There&#x27; as January 1 50% Auto Tariff Threat Looms</a></li></ul><p>Sources: AP reporting from Doral, Florida, 13 December 2026; <a href="https://www.asiaone.com/world/canadas-carney-stood-trump-now-hes-bringing-global-clout-followed-g20" target="_blank" rel="noopener">asiaone.com</a>; <a href="https://www.thehindu.com/news/international/after-standing-up-to-trump-carney-arrives-at-g20-with-global-clout/article71811931.ece" target="_blank" rel="noopener">thehindu.com</a>; <a href="https://www.thetimes.com/uk/obituaries/article/paul-martin-obituary-canadian-prime-minister-bsxd650lp" target="_blank" rel="noopener">thetimes.com</a></p></article></noscript></body>
 </html>

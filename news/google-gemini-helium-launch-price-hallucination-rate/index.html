@@ -699,6 +699,8 @@ body{padding-bottom:88px}
 .article .prose p{font-size:1.12rem;line-height:1.82;margin-bottom:20px;text-wrap:pretty}
 .article .prose h2{font-size:1.38rem;line-height:1.3;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--red);text-wrap:balance}
 .article .prose a{color:var(--navy-3);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.article .prose ul{margin:0 0 20px;padding-left:22px;line-height:1.75;font-size:1.05rem}
+.article .prose li{margin:0 0 8px}
 .pullquote{font-family:"Source Serif 4",Georgia,serif;font-size:1.45rem;line-height:1.45;font-weight:700;color:var(--navy);border-top:3px solid var(--red);border-bottom:1px solid var(--line);padding:18px 4px;margin:30px 0;text-wrap:balance}
 .pullquote::before{content:"\201C";color:var(--red);font-size:1.6em;line-height:0;vertical-align:-.35em;margin-right:4px}
 @media(prefers-color-scheme:dark){.pullquote{color:#cfe1ff}.article .prose a{color:#9db9ec}}
@@ -800,7 +802,7 @@ box-shadow:0 16px 40px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.14);
 a:not(.active):hover .nav-icon .ic-f,button:not(.active):hover .nav-icon .ic-f{opacity:.35}
 .navbar .country-flag{width:18px;height:18px;flex-basis:18px;font-size:14.5px}
 </style>
-<meta property="article:published_time" content="2026-12-19T04:46:37Z" /><meta property="article:modified_time" content="2026-12-19T04:46:37Z" /><meta property="article:author" content="Our News Desk" /><meta name="twitter:image:alt" content="Gemini Helium: Price Same, Hallucinations Double" /><link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1674027444485-cec3da58eef4?q=80&amp;w=1080" /><script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Google Gemini Helium Launches at Same Price With 40% Fewer Output Tokens, but Hallucination Rate Doubles", "description": "Google's Gemini Helium matches its predecessor's top intelligence score using over 40% fewer output tokens at the same $1.50/$7.50 price, while independent testing shows its hallucination rate rising from 8% to 18%.", "image": ["https://images.unsplash.com/photo-1674027444485-cec3da58eef4?q=80&w=1080"], "datePublished": "2026-12-19T04:46:37Z", "dateModified": "2026-12-19T04:46:37Z", "author": {"@type": "Organization", "name": "Our News Desk"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Our News", "logo": {"@type": "ImageObject", "url": "https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png"}}, "mainEntityOfPage": "https://ournews.pages.dev/news/google-gemini-helium-launch-price-hallucination-rate/", "url": "https://ournews.pages.dev/news/google-gemini-helium-launch-price-hallucination-rate/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ournews.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Google Gemini Helium Launches at Same Price With 40% Fewer Output Tokens, but Hallucination Rate Doubles", "item": "https://ournews.pages.dev/news/google-gemini-helium-launch-price-hallucination-rate/"}]}</script></head>
+<meta property="article:published_time" content="2026-12-19T04:46:37Z" /><meta property="article:modified_time" content="2026-12-19T04:46:37Z" /><meta property="article:author" content="Our News Desk" /><meta name="twitter:image:alt" content="Gemini Helium: Price Same, Hallucinations Double" /><link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1674027444485-cec3da58eef4?q=80&amp;w=1080" /><script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Google Gemini Helium Launches at Same Price With 40% Fewer Output Tokens, but Hallucination Rate More Than Doubles", "description": "Google's Gemini Helium matches its predecessor's top intelligence score using over 40% fewer output tokens at the same $1.50/$7.50 price, while independent testing shows its hallucination rate rising from 8% to 18%.", "image": ["https://images.unsplash.com/photo-1674027444485-cec3da58eef4?q=80&w=1080"], "datePublished": "2026-12-19T04:46:37Z", "dateModified": "2026-12-19T04:46:37Z", "author": {"@type": "Organization", "name": "Our News Desk"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Our News", "logo": {"@type": "ImageObject", "url": "https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png"}}, "mainEntityOfPage": "https://ournews.pages.dev/news/google-gemini-helium-launch-price-hallucination-rate/", "url": "https://ournews.pages.dev/news/google-gemini-helium-launch-price-hallucination-rate/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ournews.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Google Gemini Helium Launches at Same Price With 40% Fewer Output Tokens, but Hallucination Rate More Than Doubles", "item": "https://ournews.pages.dev/news/google-gemini-helium-launch-price-hallucination-rate/"}]}</script></head>
 <body>
 
 <header>
@@ -1245,7 +1247,13 @@ function parseSources(row, body){
   if(KNOWN_SOURCES[row.slug]) return KNOWN_SOURCES[row.slug];
   var line=""; (body||[]).forEach(function(x){ if(/^sources:/i.test(x.trim())) line=x.trim().replace(/^sources:\s*/i,""); });
   if(!line) return [];
-  return line.split(/;\s*/).map(function(n){ return {name:n.trim(), url:""}; }).filter(function(x){return x.name;});
+  return line.split(/;\s*/).map(function(n){
+    n=n.trim(); var m=n.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+    if(m) return {name:m[1].trim(), url:m[2]};
+    var u=n.match(/(https?:\/\/[^\s)]+)/);
+    if(u) return {name:n.replace(u[1],"").replace(/[\s\u2014\-:()]+$/,"").trim()||u[1], url:u[1]};
+    return {name:n, url:""};
+  }).filter(function(x){return x.name;});
 }
 function mapSbArticle(row, idx){
   var catRow = (row.category_id != null && SB_CAT_BY_ID[String(row.category_id)]) || row.categories || null;
@@ -1258,7 +1266,6 @@ function mapSbArticle(row, idx){
   else body = String(rawBody).split(/\n\s*\n/).map(function(s){ return s.trim(); }).filter(Boolean);
   var excerpt = row.excerpt || (body.length ? body[0].slice(0,220) : "");
   if(!body.length && excerpt) body = [excerpt];
-  body = body.map(function(x){ return x.replace(/^#{1,6}\s+/,"").trim(); }).filter(Boolean);
   var keypoints = sbStringList(row.key_points, /\n+/).flatMap(function(k){ return k.split(/\s*[•·]\s*|\s+[-–]\s+(?=[A-Z])/); }).map(function(k){return k.replace(/^#{1,6}\s+/,"").replace(/^[•·-]\s*/,"").trim();}).filter(Boolean);
   if(!keypoints.length && excerpt) keypoints = [excerpt];
   return {
@@ -2079,6 +2086,12 @@ function inlineImageHTML(img){
     ' alt="' + esc(img.alt) + '">' +
     (img.caption ? '<figcaption>' + esc(img.caption) + '</figcaption>' : '') + '</figure>';
 }
+function mdInline(t){
+  return esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,function(m,label,url){
+    var ext=url.indexOf("https://ournews.pages.dev/")!==0;
+    return '<a href="' + url.replace(/"/g,"%22") + '"' + (ext?' target="_blank" rel="noopener"':"") + '>' + label + '</a>';
+  }).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*\n]+)\*/g,"<em>$1</em>");
+}
 function proseHTML(a){
   var imgCount = 0, textCount = 0;
   return (a.body||[]).filter(function(p){ return !/^sources:/i.test(String(p).trim()) && !isNotePara(p); }).map(function(p){
@@ -2088,8 +2101,15 @@ function proseHTML(a){
       imgCount++;
       return inlineImageHTML(img);
     }
-    var t = String(p).replace(/^#{1,6}\s+/,"").trim();
-    var html = (t.length<140 && /\?$/.test(t)) ? '<h2>' + esc(t) + '</h2>' : '<p>' + t + '</p>';
+    var raw = String(p).trim();
+    var lines = raw.split(/\n+/).map(function(x){return x.trim();}).filter(Boolean);
+    if(lines.length>1 && lines.every(function(x){return /^- /.test(x);})){
+      return '<ul>' + lines.map(function(x){ return '<li>' + mdInline(x.replace(/^- +/,"")) + '</li>'; }).join("") + '</ul>';
+    }
+    var hm = raw.match(/^#{1,6}\s+(.+)$/);
+    if(hm) return '<h2>' + mdInline(hm[1].trim()) + '</h2>';
+    if(raw.length<140 && /\?$/.test(raw)) return '<h2>' + mdInline(raw) + '</h2>';
+    var html = '<p>' + mdInline(raw.replace(/\n+/g," ")) + '</p>';
     textCount++;
     if(textCount === 3 && a.keypoints && a.keypoints.length)
       html += '<aside class="pullquote">' + esc(String(a.keypoints[0]).replace(/^#{1,6}\s+/,"")) + '</aside>';
@@ -2178,7 +2198,7 @@ function viewArticle(id){
      '<div class="keypoints"><h2>Key points</h2><ul>' + a.keypoints.map(function(k){ return '<li>' + esc(String(k).replace(/^#{1,6}\s+/,"")) + '</li>'; }).join("") + '</ul></div>' +
     '<figure><img fetchpriority="high" loading="eager" decoding="async" width="800" height="500" src="' + sizedImg(a.img, 800) + '" srcset="' + srcsetImg(a.img) + '" sizes="(max-width:860px) 100vw, 800px" alt="' + esc(a.imgAlt) + '"><figcaption>' + esc(a.imgCaption) + ' (Our News)</figcaption></figure>' +
      '<div class="prose">' + proseHTML(a) + '</div>' + noteBoxHTML(a) +
-    backgroundHTML(a, rel) +
+    ((a.body||[]).some(function(p){return /^#{1,6}\s+Background\s*&\s*context/i.test(String(p).trim());}) ? "" : backgroundHTML(a, rel)) +
     '<div class="author-box">' + '<img src="' + LOGO_URL + '" alt="Our News" loading="lazy" decoding="async" style="object-fit:contain;background:#fff;padding:4px;box-sizing:border-box">' + '<div><div class="ab-name">' + esc(a.author) + '</div><div class="ab-role">' + esc(authorRole(a.author)) + ' · Our News Desk</div><p>Reporting for Our News — verified, sourced and updated as this story develops. Follow Our News for the latest ' + esc(catName(a.cat)) + ' coverage.</p><div class="ab-pub">Publisher: <strong>Our News</strong> — an independent newsroom publishing for readers in the USA, Canada and the UK. This story was produced under our <a href="/editorial/">Editorial Policy</a>; errors are handled openly under our <a href="/corrections/">Corrections Policy</a>. <a href="/about/">About Our News</a></div></div></div>' +
     faqHTML(a) +
     '<div class="sourcebox" id="sources"><h2 style="font-size:1rem;margin:0 0 8px">Sources &amp; attribution</h2>' +
@@ -2520,7 +2540,7 @@ function statusPill(a){
   if(a.statusPub==="scheduled") return '<span class="pill sched">Scheduled</span>';
   return '<span class="pill pub">Published</span>';
 }
-function plain(s){ return String(s).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&"); }
+function plain(s){ return String(s).replace(/<[^>]+>/g,"").replace(/\[([^\]]+)\]\(https?:\/\/[^\s)]+\)/g,"$1").replace(/^#{1,6}\s+/gm,"").replace(/&amp;/g,"&"); }
 function log(what){ historyLog.unshift({when:stampNow(), what: what}); }
 
 /* ================= Router ================= */
@@ -2814,11 +2834,5 @@ function render(keepScroll){
   else setTimeout(function(){ loadFromSupabase(); }, 60);
 })();
 </script>
-<noscript><article><h1>Google Gemini Helium Launches at Same Price With 40% Fewer Output Tokens, but Hallucination Rate Doubles</h1><p>Google released Gemini Helium on 18 December 2026, a faster model for coding, agent work and everyday tasks that succeeds Gemini 4 Hydrogen. At its default thinking setting, Helium matches Hydrogen&#x27;s top intelligence score while using over 40% fewer output tokens, Google said, at the same price: $1.50 per million input tokens and $7.50 per million output tokens, with a 1 million token context window.</p><p>Helium is rolling out in the Gemini API, Google AI Studio, Antigravity, Gemini for business and the Gemini app, and in AI Mode in Google Search for Google AI Pro and Ultra subscribers, according to Google&#x27;s announcement.</p><h2>The independent score
-Artificial Analysis puts Helium at its highest xhigh setting on 55 on its Intelligence Index v5.1, level with Claude Opus 5.5 at max, at about a third of the cost per task: $3.80 against $11.99. At the default high setting it scores 50, matching Hydrogen&#x27;s best, for $2.28 per task against $3.61. Those are Artificial Analysis measurements, not Google&#x27;s.</h2><p>Google&#x27;s own claims include coding costs cut by 20 to 30% at the medium setting in internal live tests, and fabricated claims nearly halved in its internal coding evaluations. That last figure is a different measurement from the independent hallucination test below, and the two should not be mixed.</p><h2>The trade-off: more hallucination
-On Artificial Analysis&#x27;s AA-Omniscience knowledge test, Helium&#x27;s hallucination rate at xhigh rose to 18% from Hydrogen&#x27;s 8%, even as accuracy rose from 50% to 56%. At low effort the rate reaches 30%, and at the new minimal setting 59%. For comparison, Claude Opus 5.5 measured 50% on the same test, so Helium still hallucinates far less than that rival at xhigh, but the direction from its own predecessor is worse, and it matters most at the cheaper, faster settings people may pick for routine work.</h2><p>Google&#x27;s model card also says that after targeted testing it could not rule out Helium reaching critical capability levels for biological and cyber risk in its frontier safety framework. That is a statement about what testing could not exclude, not a finding that the model has those capabilities.</p><h2>What it means for everyday users
-For Gemini app and AI Mode users, the practical change is speed and cost efficiency behind the scenes rather than a new feature to switch on. The caution is at low thinking settings: answers come faster and cheaper, but independent testing says invented facts become much more likely, so checking important answers matters more, not less.</h2><h2>How much does Google Gemini Helium cost?
-The same as Gemini 4 Hydrogen: $1.50 per million input tokens and $7.50 per million output tokens, with a 1 million token context window.</h2><h2>Is Gemini Helium better than Hydrogen?
-On speed, cost per task and the independent intelligence score, yes. On hallucination, no: independent testing measured 18% at xhigh against Hydrogen&#x27;s 8%, rising to 59% at minimal effort.</h2><h2>Where can I use Gemini Helium?
-Google says it is rolling out in the Gemini API, AI Studio, Antigravity, Gemini for business and the Gemini app, and in AI Mode for AI Pro and Ultra subscribers.</h2><p>Sources: Google announcement, 18 December 2026; Artificial Analysis Intelligence Index v5.1 and AA-Omniscience results, 18 December 2026; Gemini Helium model card, December 2026.</p><p>The independent figures behind the headline: AA-Omniscience measured hallucination at 8% for Hydrogen and 18% for Helium at its xhigh setting.</p></article></noscript></body>
+<noscript><article><h1>Google Gemini Helium Launches at Same Price With 40% Fewer Output Tokens, but Hallucination Rate More Than Doubles</h1><p>Google released Gemini Helium on 18 December 2026, a faster model for coding, agent work and everyday tasks that succeeds Gemini 4 Hydrogen. At its default thinking setting, Helium matches Hydrogen&#x27;s top intelligence score while using over 40% fewer output tokens, Google said, at the same price: $1.50 per million input tokens and $7.50 per million output tokens, with a 1 million token context window.</p><p>Helium is rolling out in the Gemini API, Google AI Studio, Antigravity, Gemini for business and the Gemini app, and in AI Mode in Google Search for Google AI Pro and Ultra subscribers, according to Google&#x27;s announcement.</p><h2>The independent score</h2><p>Artificial Analysis puts Helium at its highest xhigh setting on 55 on its Intelligence Index v5.1, level with Claude Opus 5.5 at max, at about a third of the cost per task: $3.80 against $11.99. At the default high setting it scores 50, matching Hydrogen&#x27;s best, for $2.28 per task against $3.61. Those are Artificial Analysis measurements, not Google&#x27;s.</p><p>Google&#x27;s own claims include coding costs cut by 20 to 30% at the medium setting in internal live tests, and fabricated claims nearly halved in its internal coding evaluations. That last figure is a different measurement from the independent hallucination test below, and the two should not be mixed.</p><h2>The trade-off: more hallucination</h2><p>On Artificial Analysis&#x27;s AA-Omniscience knowledge test, Helium&#x27;s hallucination rate at xhigh rose to 18% from Hydrogen&#x27;s 8% — more than double — even as accuracy rose from 50% to 56%. At low effort the rate reaches 30%, and at the new minimal setting 59%. For comparison, Claude Opus 5.5 measured 50% on the same test, so Helium still hallucinates far less than that rival at xhigh, but the direction from its own predecessor is worse, and it matters most at the cheaper, faster settings people may pick for routine work.</p><p>Google&#x27;s model card also says that after targeted testing it could not rule out Helium reaching critical capability levels for biological and cyber risk in its frontier safety framework. That is a statement about what testing could not exclude, not a finding that the model has those capabilities.</p><h2>What it means for everyday users</h2><p>For Gemini app and AI Mode users, the practical change is speed and cost efficiency behind the scenes rather than a new feature to switch on. The caution is at low thinking settings: answers come faster and cheaper, but independent testing says invented facts become much more likely, so checking important answers matters more, not less.</p><h2>How much does Google Gemini Helium cost?</h2><p>The same as Gemini 4 Hydrogen: $1.50 per million input tokens and $7.50 per million output tokens, with a 1 million token context window.</p><h2>Is Gemini Helium better than Hydrogen?</h2><p>On speed, cost per task and the independent intelligence score, yes. On hallucination, no: independent testing measured 18% at xhigh against Hydrogen&#x27;s 8%, rising to 59% at minimal effort.</p><h2>Where can I use Gemini Helium?</h2><p>Google says it is rolling out in the Gemini API, AI Studio, Antigravity, Gemini for business and the Gemini app, and in AI Mode for AI Pro and Ultra subscribers.</p><h2>Background &amp; context</h2><ul><li><a href="https://ournews.pages.dev/news/google-gemini-agent-launch-free-us-canada-uk-excluded/">Google Gemini Agent Launches Free in the US and Canada — the UK Is Left Out</a></li><li><a href="https://ournews.pages.dev/news/google-nano-banana-3-image-model-layers/">Google Launches Nano Banana 3, the AI Image Model You Can Edit Layer by Layer</a></li><li><a href="https://ournews.pages.dev/news/anthropic-claude-safeguards-next-opus-block-llm-pretraining-research/">Anthropic Claude Safeguards: Next Opus Will Block LLM Pretraining Research — Who Is Affected and Who Is Not</a></li></ul><p>Sources: <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener">Google announcement</a>; <a href="https://trustthebench.com/news/gemini-helium-launch-pricing-benchmarks" target="_blank" rel="noopener">TrustTheBench summary of pricing and benchmarks</a>; Artificial Analysis results and Gemini Helium model card; Artificial Analysis Intelligence Index v5.1 and AA-Omniscience results, 18 December 2026; Gemini Helium model card, December 2026</p></article></noscript></body>
 </html>

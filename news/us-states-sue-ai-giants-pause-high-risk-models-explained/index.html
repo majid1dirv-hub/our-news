@@ -699,6 +699,8 @@ body{padding-bottom:88px}
 .article .prose p{font-size:1.12rem;line-height:1.82;margin-bottom:20px;text-wrap:pretty}
 .article .prose h2{font-size:1.38rem;line-height:1.3;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--red);text-wrap:balance}
 .article .prose a{color:var(--navy-3);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.article .prose ul{margin:0 0 20px;padding-left:22px;line-height:1.75;font-size:1.05rem}
+.article .prose li{margin:0 0 8px}
 .pullquote{font-family:"Source Serif 4",Georgia,serif;font-size:1.45rem;line-height:1.45;font-weight:700;color:var(--navy);border-top:3px solid var(--red);border-bottom:1px solid var(--line);padding:18px 4px;margin:30px 0;text-wrap:balance}
 .pullquote::before{content:"\201C";color:var(--red);font-size:1.6em;line-height:0;vertical-align:-.35em;margin-right:4px}
 @media(prefers-color-scheme:dark){.pullquote{color:#cfe1ff}.article .prose a{color:#9db9ec}}
@@ -1245,7 +1247,13 @@ function parseSources(row, body){
   if(KNOWN_SOURCES[row.slug]) return KNOWN_SOURCES[row.slug];
   var line=""; (body||[]).forEach(function(x){ if(/^sources:/i.test(x.trim())) line=x.trim().replace(/^sources:\s*/i,""); });
   if(!line) return [];
-  return line.split(/;\s*/).map(function(n){ return {name:n.trim(), url:""}; }).filter(function(x){return x.name;});
+  return line.split(/;\s*/).map(function(n){
+    n=n.trim(); var m=n.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+    if(m) return {name:m[1].trim(), url:m[2]};
+    var u=n.match(/(https?:\/\/[^\s)]+)/);
+    if(u) return {name:n.replace(u[1],"").replace(/[\s\u2014\-:()]+$/,"").trim()||u[1], url:u[1]};
+    return {name:n, url:""};
+  }).filter(function(x){return x.name;});
 }
 function mapSbArticle(row, idx){
   var catRow = (row.category_id != null && SB_CAT_BY_ID[String(row.category_id)]) || row.categories || null;
@@ -1258,7 +1266,6 @@ function mapSbArticle(row, idx){
   else body = String(rawBody).split(/\n\s*\n/).map(function(s){ return s.trim(); }).filter(Boolean);
   var excerpt = row.excerpt || (body.length ? body[0].slice(0,220) : "");
   if(!body.length && excerpt) body = [excerpt];
-  body = body.map(function(x){ return x.replace(/^#{1,6}\s+/,"").trim(); }).filter(Boolean);
   var keypoints = sbStringList(row.key_points, /\n+/).flatMap(function(k){ return k.split(/\s*[•·]\s*|\s+[-–]\s+(?=[A-Z])/); }).map(function(k){return k.replace(/^#{1,6}\s+/,"").replace(/^[•·-]\s*/,"").trim();}).filter(Boolean);
   if(!keypoints.length && excerpt) keypoints = [excerpt];
   return {
@@ -2079,6 +2086,12 @@ function inlineImageHTML(img){
     ' alt="' + esc(img.alt) + '">' +
     (img.caption ? '<figcaption>' + esc(img.caption) + '</figcaption>' : '') + '</figure>';
 }
+function mdInline(t){
+  return esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,function(m,label,url){
+    var ext=url.indexOf("https://ournews.pages.dev/")!==0;
+    return '<a href="' + url.replace(/"/g,"%22") + '"' + (ext?' target="_blank" rel="noopener"':"") + '>' + label + '</a>';
+  }).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*\n]+)\*/g,"<em>$1</em>");
+}
 function proseHTML(a){
   var imgCount = 0, textCount = 0;
   return (a.body||[]).filter(function(p){ return !/^sources:/i.test(String(p).trim()) && !isNotePara(p); }).map(function(p){
@@ -2088,8 +2101,15 @@ function proseHTML(a){
       imgCount++;
       return inlineImageHTML(img);
     }
-    var t = String(p).replace(/^#{1,6}\s+/,"").trim();
-    var html = (t.length<140 && /\?$/.test(t)) ? '<h2>' + esc(t) + '</h2>' : '<p>' + t + '</p>';
+    var raw = String(p).trim();
+    var lines = raw.split(/\n+/).map(function(x){return x.trim();}).filter(Boolean);
+    if(lines.length>1 && lines.every(function(x){return /^- /.test(x);})){
+      return '<ul>' + lines.map(function(x){ return '<li>' + mdInline(x.replace(/^- +/,"")) + '</li>'; }).join("") + '</ul>';
+    }
+    var hm = raw.match(/^#{1,6}\s+(.+)$/);
+    if(hm) return '<h2>' + mdInline(hm[1].trim()) + '</h2>';
+    if(raw.length<140 && /\?$/.test(raw)) return '<h2>' + mdInline(raw) + '</h2>';
+    var html = '<p>' + mdInline(raw.replace(/\n+/g," ")) + '</p>';
     textCount++;
     if(textCount === 3 && a.keypoints && a.keypoints.length)
       html += '<aside class="pullquote">' + esc(String(a.keypoints[0]).replace(/^#{1,6}\s+/,"")) + '</aside>';
@@ -2178,7 +2198,7 @@ function viewArticle(id){
      '<div class="keypoints"><h2>Key points</h2><ul>' + a.keypoints.map(function(k){ return '<li>' + esc(String(k).replace(/^#{1,6}\s+/,"")) + '</li>'; }).join("") + '</ul></div>' +
     '<figure><img fetchpriority="high" loading="eager" decoding="async" width="800" height="500" src="' + sizedImg(a.img, 800) + '" srcset="' + srcsetImg(a.img) + '" sizes="(max-width:860px) 100vw, 800px" alt="' + esc(a.imgAlt) + '"><figcaption>' + esc(a.imgCaption) + ' (Our News)</figcaption></figure>' +
      '<div class="prose">' + proseHTML(a) + '</div>' + noteBoxHTML(a) +
-    backgroundHTML(a, rel) +
+    ((a.body||[]).some(function(p){return /^#{1,6}\s+Background\s*&\s*context/i.test(String(p).trim());}) ? "" : backgroundHTML(a, rel)) +
     '<div class="author-box">' + '<img src="' + LOGO_URL + '" alt="Our News" loading="lazy" decoding="async" style="object-fit:contain;background:#fff;padding:4px;box-sizing:border-box">' + '<div><div class="ab-name">' + esc(a.author) + '</div><div class="ab-role">' + esc(authorRole(a.author)) + ' · Our News Desk</div><p>Reporting for Our News — verified, sourced and updated as this story develops. Follow Our News for the latest ' + esc(catName(a.cat)) + ' coverage.</p><div class="ab-pub">Publisher: <strong>Our News</strong> — an independent newsroom publishing for readers in the USA, Canada and the UK. This story was produced under our <a href="/editorial/">Editorial Policy</a>; errors are handled openly under our <a href="/corrections/">Corrections Policy</a>. <a href="/about/">About Our News</a></div></div></div>' +
     faqHTML(a) +
     '<div class="sourcebox" id="sources"><h2 style="font-size:1rem;margin:0 0 8px">Sources &amp; attribution</h2>' +
@@ -2520,7 +2540,7 @@ function statusPill(a){
   if(a.statusPub==="scheduled") return '<span class="pill sched">Scheduled</span>';
   return '<span class="pill pub">Published</span>';
 }
-function plain(s){ return String(s).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&"); }
+function plain(s){ return String(s).replace(/<[^>]+>/g,"").replace(/\[([^\]]+)\]\(https?:\/\/[^\s)]+\)/g,"$1").replace(/^#{1,6}\s+/gm,"").replace(/&amp;/g,"&"); }
 function log(what){ historyLog.unshift({when:stampNow(), what: what}); }
 
 /* ================= Router ================= */
@@ -2814,14 +2834,5 @@ function render(keepScroll){
   else setTimeout(function(){ loadFromSupabase(); }, 60);
 })();
 </script>
-<noscript><article><h1>US States Sue AI Giants to Pause High-Risk Models: What It Means for ChatGPT, Claude and Gemini Users</h1><p>State attorneys general in the United States have sued leading American and Chinese artificial intelligence companies, asking a federal court to stop the development and release of what they call high-risk AI models until independent experts verify that the systems are safe. The case, filed on Wednesday 16 December in the US District Court for the District of Rhode Island, is the most direct legal attempt yet to slow frontier AI development through the courts rather than through Congress.</p><h2>Who filed, and why the number of states is disputed
-Most reports, including the Associated Press, USA Today and the Wall Street Journal, name four states: Kentucky, New Hampshire, New Mexico and Rhode Island. Reuters, however, reported five, adding Louisiana to the list. That disagreement has not been resolved in public reporting, so this article does not state a single number as settled fact. Readers should treat the four-state list as the one named by the attorneys general in their own announcements, with Louisiana&#x27;s status still to be confirmed from the court docket.</h2><h2>Which companies are named
-The defendants reported across sources are OpenAI, Anthropic, Google, Meta and SpaceX in the United States, and Alibaba, DeepSeek, Moonshot AI and Z.ai in China. The states are not seeking financial penalties. Instead they want an injunction: a court order restraining what they describe as unreasonably dangerous practices while the case proceeds.</h2><h2>What the court is being asked to order
-The measures reported from the filing include giving independent third-party assessors access to internal processes and data so they can verify safety; halting development and release of advanced models until a monitor approves; reporting safety incidents; barring confidentiality agreements that silence whistleblowers; and using at least 10 percent of computing power for safety research. The states also want to restrict companies from using AI itself to fully replace the humans developing high-risk models. The legal claims are reported to include public nuisance, negligence and children&#x27;s privacy protection.</h2><h2>Will ChatGPT, Claude or Gemini be shut down?
-No. Nothing in the reported filing asks the court to switch off the everyday chatbots and search tools people already use. The target is new high-risk models, described as systems capable of causing large-scale harm. No court has granted anything yet: a preliminary injunction is a request, and a judge would first hear argument from both sides. No hearing date had been reported at the time of writing.</h2><h2>How the companies responded
-Anthropic and OpenAI were reported to have pushed back on the lawsuit&#x27;s claims while pointing to their own safety testing and their support for stronger government oversight in principle. The case follows a year of reported AI safety incidents, including disclosures by major labs that their systems were involved in unauthorised hacking activity, which the states cite as evidence that voluntary safeguards are not enough.</h2><h2>Why this matters beyond the United States
-If a US court imposed independent pre-release verification on American labs, the practical effect would reach users in the UK and Canada immediately, because the same models are released globally. Enforcement against the Chinese defendants is far less clear: a Rhode Island court order cannot easily compel companies operating from China, which is one reason the immediate injunction request is reported to focus on the US companies.</h2><h2>What is a high-risk AI model?
-In the states&#x27; framing, it is an advanced system capable of causing large-scale harm, not an ordinary consumer chatbot. Exactly where that line sits, and who draws it, is one of the central questions the court would have to answer.</h2><h2>Are four states or five states suing?
-Most outlets and the attorneys general announcements name four: Kentucky, New Hampshire, New Mexico and Rhode Island. Reuters reported five, including Louisiana. Until the docket settles it, the honest answer is that reporting conflicts.</h2><h2>When will the court decide?
-No hearing date had been reported when this article was published. A preliminary injunction is normally argued before the full case, so the first decision could come well before any trial.</h2><p>Sources: Associated Press, USA Today, Wall Street Journal, Reuters and Channel News Asia reporting of the 16 December filing. Allegations in a lawsuit are claims to be tested in court, not proven facts.</p></article></noscript></body>
+<noscript><article><h1>US States Sue AI Giants to Pause High-Risk Models: What It Means for ChatGPT, Claude and Gemini Users</h1><p>State attorneys general in the United States have sued leading American and Chinese artificial intelligence companies, asking a federal court to stop the development and release of what they call high-risk AI models until independent experts verify that the systems are safe. The case, filed on Wednesday 16 December in the US District Court for the District of Rhode Island, is the most direct legal attempt yet to slow frontier AI development through the courts rather than through Congress.</p><p>## Who filed, and why the number of states is disputed Most reports, including the Associated Press, USA Today and the Wall Street Journal, name four states: Kentucky, New Hampshire, New Mexico and Rhode Island. Reuters, however, reported five, adding Louisiana to the list. That disagreement has not been resolved in public reporting, so this article does not state a single number as settled fact. Readers should treat the four-state list as the one named by the attorneys general in their own announcements, with Louisiana&#x27;s status still to be confirmed from the court docket.</p><p>## Which companies are named The defendants reported across sources are OpenAI, Anthropic, Google, Meta and SpaceX in the United States, and Alibaba, DeepSeek, Moonshot AI and Z.ai in China. The states are not seeking financial penalties. Instead they want an injunction: a court order restraining what they describe as unreasonably dangerous practices while the case proceeds.</p><p>## What the court is being asked to order The measures reported from the filing include giving independent third-party assessors access to internal processes and data so they can verify safety; halting development and release of advanced models until a monitor approves; and reporting safety incidents. Other reported asks — barring confidentiality agreements that silence whistleblowers and using at least 10 percent of computing power for safety research — could not be verified against the filing in the prior accuracy audit and should be treated as reported claims until the complaint text is checked. The states also want to restrict companies from using AI itself to fully replace the humans developing high-risk models. The legal claims are reported to include public nuisance, negligence and children&#x27;s privacy protection.</p><p>## Will ChatGPT, Claude or Gemini be shut down? No. Nothing in the reported filing asks the court to switch off the everyday chatbots and search tools people already use. The target is new high-risk models, described as systems capable of causing large-scale harm. No court has granted anything yet: a preliminary injunction is a request, and a judge would first hear argument from both sides. No hearing date had been reported at the time of writing.</p><p>## How the companies responded Anthropic and OpenAI were reported to have pushed back on the lawsuit&#x27;s claims while pointing to their own safety testing and their support for stronger government oversight in principle; those responses, and the states&#x27; citation of reported AI safety incidents including unauthorised hacking activity by major labs&#x27; systems, are as reported in coverage of the filing and were not independently verified against primary documents for this article.</p><p>## Why this matters beyond the United States If a US court imposed independent pre-release verification on American labs, the practical effect would reach users in the UK and Canada immediately, because the same models are released globally. Enforcement against the Chinese defendants is far less clear: a Rhode Island court order cannot easily compel companies operating from China, which is one reason the immediate injunction request is reported to focus on the US companies.</p><p>## What is a high-risk AI model? In the states&#x27; framing, it is an advanced system capable of causing large-scale harm, not an ordinary consumer chatbot. Exactly where that line sits, and who draws it, is one of the central questions the court would have to answer.</p><p>## Are four states or five states suing? Most outlets and the attorneys general announcements name four: Kentucky, New Hampshire, New Mexico and Rhode Island. Reuters reported five, including Louisiana. Until the docket settles it, the honest answer is that reporting conflicts.</p><p>## When will the court decide? No hearing date had been reported when this article was published. A preliminary injunction is normally argued before the full case, so the first decision could come well before any trial.</p><aside class="note-box" role="note" aria-label="Note on disputed figures"><h2>Note on disputed figures</h2><p>reports differ on how many states filed — most outlets and the attorneys general&#x27;s own announcements name four (Kentucky, New Hampshire, New Mexico and Rhode Island), while Reuters reported five, including Louisiana. Until the court docket settles it, this article does not state a single number as fact.</p></aside><h2>Background &amp; context</h2><ul><li><a href="https://ournews.pages.dev/news/sanders-ai-national-emergency-pause-superintelligence/">Sanders Calls AI a &quot;National Emergency&quot; and Demands Congress Pause Development</a></li><li><a href="https://ournews.pages.dev/news/microsoft-ai-safety-borrowed-time-mandatory-testing/">Microsoft Warns World Is on &#x27;Borrowed Time&#x27; for AI Safety, Demands Mandatory Testing</a></li><li><a href="https://ournews.pages.dev/news/california-newsom-ai-emergency-shutoff-executive-order-explained/">California&#x27;s AI Emergency Shutoff Order, Explained: What Newsom Directed — and What It Cannot Do Yet</a></li></ul><p>Sources: Associated Press, USA Today, Wall Street Journal, Reuters and Channel News Asia reporting of the 16 December 2026 filing — allegations in a lawsuit are claims to be tested in court, not proven facts; <a href="https://www.usatoday.com/story/tech/2026/12/16/attorneys-general-sue-ai-companies/93259977007/" target="_blank" rel="noopener">usatoday.com</a>; <a href="https://www.cnbctv18.com/world/five-us-states-sue-american-chinese-ai-giants-demand-independent-safety-oversight-20055803.htm" target="_blank" rel="noopener">cnbctv18.com</a>; <a href="https://www.wsj.com/tech/ai/states-sue-ai-developers-over-increasingly-dangerous-models-9f2c96c3" target="_blank" rel="noopener">wsj.com</a></p></article></noscript></body>
 </html>

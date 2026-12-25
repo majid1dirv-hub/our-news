@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#0a2a5e" />
 <title>India-Canada CEPA Deal Concluded: What Changes | Our News</title>
-<meta name="description" id="metaDesc" content="India and Canada concluded negotiations on a trade pact cutting tariffs on many goods. What gets cheaper and when it starts. Some sectors protected." />
+<meta name="description" id="metaDesc" content="India and Canada concluded CEPA negotiations cutting tariffs on over 95% of traded goods. What gets cheaper, what stays protected and when it starts." />
 <meta name="robots" id="robotsMeta" content="index, follow, max-image-preview:large" />
 <meta name="author" content="Our News" />
 <meta name="monetag" content="eadb71a5d1741a7780c9880af51bdb66" />
@@ -24,11 +24,11 @@
 <meta property="og:url" id="ogUrl" content="https://ournews.pages.dev/news/india-canada-cepa-trade-deal-concluded-what-gets-cheaper/" />
 <meta property="og:site_name" content="Our News" />
 <meta property="og:title" id="ogTitle" content="India-Canada CEPA Deal Concluded: What Changes" />
-<meta property="og:description" id="ogDesc" content="India and Canada concluded negotiations on a trade pact cutting tariffs on many goods. What gets cheaper and when it starts. Some sectors protected." />
+<meta property="og:description" id="ogDesc" content="India and Canada concluded CEPA negotiations cutting tariffs on over 95% of traded goods. What gets cheaper, what stays protected and when it starts." />
 <meta property="og:image" id="ogImage" content="https://images.unsplash.com/photo-1611545733523-0192314b20aa?q=80&amp;w=1080" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" id="twTitle" content="India-Canada CEPA Deal Concluded: What Changes" />
-<meta name="twitter:description" id="twDesc" content="India and Canada concluded negotiations on a trade pact cutting tariffs on many goods. What gets cheaper and when it starts. Some sectors protected." />
+<meta name="twitter:description" id="twDesc" content="India and Canada concluded CEPA negotiations cutting tariffs on over 95% of traded goods. What gets cheaper, what stays protected and when it starts." />
 <meta name="twitter:image" id="twImage" content="https://images.unsplash.com/photo-1611545733523-0192314b20aa?q=80&amp;w=1080" />
 <meta property="og:image:alt" id="ogImageAlt" content="India-Canada CEPA Deal Concluded: What Changes" />
 <meta property="article:publisher" content="Our News" />
@@ -699,6 +699,8 @@ body{padding-bottom:88px}
 .article .prose p{font-size:1.12rem;line-height:1.82;margin-bottom:20px;text-wrap:pretty}
 .article .prose h2{font-size:1.38rem;line-height:1.3;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--red);text-wrap:balance}
 .article .prose a{color:var(--navy-3);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.article .prose ul{margin:0 0 20px;padding-left:22px;line-height:1.75;font-size:1.05rem}
+.article .prose li{margin:0 0 8px}
 .pullquote{font-family:"Source Serif 4",Georgia,serif;font-size:1.45rem;line-height:1.45;font-weight:700;color:var(--navy);border-top:3px solid var(--red);border-bottom:1px solid var(--line);padding:18px 4px;margin:30px 0;text-wrap:balance}
 .pullquote::before{content:"\201C";color:var(--red);font-size:1.6em;line-height:0;vertical-align:-.35em;margin-right:4px}
 @media(prefers-color-scheme:dark){.pullquote{color:#cfe1ff}.article .prose a{color:#9db9ec}}
@@ -1245,7 +1247,13 @@ function parseSources(row, body){
   if(KNOWN_SOURCES[row.slug]) return KNOWN_SOURCES[row.slug];
   var line=""; (body||[]).forEach(function(x){ if(/^sources:/i.test(x.trim())) line=x.trim().replace(/^sources:\s*/i,""); });
   if(!line) return [];
-  return line.split(/;\s*/).map(function(n){ return {name:n.trim(), url:""}; }).filter(function(x){return x.name;});
+  return line.split(/;\s*/).map(function(n){
+    n=n.trim(); var m=n.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+    if(m) return {name:m[1].trim(), url:m[2]};
+    var u=n.match(/(https?:\/\/[^\s)]+)/);
+    if(u) return {name:n.replace(u[1],"").replace(/[\s\u2014\-:()]+$/,"").trim()||u[1], url:u[1]};
+    return {name:n, url:""};
+  }).filter(function(x){return x.name;});
 }
 function mapSbArticle(row, idx){
   var catRow = (row.category_id != null && SB_CAT_BY_ID[String(row.category_id)]) || row.categories || null;
@@ -1258,7 +1266,6 @@ function mapSbArticle(row, idx){
   else body = String(rawBody).split(/\n\s*\n/).map(function(s){ return s.trim(); }).filter(Boolean);
   var excerpt = row.excerpt || (body.length ? body[0].slice(0,220) : "");
   if(!body.length && excerpt) body = [excerpt];
-  body = body.map(function(x){ return x.replace(/^#{1,6}\s+/,"").trim(); }).filter(Boolean);
   var keypoints = sbStringList(row.key_points, /\n+/).flatMap(function(k){ return k.split(/\s*[•·]\s*|\s+[-–]\s+(?=[A-Z])/); }).map(function(k){return k.replace(/^#{1,6}\s+/,"").replace(/^[•·-]\s*/,"").trim();}).filter(Boolean);
   if(!keypoints.length && excerpt) keypoints = [excerpt];
   return {
@@ -2079,6 +2086,12 @@ function inlineImageHTML(img){
     ' alt="' + esc(img.alt) + '">' +
     (img.caption ? '<figcaption>' + esc(img.caption) + '</figcaption>' : '') + '</figure>';
 }
+function mdInline(t){
+  return esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,function(m,label,url){
+    var ext=url.indexOf("https://ournews.pages.dev/")!==0;
+    return '<a href="' + url.replace(/"/g,"%22") + '"' + (ext?' target="_blank" rel="noopener"':"") + '>' + label + '</a>';
+  }).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*\n]+)\*/g,"<em>$1</em>");
+}
 function proseHTML(a){
   var imgCount = 0, textCount = 0;
   return (a.body||[]).filter(function(p){ return !/^sources:/i.test(String(p).trim()) && !isNotePara(p); }).map(function(p){
@@ -2088,8 +2101,15 @@ function proseHTML(a){
       imgCount++;
       return inlineImageHTML(img);
     }
-    var t = String(p).replace(/^#{1,6}\s+/,"").trim();
-    var html = (t.length<140 && /\?$/.test(t)) ? '<h2>' + esc(t) + '</h2>' : '<p>' + t + '</p>';
+    var raw = String(p).trim();
+    var lines = raw.split(/\n+/).map(function(x){return x.trim();}).filter(Boolean);
+    if(lines.length>1 && lines.every(function(x){return /^- /.test(x);})){
+      return '<ul>' + lines.map(function(x){ return '<li>' + mdInline(x.replace(/^- +/,"")) + '</li>'; }).join("") + '</ul>';
+    }
+    var hm = raw.match(/^#{1,6}\s+(.+)$/);
+    if(hm) return '<h2>' + mdInline(hm[1].trim()) + '</h2>';
+    if(raw.length<140 && /\?$/.test(raw)) return '<h2>' + mdInline(raw) + '</h2>';
+    var html = '<p>' + mdInline(raw.replace(/\n+/g," ")) + '</p>';
     textCount++;
     if(textCount === 3 && a.keypoints && a.keypoints.length)
       html += '<aside class="pullquote">' + esc(String(a.keypoints[0]).replace(/^#{1,6}\s+/,"")) + '</aside>';
@@ -2178,7 +2198,7 @@ function viewArticle(id){
      '<div class="keypoints"><h2>Key points</h2><ul>' + a.keypoints.map(function(k){ return '<li>' + esc(String(k).replace(/^#{1,6}\s+/,"")) + '</li>'; }).join("") + '</ul></div>' +
     '<figure><img fetchpriority="high" loading="eager" decoding="async" width="800" height="500" src="' + sizedImg(a.img, 800) + '" srcset="' + srcsetImg(a.img) + '" sizes="(max-width:860px) 100vw, 800px" alt="' + esc(a.imgAlt) + '"><figcaption>' + esc(a.imgCaption) + ' (Our News)</figcaption></figure>' +
      '<div class="prose">' + proseHTML(a) + '</div>' + noteBoxHTML(a) +
-    backgroundHTML(a, rel) +
+    ((a.body||[]).some(function(p){return /^#{1,6}\s+Background\s*&\s*context/i.test(String(p).trim());}) ? "" : backgroundHTML(a, rel)) +
     '<div class="author-box">' + '<img src="' + LOGO_URL + '" alt="Our News" loading="lazy" decoding="async" style="object-fit:contain;background:#fff;padding:4px;box-sizing:border-box">' + '<div><div class="ab-name">' + esc(a.author) + '</div><div class="ab-role">' + esc(authorRole(a.author)) + ' · Our News Desk</div><p>Reporting for Our News — verified, sourced and updated as this story develops. Follow Our News for the latest ' + esc(catName(a.cat)) + ' coverage.</p><div class="ab-pub">Publisher: <strong>Our News</strong> — an independent newsroom publishing for readers in the USA, Canada and the UK. This story was produced under our <a href="/editorial/">Editorial Policy</a>; errors are handled openly under our <a href="/corrections/">Corrections Policy</a>. <a href="/about/">About Our News</a></div></div></div>' +
     faqHTML(a) +
     '<div class="sourcebox" id="sources"><h2 style="font-size:1rem;margin:0 0 8px">Sources &amp; attribution</h2>' +
@@ -2520,7 +2540,7 @@ function statusPill(a){
   if(a.statusPub==="scheduled") return '<span class="pill sched">Scheduled</span>';
   return '<span class="pill pub">Published</span>';
 }
-function plain(s){ return String(s).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&"); }
+function plain(s){ return String(s).replace(/<[^>]+>/g,"").replace(/\[([^\]]+)\]\(https?:\/\/[^\s)]+\)/g,"$1").replace(/^#{1,6}\s+/gm,"").replace(/&amp;/g,"&"); }
 function log(what){ historyLog.unshift({when:stampNow(), what: what}); }
 
 /* ================= Router ================= */
@@ -2814,8 +2834,5 @@ function render(keepScroll){
   else setTimeout(function(){ loadFromSupabase(); }, 60);
 })();
 </script>
-<noscript><article><h1>India-Canada CEPA Trade Deal Concluded: What Gets Cheaper, What Stays Protected and When It Starts</h1><p>India and Canada have concluded negotiations on a Comprehensive Economic Partnership Agreement (CEPA) that would eliminate or reduce tariffs on more than 95 per cent of traded goods, Prime Ministers Narendra Modi and Mark Carney announced in Ottawa on Saturday 12 December. The announcement marks a decisive reset after years of diplomatic freeze — but for shoppers and businesses, the most important word is &#x27;concluded&#x27;, not &#x27;in force&#x27;.</p><p>The two sides have finished negotiating all 18 chapters of the agreement. The text must now undergo legal scrubbing, formal signing — expected during Carney&#x27;s visit to India next year — and domestic approvals, with entry into force targeted for mid-2027, officials said. Nothing gets cheaper this month because of this deal.</p><h2>What Canada is offering</h2><p>Canada will eliminate tariffs on 97.77 per cent of its tariff lines, covering around 99.64 per cent of the total value of trade, according to officials cited in Indian and Canadian reporting. Duties on 97.16 per cent of tariff lines will be removed from the day the agreement takes effect. Tariff lines are product categories, not the same as trade value, which is why the two percentages differ.</p><p>The biggest gains are expected in labour-intensive Indian exports. Textiles and apparel tariffs of up to 18 per cent will be eliminated; gems and jewellery duties of up to 9 per cent will fall to zero; leather and footwear duties of up to 20 per cent will be eliminated immediately on entry into force. Furniture, toys and sports goods are also among the products whose Canadian tariffs will largely disappear.</p><h2>What India is offering — and protecting</h2><p>India will offer preferential market access across around 84 per cent of its tariff lines, covering approximately 96.6 per cent of bilateral trade value, officials said, with about 77 per cent becoming duty-free over five, seven and ten years. Canadian potash, crude oil, timber and maple syrup will get zero-duty access.</p><p>Both sides kept sensitive sectors out. India excluded products including dairy, poultry, meat, cereals, wine and spirits from tariff concessions, and Canada&#x27;s supply-managed sectors remain protected. Canada has also committed to promoting more than $100 billion in investment in India over the next 15 years, according to the announcements.</p><p>The two governments target bilateral trade of about US$50 billion — roughly 70 billion Canadian dollars — by 2030, up from about US$17 billion now. Those are the same target expressed in two currencies, not two different promises.</p><h2>Why it matters beyond tariffs</h2><p>Relations deteriorated sharply in 2023 after then prime minister Justin Trudeau alleged Indian agents may have been linked to the killing of Khalistani separatist Hardeep Singh Nijjar — an allegation India rejected. Saturday&#x27;s package, including a 20-point roadmap spanning defence, space, nuclear energy and mobility, is designed to institutionalise the reset with annual summit-level meetings.</p><h2>Frequently asked questions</h2><h2>When will the India-Canada CEPA take effect?
-Not yet. Negotiations concluded on 12 December 2026; legal review, signing in 2027 and domestic approvals come next, with entry into force targeted for mid-2027.</h2><h2>What gets cheaper under the deal?
-Once in force, Canadian tariffs fall on Indian textiles, clothing, jewellery, leather, footwear, furniture and toys, while India cuts duties on Canadian potash, crude oil, timber and maple syrup. Price effects depend on retailers passing savings on.</h2><h2>Which sectors stay protected?
-Sensitive products are excluded, including dairy and poultry on both sides&#x27; protected lists, so supply-managed farming is not opened to full competition.</h2><p>Sources: official announcements in Ottawa and reporting by The Hindu, Business Standard, Economic Times and Times of India, 12-13 December 2026.</p></article></noscript></body>
+<noscript><article><h1>India-Canada CEPA Trade Deal Concluded: What Gets Cheaper, What Stays Protected and When It Starts</h1><p>India and Canada have concluded negotiations on a Comprehensive Economic Partnership Agreement (CEPA) that would eliminate or reduce tariffs on more than 95 per cent of traded goods, Prime Ministers Narendra Modi and Mark Carney announced in Ottawa on Saturday 12 December. The announcement marks a decisive reset after years of diplomatic freeze — but for shoppers and businesses, the most important word is &#x27;concluded&#x27;, not &#x27;in force&#x27;.</p><p>The two sides have finished negotiating all 18 chapters of the agreement. The text must now undergo legal scrubbing, formal signing — expected during Carney&#x27;s visit to India next year — and domestic approvals, with entry into force targeted for mid-2027, officials said. Nothing gets cheaper this month because of this deal.</p><h2>What Canada is offering</h2><p>Canada will eliminate tariffs on 97.77 per cent of its tariff lines, covering around 99.64 per cent of the total value of trade, according to officials cited in Indian and Canadian reporting. Duties on 97.16 per cent of tariff lines will be removed from the day the agreement takes effect. Tariff lines are product categories, not the same as trade value, which is why the two percentages differ.</p><p>The biggest gains are expected in labour-intensive Indian exports. Textiles and apparel tariffs of up to 18 per cent will be eliminated; gems and jewellery duties of up to 9 per cent will fall to zero; leather and footwear duties of up to 20 per cent will be eliminated immediately on entry into force. Furniture, toys and sports goods are also among the products whose Canadian tariffs will largely disappear.</p><h2>What India is offering — and protecting</h2><p>India will offer preferential market access across around 84 per cent of its tariff lines, covering approximately 96.6 per cent of bilateral trade value, officials said, with about 77 per cent becoming duty-free over five, seven and ten years. Canadian potash, crude oil, timber and maple syrup will get zero-duty access.</p><p>Both sides kept sensitive sectors out. India excluded products including dairy, poultry, meat, cereals, wine and spirits from tariff concessions, and Canada&#x27;s supply-managed sectors remain protected. Canada has also committed to promoting more than $100 billion in investment in India over the next 15 years, according to the announcements.</p><p>The two governments target bilateral trade of about US$50 billion — roughly 70 billion Canadian dollars — by 2030, up from about US$17 billion now. Those are the same target expressed in two currencies, not two different promises.</p><h2>Why it matters beyond tariffs</h2><p>Relations deteriorated sharply in 2023 after then prime minister Justin Trudeau alleged Indian agents may have been linked to the killing of Khalistani separatist Hardeep Singh Nijjar — an allegation India rejected. Saturday&#x27;s package, including a 20-point roadmap spanning defence, space, nuclear energy and mobility, is designed to institutionalise the reset with annual summit-level meetings.</p><p>## When will the India-Canada CEPA take effect? Not yet. Negotiations concluded on 12 December 2026; legal review, signing in 2027 and domestic approvals come next, with entry into force targeted for mid-2027.</p><p>## What gets cheaper under the deal? Once in force, Canadian tariffs fall on Indian textiles, clothing, jewellery, leather, footwear, furniture and toys, while India cuts duties on Canadian potash, crude oil, timber and maple syrup. Price effects depend on retailers passing savings on.</p><p>## Which sectors stay protected? India excluded products including dairy, poultry, meat, cereals, wine and spirits, and Canada&#x27;s supply-managed sectors remain protected, so sensitive farming is not opened to full competition.</p><h2>Background &amp; context</h2><ul><li><a href="https://ournews.pages.dev/news/mark-carney-g20-miami-trump-trade-deals-canada/">Mark Carney Arrives at G20 Miami With Trade Deals in Hand — and a US Negotiation Unfinished</a></li><li><a href="https://ournews.pages.dev/news/india-us-interim-trade-deal-signed-tariff-rate-explained/">India-US Interim Trade Deal: Joint Statement Signed, Tariff Rate Still to Be Finalised</a></li><li><a href="https://ournews.pages.dev/news/mark-carney-canada-brazil-free-trade-talks-g20-us-tariffs/">Mark Carney Opens Canada-Brazil Free Trade Talks at G20 as US Tariff Risk Lingers</a></li></ul><p>Sources: Official announcements in Ottawa; The Hindu, Business Standard, Economic Times, Times of India, 12–13 December 2026; <a href="https://www.deccanherald.com/business/india-canada-trade-pact-almost-all-goods-to-get-duty-free-access-ottawa-to-facilitate-100-billion-in-investments-4252783" target="_blank" rel="noopener">deccanherald.com</a>; <a href="https://www.business-standard.com/amp/economy/news/india-canada-conclude-cepa-trade-deal-negotiations-tariffs-investment-126121300097_1.html" target="_blank" rel="noopener">business-standard.com</a>; <a href="https://timesofindia.indiatimes.com/business/india-business/india-canada-trade-deal-what-gets-cheaper-which-sectors-benefit-and-what-stays-protected/articleshow/136692111.cms" target="_blank" rel="noopener">timesofindia.indiatimes.com</a></p></article></noscript></body>
 </html>

@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#0a2a5e" />
 <title>TIME Person of the Year 2026: Dario Amodei Chosen | Our News</title>
-<meta name="description" id="metaDesc" content="TIME named Anthropic CEO Dario Amodei its 2026 Person of the Year. Who he is, why he was chosen and what it means for AI safety. Anthropic rise explained." />
+<meta name="description" id="metaDesc" content="TIME named Anthropic CEO Dario Amodei its 2026 Person of the Year on 10 December. Who he is, why he was chosen, and what it signals for AI safety." />
 <meta name="robots" id="robotsMeta" content="index, follow, max-image-preview:large" />
 <meta name="author" content="Our News" />
 <meta name="monetag" content="eadb71a5d1741a7780c9880af51bdb66" />
@@ -24,11 +24,11 @@
 <meta property="og:url" id="ogUrl" content="https://ournews.pages.dev/news/time-person-of-the-year-2026-dario-amodei/" />
 <meta property="og:site_name" content="Our News" />
 <meta property="og:title" id="ogTitle" content="TIME Person of the Year 2026: Dario Amodei Chosen" />
-<meta property="og:description" id="ogDesc" content="TIME named Anthropic CEO Dario Amodei its 2026 Person of the Year. Who he is, why he was chosen and what it means for AI safety. Anthropic rise explained." />
+<meta property="og:description" id="ogDesc" content="TIME named Anthropic CEO Dario Amodei its 2026 Person of the Year on 10 December. Who he is, why he was chosen, and what it signals for AI safety." />
 <meta property="og:image" id="ogImage" content="https://images.unsplash.com/photo-1697577418970-95d99b5a55cf?q=80&amp;w=1080" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" id="twTitle" content="TIME Person of the Year 2026: Dario Amodei Chosen" />
-<meta name="twitter:description" id="twDesc" content="TIME named Anthropic CEO Dario Amodei its 2026 Person of the Year. Who he is, why he was chosen and what it means for AI safety. Anthropic rise explained." />
+<meta name="twitter:description" id="twDesc" content="TIME named Anthropic CEO Dario Amodei its 2026 Person of the Year on 10 December. Who he is, why he was chosen, and what it signals for AI safety." />
 <meta name="twitter:image" id="twImage" content="https://images.unsplash.com/photo-1697577418970-95d99b5a55cf?q=80&amp;w=1080" />
 <meta property="og:image:alt" id="ogImageAlt" content="TIME Person of the Year 2026: Dario Amodei Chosen" />
 <meta property="article:publisher" content="Our News" />
@@ -699,6 +699,8 @@ body{padding-bottom:88px}
 .article .prose p{font-size:1.12rem;line-height:1.82;margin-bottom:20px;text-wrap:pretty}
 .article .prose h2{font-size:1.38rem;line-height:1.3;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--red);text-wrap:balance}
 .article .prose a{color:var(--navy-3);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.article .prose ul{margin:0 0 20px;padding-left:22px;line-height:1.75;font-size:1.05rem}
+.article .prose li{margin:0 0 8px}
 .pullquote{font-family:"Source Serif 4",Georgia,serif;font-size:1.45rem;line-height:1.45;font-weight:700;color:var(--navy);border-top:3px solid var(--red);border-bottom:1px solid var(--line);padding:18px 4px;margin:30px 0;text-wrap:balance}
 .pullquote::before{content:"\201C";color:var(--red);font-size:1.6em;line-height:0;vertical-align:-.35em;margin-right:4px}
 @media(prefers-color-scheme:dark){.pullquote{color:#cfe1ff}.article .prose a{color:#9db9ec}}
@@ -1245,7 +1247,13 @@ function parseSources(row, body){
   if(KNOWN_SOURCES[row.slug]) return KNOWN_SOURCES[row.slug];
   var line=""; (body||[]).forEach(function(x){ if(/^sources:/i.test(x.trim())) line=x.trim().replace(/^sources:\s*/i,""); });
   if(!line) return [];
-  return line.split(/;\s*/).map(function(n){ return {name:n.trim(), url:""}; }).filter(function(x){return x.name;});
+  return line.split(/;\s*/).map(function(n){
+    n=n.trim(); var m=n.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+    if(m) return {name:m[1].trim(), url:m[2]};
+    var u=n.match(/(https?:\/\/[^\s)]+)/);
+    if(u) return {name:n.replace(u[1],"").replace(/[\s\u2014\-:()]+$/,"").trim()||u[1], url:u[1]};
+    return {name:n, url:""};
+  }).filter(function(x){return x.name;});
 }
 function mapSbArticle(row, idx){
   var catRow = (row.category_id != null && SB_CAT_BY_ID[String(row.category_id)]) || row.categories || null;
@@ -1258,7 +1266,6 @@ function mapSbArticle(row, idx){
   else body = String(rawBody).split(/\n\s*\n/).map(function(s){ return s.trim(); }).filter(Boolean);
   var excerpt = row.excerpt || (body.length ? body[0].slice(0,220) : "");
   if(!body.length && excerpt) body = [excerpt];
-  body = body.map(function(x){ return x.replace(/^#{1,6}\s+/,"").trim(); }).filter(Boolean);
   var keypoints = sbStringList(row.key_points, /\n+/).flatMap(function(k){ return k.split(/\s*[•·]\s*|\s+[-–]\s+(?=[A-Z])/); }).map(function(k){return k.replace(/^#{1,6}\s+/,"").replace(/^[•·-]\s*/,"").trim();}).filter(Boolean);
   if(!keypoints.length && excerpt) keypoints = [excerpt];
   return {
@@ -2079,6 +2086,12 @@ function inlineImageHTML(img){
     ' alt="' + esc(img.alt) + '">' +
     (img.caption ? '<figcaption>' + esc(img.caption) + '</figcaption>' : '') + '</figure>';
 }
+function mdInline(t){
+  return esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,function(m,label,url){
+    var ext=url.indexOf("https://ournews.pages.dev/")!==0;
+    return '<a href="' + url.replace(/"/g,"%22") + '"' + (ext?' target="_blank" rel="noopener"':"") + '>' + label + '</a>';
+  }).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*\n]+)\*/g,"<em>$1</em>");
+}
 function proseHTML(a){
   var imgCount = 0, textCount = 0;
   return (a.body||[]).filter(function(p){ return !/^sources:/i.test(String(p).trim()) && !isNotePara(p); }).map(function(p){
@@ -2088,8 +2101,15 @@ function proseHTML(a){
       imgCount++;
       return inlineImageHTML(img);
     }
-    var t = String(p).replace(/^#{1,6}\s+/,"").trim();
-    var html = (t.length<140 && /\?$/.test(t)) ? '<h2>' + esc(t) + '</h2>' : '<p>' + t + '</p>';
+    var raw = String(p).trim();
+    var lines = raw.split(/\n+/).map(function(x){return x.trim();}).filter(Boolean);
+    if(lines.length>1 && lines.every(function(x){return /^- /.test(x);})){
+      return '<ul>' + lines.map(function(x){ return '<li>' + mdInline(x.replace(/^- +/,"")) + '</li>'; }).join("") + '</ul>';
+    }
+    var hm = raw.match(/^#{1,6}\s+(.+)$/);
+    if(hm) return '<h2>' + mdInline(hm[1].trim()) + '</h2>';
+    if(raw.length<140 && /\?$/.test(raw)) return '<h2>' + mdInline(raw) + '</h2>';
+    var html = '<p>' + mdInline(raw.replace(/\n+/g," ")) + '</p>';
     textCount++;
     if(textCount === 3 && a.keypoints && a.keypoints.length)
       html += '<aside class="pullquote">' + esc(String(a.keypoints[0]).replace(/^#{1,6}\s+/,"")) + '</aside>';
@@ -2178,7 +2198,7 @@ function viewArticle(id){
      '<div class="keypoints"><h2>Key points</h2><ul>' + a.keypoints.map(function(k){ return '<li>' + esc(String(k).replace(/^#{1,6}\s+/,"")) + '</li>'; }).join("") + '</ul></div>' +
     '<figure><img fetchpriority="high" loading="eager" decoding="async" width="800" height="500" src="' + sizedImg(a.img, 800) + '" srcset="' + srcsetImg(a.img) + '" sizes="(max-width:860px) 100vw, 800px" alt="' + esc(a.imgAlt) + '"><figcaption>' + esc(a.imgCaption) + ' (Our News)</figcaption></figure>' +
      '<div class="prose">' + proseHTML(a) + '</div>' + noteBoxHTML(a) +
-    backgroundHTML(a, rel) +
+    ((a.body||[]).some(function(p){return /^#{1,6}\s+Background\s*&\s*context/i.test(String(p).trim());}) ? "" : backgroundHTML(a, rel)) +
     '<div class="author-box">' + '<img src="' + LOGO_URL + '" alt="Our News" loading="lazy" decoding="async" style="object-fit:contain;background:#fff;padding:4px;box-sizing:border-box">' + '<div><div class="ab-name">' + esc(a.author) + '</div><div class="ab-role">' + esc(authorRole(a.author)) + ' · Our News Desk</div><p>Reporting for Our News — verified, sourced and updated as this story develops. Follow Our News for the latest ' + esc(catName(a.cat)) + ' coverage.</p><div class="ab-pub">Publisher: <strong>Our News</strong> — an independent newsroom publishing for readers in the USA, Canada and the UK. This story was produced under our <a href="/editorial/">Editorial Policy</a>; errors are handled openly under our <a href="/corrections/">Corrections Policy</a>. <a href="/about/">About Our News</a></div></div></div>' +
     faqHTML(a) +
     '<div class="sourcebox" id="sources"><h2 style="font-size:1rem;margin:0 0 8px">Sources &amp; attribution</h2>' +
@@ -2520,7 +2540,7 @@ function statusPill(a){
   if(a.statusPub==="scheduled") return '<span class="pill sched">Scheduled</span>';
   return '<span class="pill pub">Published</span>';
 }
-function plain(s){ return String(s).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&"); }
+function plain(s){ return String(s).replace(/<[^>]+>/g,"").replace(/\[([^\]]+)\]\(https?:\/\/[^\s)]+\)/g,"$1").replace(/^#{1,6}\s+/gm,"").replace(/&amp;/g,"&"); }
 function log(what){ historyLog.unshift({when:stampNow(), what: what}); }
 
 /* ================= Router ================= */
@@ -2814,5 +2834,5 @@ function render(keepScroll){
   else setTimeout(function(){ loadFromSupabase(); }, 60);
 })();
 </script>
-<noscript><article><h1>TIME Person of the Year 2026: Dario Amodei, the Anthropic Chief Warning About the AI He Is Building</h1><p>TIME magazine named Dario Amodei, co-founder and chief executive of Anthropic, its 2026 Person of the Year on Thursday, 10 December 2026. The choice puts the man behind Claude, one of the world&#x27;s most widely used AI models, on the cover of the issue that has marked each year&#x27;s most influential figure since 1927.</p><p>Why TIME chose him</p><p>Editor-in-chief Sam Jacobs framed the decision around a paradox. Again and again, the biggest stories of the year led back to AI&#x27;s exploding capabilities and, remarkably often, to Amodei himself, Jacobs wrote. More than anyone else, Amodei is the author of this dizzying moment.</p><p>For pioneering a new form of intelligence, for giving voice to the promise and the risks of this new age, and for leading an epoch-defining race, Dario Amodei is TIME&#x27;s 2026 Person of the Year, Jacobs concluded. TIME is explicit that Person of the Year recognises the person or group with the greatest influence on the year, for better or worse; it is not an honour or an award.</p><p>The cover story, by Billy Perrigo, draws on two in-depth interviews with Amodei, including an hour-long conversation at Anthropic&#x27;s San Francisco headquarters on 30 November, plus dozens of hours of interviews with more than 40 people, including co-founders and competitors, current and former colleagues, investors, AI safety experts and senior US government officials.</p><p>Who is Dario Amodei?</p><p>Amodei co-founded Anthropic after leaving OpenAI, building the company around a safety-first pitch: that frontier AI should be developed by people who study its risks as seriously as its capabilities. Anthropic&#x27;s Claude models have become central to business and government use, and the company has grown from an upstart into what TIME calls the pacesetter in a race with civilisational stakes.</p><p>What sets Amodei apart from other AI chief executives is that he has been among the loudest voices warning about the technology he sells. His essays and interviews have argued that AI could deliver transformative benefits in medicine and science while also posing severe risks if it advances faster than society&#x27;s ability to control it, from misuse by bad actors to systems behaving in ways their makers do not intend. Supporters see that candour as responsibility; critics argue the warnings also serve a company racing to build the very systems it warns about. TIME&#x27;s framing holds both readings at once: promise and risk, in one person.</p><p>A year that led back to Anthropic</p><p>The selection lands in a week that illustrates the point. Anthropic&#x27;s name runs through the other major AI stories of recent days, from new safety interventions in rival chatbots to a roughly $45 billion data centre contract whose financing pause helped send US stocks down about 3% on the same day TIME announced its choice. Few executives better embody both the scale of AI investment and the anxiety about its foundations.</p><p>TIME also named its other 2026 selections: Bad Bunny as Icon of the Year, Jalen Brunson as Athlete of the Year, Nathan Fielder as Entertainer of the Year and Sienna Spiro as Breakthrough of the Year. The 28 December Person of the Year issue reaches newsstands on Friday, 18 December.</p><p>What it signals</p><p>Person of the Year choices are a barometer of where editors believe power is moving. Naming an AI lab chief, rather than a head of state, says that in 2026 the decisions shaping work, information and security increasingly sit inside a handful of technology companies. Whether readers see Amodei as a responsible steward or as a racer marking his own homework, TIME&#x27;s argument is that understanding his views, alliances and blind spots is now essential to understanding the year.</p><p>Sources: TIME announcement via PR Newswire and Reuters, 10 December 2026.</p></article></noscript></body>
+<noscript><article><h1>TIME Person of the Year 2026: Dario Amodei, the Anthropic Chief Warning About the AI He Is Building</h1><p>TIME magazine named Dario Amodei, co-founder and chief executive of Anthropic, its 2026 Person of the Year on Thursday, 10 December 2026. The choice puts the man behind Claude, one of the world&#x27;s most widely used AI models, on the cover of the issue that has marked each year&#x27;s most influential figure since 1927.</p><h2>Why TIME chose him</h2><p>Editor-in-chief Sam Jacobs framed the decision around a paradox. Again and again, the biggest stories of the year led back to AI&#x27;s exploding capabilities and, remarkably often, to Amodei himself, Jacobs wrote. More than anyone else, Amodei is the author of this dizzying moment.</p><p>For pioneering a new form of intelligence, for giving voice to the promise and the risks of this new age, and for leading an epoch-defining race, Dario Amodei is TIME&#x27;s 2026 Person of the Year, Jacobs concluded. TIME is explicit that Person of the Year recognises the person or group with the greatest influence on the year, for better or worse; it is not an honour or an award.</p><p>The cover story, by Billy Perrigo, draws on two in-depth interviews with Amodei, including an hour-long conversation at Anthropic&#x27;s San Francisco headquarters on 30 November, plus dozens of hours of interviews with more than 40 people, including co-founders and competitors, current and former colleagues, investors, AI safety experts and senior US government officials.</p><h2>Who is Dario Amodei?</h2><p>Amodei co-founded Anthropic after leaving OpenAI, building the company around a safety-first pitch: that frontier AI should be developed by people who study its risks as seriously as its capabilities. Anthropic&#x27;s Claude models have become central to business and government use, and the company has grown from an upstart into what TIME calls the pacesetter in a race with civilisational stakes.</p><p>What sets Amodei apart from other AI chief executives is that he has been among the loudest voices warning about the technology he sells. His essays and interviews have argued that AI could deliver transformative benefits in medicine and science while also posing severe risks if it advances faster than society&#x27;s ability to control it, from misuse by bad actors to systems behaving in ways their makers do not intend. Supporters see that candour as responsibility; critics argue the warnings also serve a company racing to build the very systems it warns about. TIME&#x27;s framing holds both readings at once: promise and risk, in one person.</p><h2>A year that led back to Anthropic</h2><p>The selection lands in a week that illustrates the point. Anthropic&#x27;s name runs through the other major AI stories of recent days, to a roughly $45 billion data centre contract whose financing pause helped send US stocks down about 3% on the same day TIME announced its choice. Few executives better embody both the scale of AI investment and the anxiety about its foundations.</p><p>TIME also named its other 2026 selections: Bad Bunny as Icon of the Year, Jalen Brunson as Athlete of the Year, Nathan Fielder as Entertainer of the Year and Sienna Spiro as Breakthrough of the Year. The 28 December Person of the Year issue was due to reach newsstands on Friday, 18 December 2026.</p><h2>What it signals</h2><p>Person of the Year choices are a barometer of where editors believe power is moving. Naming an AI lab chief, rather than a head of state, says that in 2026 the decisions shaping work, information and security increasingly sit inside a handful of technology companies. Whether readers see Amodei as a responsible steward or as a racer marking his own homework, TIME&#x27;s argument is that understanding his views, alliances and blind spots is now essential to understanding the year.</p><h2>Why did TIME choose Dario Amodei?</h2><p>Editor-in-chief Sam Jacobs said the year&#x27;s biggest stories led back to AI&#x27;s exploding capabilities and, remarkably often, to Amodei himself, citing pioneering a new form of intelligence and giving voice to both its promise and its risks.</p><h2>Is Person of the Year an award?</h2><p>No. TIME states it recognises the person or group with the greatest influence on the year, for better or worse; it is not an honour or an award.</p><h2>When did the issue reach newsstands?</h2><p>The 28 December Person of the Year issue was due on newsstands on Friday, 18 December 2026.</p><h2>Background &amp; context</h2><ul><li><a href="https://ournews.pages.dev/news/anthropic-bans-claude-cryptography-breaking/">Anthropic Bans Using Claude to Break Encryption as AI Security Fears Grow</a></li><li><a href="https://ournews.pages.dev/news/why-did-stocks-fall-ai-data-center-debt-nscale/">Why Did Stocks Fall? Dow Drops 1,586 Points as AI Data Centre Debt Fears Meet Sticky Inflation</a></li><li><a href="https://ournews.pages.dev/news/anthropic-model-7-risk-uncertain-claude-users/">Anthropic Raised Its AI Risk Rating to &#x27;Uncertain&#x27; — What It Means for Claude Users</a></li></ul><p>Sources: TIME announcement via PR Newswire and Reuters</p></article></noscript></body>
 </html>
