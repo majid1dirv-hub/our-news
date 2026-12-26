@@ -2001,10 +2001,13 @@ function viewCategories(filter){
   var cat = null;
   if(filter) CATEGORIES.forEach(function(x){ if(x.slug===filter && x.slug!=="latest") cat = x; });
   if(cat && (!catVisible(cat.slug) || !catHasStories(cat.slug))) cat = null;
-  var h = '<div class="page"><h1>Explore</h1>' +
-    '<p style="color:var(--ink-2);line-height:1.6;max-width:640px;margin:8px 0 4px">News from the United States, Canada, the United Kingdom, China, Pakistan and the whole world, all in one place below.</p></div>';
+  /* Same layout as the AI News section (Majid, 26 Dec 2026): the
+     category chip row on top in the identical pill style, then the
+     Explore heading with a short two-line intro. */
   var expFlags = {usa:"\uD83C\uDDFA\uD83C\uDDF8", canada:"\uD83C\uDDE8\uD83C\uDDE6", uk:"\uD83C\uDDEC\uD83C\uDDE7", china:"\uD83C\uDDE8\uD83C\uDDF3", pakistan:"\uD83C\uDDF5\uD83C\uDDF0"};
-  h += '<nav class="filterrow" aria-label="Filter Explore by section" style="margin:10px 0"><a class="btn small' + (!cat?'':' ghost') + '" href="/explore/">' + navIcon("categories") + 'All</a>' + CATEGORIES.filter(function(c){return c.slug!=="latest"&&catVisible(c.slug)&&catHasStories(c.slug);}).map(function(c){ var lead = expFlags[c.slug] ? '<span class="country-flag" role="img" aria-label="' + esc(c.name) + ' flag" style="width:19px;height:19px;flex:0 0 19px;font-size:15px">' + expFlags[c.slug] + '</span>' : navIcon(c.slug==="sport" ? "sports" : c.slug); return '<a class="btn small' + (cat&&cat.slug===c.slug?'':' ghost') + '" href="/explore/?cat=' + c.slug + '">' + lead + esc(c.short) + '</a>';}).join("") + '</nav>';
+  var h = '<nav class="chiprow" aria-label="Filter Explore by section" style="margin-bottom:4px"><a href="/explore/"' + (!cat?' class="active"':'') + '>' + navIcon("categories") + 'All</a>' + CATEGORIES.filter(function(c){return c.slug!=="latest"&&catVisible(c.slug)&&catHasStories(c.slug);}).map(function(c){ var lead = expFlags[c.slug] ? '<span class="country-flag" role="img" aria-label="' + esc(c.name) + ' flag" style="width:19px;height:19px;flex:0 0 19px;font-size:15px">' + expFlags[c.slug] + '</span>' : navIcon(c.slug==="sport" ? "sports" : c.slug); var cls = cat&&cat.slug===c.slug ? (c.slug==="ai" ? "ai active" : "active") : (c.slug==="ai" ? "ai" : ""); return '<a href="/explore/?cat=' + c.slug + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + lead + esc(c.short) + '</a>';}).join("") + '</nav>';
+  h += '<div class="page"><h1>Explore</h1></div>' +
+    '<p class="cat-intro">Every section in one place \u2014 pick a category above, or browse all the news below.</p>';
   if(cat){
     var list = catArticles(cat.slug);
     h += '<div class="section-head"><h2><span class="bar">|</span> ' + esc(cat.name) + '</h2><a href="/section/' + cat.slug + '">Open the ' + esc(cat.short) + ' section \u2192</a></div>';
