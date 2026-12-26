@@ -2604,6 +2604,34 @@ function centerIn(box, el){
   var left = el.offsetLeft - (box.clientWidth - el.offsetWidth)/2;
   box.scrollTo({left: Math.max(0,left), behavior:"auto"});
 }
+/* Category chip rows (section pages + Explore): the selected chip must
+   be visible on load, centred in the row — e.g. opening Pakistan (near
+   the end of the row) must not leave the row scrolled back to USA.
+   Instant, row-only scrolling: the page itself never moves. */
+function centerActiveChips(){
+  document.querySelectorAll(".chiprow").forEach(function(row){
+    var act = row.querySelector("a.active");
+    if(!act || !act.getClientRects().length) return;
+    function place(){
+      var rowRect = row.getBoundingClientRect(), actRect = act.getBoundingClientRect();
+      var left = row.scrollLeft + (actRect.left - rowRect.left) - (row.clientWidth - actRect.width)/2;
+      var prevSnap = row.style.scrollSnapType, prevBehavior = row.style.scrollBehavior;
+      row.style.scrollSnapType = "none"; row.style.scrollBehavior = "auto";
+      row.scrollLeft = Math.max(0, left);
+      row.style.scrollSnapType = prevSnap; row.style.scrollBehavior = prevBehavior;
+    }
+    place();
+    /* Re-centre once layout settles (fonts/flags can shift chip widths),
+       unless the reader has already swiped the row themselves. */
+    if(!row.dataset.centerBound){
+      row.dataset.centerBound = "1";
+      ["pointerdown","touchstart","wheel"].forEach(function(ev){
+        row.addEventListener(ev, function(){ row.dataset.userScrolled = "1"; }, {passive:true});
+      });
+    }
+    requestAnimationFrame(function(){ if(!row.dataset.userScrolled) place(); });
+  });
+}
 function setActiveNav(route){
   if(!route || typeof route !== "object") route = parseRoute();
   document.body.classList.toggle("route-home", route.type === "home");
@@ -2624,6 +2652,7 @@ function setActiveNav(route){
   var nav = document.getElementById("mainNav");
   var act = nav ? nav.querySelector("a.active") : null;
   if(act && act.getClientRects().length) centerIn(nav, act);
+  centerActiveChips();
   document.querySelectorAll(".bottomnav a").forEach(function(a){
     var n = a.getAttribute("data-nav");
     var on = (n === "home" && (route.type === "home" || route.type === "article")) ||
