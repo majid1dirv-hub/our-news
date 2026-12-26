@@ -801,6 +801,33 @@ box-shadow:0 16px 40px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.14);
 .nav-icon .ic-f{fill:currentColor;fill-opacity:.16;stroke:currentColor;stroke-width:2.35;stroke-linecap:round;stroke-linejoin:round}
 a:not(.active):hover .nav-icon .ic-f,button:not(.active):hover .nav-icon .ic-f{opacity:.35}
 .navbar .country-flag{width:18px;height:18px;flex-basis:18px;font-size:14.5px}
+/* Nav restructure (Majid, 26 Dec 2026): the top category bar belongs to
+   the homepage only; inner pages use the bottom bar + section chip row. */
+body:not(.route-home) .navbar{display:none}
+.chiprow a,.filterrow a{display:inline-flex;align-items:center;gap:7px}
+.chiprow .nav-icon,.filterrow .nav-icon{width:17px;height:17px;flex:0 0 17px}
+.chiprow a.active .nav-icon,.filterrow a:not(.ghost) .nav-icon{color:var(--gold)}
+.filterrow{scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.filterrow::-webkit-scrollbar{display:none}
+.bottomnav .bn-item[data-nav="explore"] .nav-icon{color:#0b6e4f}
+.bottomnav .bn-item.active .nav-icon{color:var(--gold)}
+/* Professional search (26 Dec): topic + recent chips, highlighted
+   matches, clearer result rows. */
+.search-panel{border-top:4px solid var(--red)}
+.sr-chips{display:flex;flex-wrap:wrap;gap:7px;padding:6px 10px 10px}
+.sr-chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;min-height:36px}
+.sr-chip:hover{border-color:var(--navy-3);color:var(--navy-3)}
+.sr-chip.recent{background:transparent;color:var(--ink-2)}
+.sr-clear{border:0;background:none;color:var(--red);font:inherit;font-size:.8rem;font-weight:800;cursor:pointer;padding:7px 4px}
+.sr-item{border:1px solid transparent}
+.sr-item:hover,.sr-item:focus-visible{background:var(--chip);border-color:var(--line);outline:none}
+.sr-item mark{background:#ffe9a8;color:inherit;border-radius:3px;padding:0 1px}
+.search-page-form{display:flex;gap:8px;max-width:640px;margin:14px 0 6px}
+.search-page-form input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:999px;padding:12px 18px;font:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.search-page-form input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--navy-3)}
+.search-topics{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
+.search-topics a{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:7px 13px;font-size:.82rem;font-weight:700;min-height:36px;display:inline-flex;align-items:center}
+
 </style>
 <meta property="article:published_time" content="2026-12-14T04:43:34Z" /><meta property="article:modified_time" content="2026-12-14T04:43:34Z" /><meta property="article:author" content="Our News Desk" /><meta name="twitter:image:alt" content="Carney at G20 With Deals, US Talks Unfinished" /><link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1610141353646-14306dc6a9ab?q=80&amp;w=1080" /><script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Mark Carney Arrives at G20 Miami With Trade Deals in Hand \u2014 and a US Negotiation Unfinished", "description": "Canada has concluded deals with India and China and could become the EU's first associate member. In Miami, Mark Carney's harder problem is the unfinished trade negotiation with the United States, which still buys about 70% of Canada's goods exports.", "image": ["https://images.unsplash.com/photo-1610141353646-14306dc6a9ab?q=80&w=1080"], "datePublished": "2026-12-14T04:43:34Z", "dateModified": "2026-12-14T04:43:34Z", "author": {"@type": "Organization", "name": "Our News Desk"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Our News", "logo": {"@type": "ImageObject", "url": "https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png"}}, "mainEntityOfPage": "https://ournews.pages.dev/news/mark-carney-g20-miami-trump-trade-deals-canada/", "url": "https://ournews.pages.dev/news/mark-carney-g20-miami-trump-trade-deals-canada/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ournews.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Mark Carney Arrives at G20 Miami With Trade Deals in Hand \u2014 and a US Negotiation Unfinished", "item": "https://ournews.pages.dev/news/mark-carney-g20-miami-trump-trade-deals-canada/"}]}</script></head>
 <body>
@@ -896,9 +923,9 @@ a:not(.active):hover .nav-icon .ic-f,button:not(.active):hover .nav-icon .ic-f{o
 
 <nav class="bottomnav" aria-label="Mobile navigation">
   <a class="bn-item" href="/" data-nav="home" aria-label="Home"><span class="nav-icon" aria-hidden="true"><svg class="ic-o" viewBox="0 0 24 24"><path d="M2.8 10.6 12 2.8l9.2 7.8"/><path d="M5.2 8.8V19a1.6 1.6 0 0 0 1.6 1.6h10.4A1.6 1.6 0 0 0 18.8 19V8.8"/><path d="M9.7 20.6v-5.4a2.3 2.3 0 0 1 4.6 0v5.4"/></svg><svg class="ic-f" viewBox="0 0 24 24"><path d="M2.8 10.6 12 2.8l9.2 7.8"/><path d="M5.2 8.8V19a1.6 1.6 0 0 0 1.6 1.6h10.4A1.6 1.6 0 0 0 18.8 19V8.8"/><path d="M9.7 20.6v-5.4a2.3 2.3 0 0 1 4.6 0v5.4"/></svg></span><span class="bn-label">Home</span></a>
+  <a class="bn-item" href="/explore/" data-nav="explore" aria-label="Explore"><span class="nav-icon" aria-hidden="true"><svg class="ic-o" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="m15.8 8.2-1.9 5.7-5.7 1.9 1.9-5.7Z"/><circle cx="12" cy="12" r=".8"/></svg><svg class="ic-f" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="m15.8 8.2-1.9 5.7-5.7 1.9 1.9-5.7Z"/><circle cx="12" cy="12" r=".8"/></svg></span><span class="bn-label">Explore</span></a>
   <a class="bn-item" href="/section/ai/" data-nav="ai" aria-label="AI News"><span class="nav-icon" aria-hidden="true"><svg class="ic-o" viewBox="0 0 24 24"><path d="M10.5 3c.5 4.6 2.9 7 7.5 7.5-4.6.5-7 2.9-7.5 7.5-.5-4.6-2.9-7-7.5-7.5C7.6 10 10 7.6 10.5 3z"/><path d="M18.5 14.6c.22 2.05 1.13 2.96 3.18 3.18-2.05.22-2.96 1.13-3.18 3.18-.22-2.05-1.13-2.96-3.18-3.18 2.05-.22 2.96-1.13 3.18-3.18z"/></svg><svg class="ic-f" viewBox="0 0 24 24"><path d="M10.5 3c.5 4.6 2.9 7 7.5 7.5-4.6.5-7 2.9-7.5 7.5-.5-4.6-2.9-7-7.5-7.5C7.6 10 10 7.6 10.5 3z"/><path d="M18.5 14.6c.22 2.05 1.13 2.96 3.18 3.18-2.05.22-2.96 1.13-3.18 3.18-.22-2.05-1.13-2.96-3.18-3.18 2.05-.22 2.96-1.13 3.18-3.18z"/></svg></span><span class="bn-label">AI News</span></a>
   <a class="bn-item" href="/section/latest/" data-nav="category/latest" aria-label="Latest News"><span class="nav-icon" aria-hidden="true"><svg class="ic-o" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 7.2V12l3.4 2.1"/></svg><svg class="ic-f" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 7.2V12l3.4 2.1"/></svg></span><span class="bn-label">Latest</span></a>
-  <button type="button" class="bn-item" id="bnSearch" aria-haspopup="dialog" aria-label="Search"><span class="nav-icon" aria-hidden="true"><svg class="ic-o" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 5 5"/></svg><svg class="ic-f" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 5 5"/></svg></span><span class="bn-label">Search</span></button>
 </nav>
 
 <div class="search-overlay" id="searchOverlay" hidden>
@@ -1783,8 +1810,11 @@ function chipRowHTML(active){
   var flags = {usa:"\uD83C\uDDFA\uD83C\uDDF8", canada:"\uD83C\uDDE8\uD83C\uDDE6", uk:"\uD83C\uDDEC\uD83C\uDDE7", china:"\uD83C\uDDE8\uD83C\uDDF3", pakistan:"\uD83C\uDDF5\uD83C\uDDF0"};
   var items = CATEGORIES.filter(function(c){ return catVisible(c.slug) && catHasStories(c.slug); });
   if(!items.length) return "";
-  return '<nav class="chiprow" aria-label="Browse sections" style="margin-bottom:4px">' + items.map(function(c){
-    var lead = flags[c.slug] ? '<span class="country-flag" role="img" aria-label="' + esc(c.name) + ' flag" style="width:19px;height:19px;flex:0 0 19px;font-size:15px;margin-right:7px">' + flags[c.slug] + '</span>' : "";
+  /* All first, then AI, then every other section — each with its icon
+     (flag for countries, professional line icon for the rest). */
+  var allChip = '<a href="/explore/"' + (!active ? ' class="active"' : '') + '>' + navIcon("categories") + 'All</a>';
+  return '<nav class="chiprow" aria-label="Browse sections" style="margin-bottom:4px">' + allChip + items.map(function(c){
+    var lead = flags[c.slug] ? '<span class="country-flag" role="img" aria-label="' + esc(c.name) + ' flag" style="width:19px;height:19px;flex:0 0 19px;font-size:15px">' + flags[c.slug] + '</span>' : navIcon(c.slug==="sport" ? "sports" : c.slug);
     var cls = c.slug===active ? (c.slug==="ai" ? "ai active" : "active") : (c.slug==="ai" ? "ai" : "");
     return '<a href="/section/' + c.slug + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + lead + esc(c.short) + '</a>';
   }).join("") + '</nav>';
@@ -1973,7 +2003,8 @@ function viewCategories(filter){
   if(cat && (!catVisible(cat.slug) || !catHasStories(cat.slug))) cat = null;
   var h = '<div class="page"><h1>Explore</h1>' +
     '<p style="color:var(--ink-2);line-height:1.6;max-width:640px;margin:8px 0 4px">News from the United States, Canada, the United Kingdom, China, Pakistan and the whole world, all in one place below.</p></div>';
-  h += '<nav class="filterrow" aria-label="Filter Explore by section" style="margin:10px 0"><a class="btn small' + (!cat?'':' ghost') + '" href="/categories">All</a>' + CATEGORIES.filter(function(c){return c.slug!=="latest"&&catHasStories(c.slug);}).map(function(c){return '<a class="btn small' + (cat&&cat.slug===c.slug?'':' ghost') + '" href="/categories?cat=' + c.slug + '">' + esc(c.short) + '</a>';}).join("") + '</nav>';
+  var expFlags = {usa:"\uD83C\uDDFA\uD83C\uDDF8", canada:"\uD83C\uDDE8\uD83C\uDDE6", uk:"\uD83C\uDDEC\uD83C\uDDE7", china:"\uD83C\uDDE8\uD83C\uDDF3", pakistan:"\uD83C\uDDF5\uD83C\uDDF0"};
+  h += '<nav class="filterrow" aria-label="Filter Explore by section" style="margin:10px 0"><a class="btn small' + (!cat?'':' ghost') + '" href="/explore/">' + navIcon("categories") + 'All</a>' + CATEGORIES.filter(function(c){return c.slug!=="latest"&&catVisible(c.slug)&&catHasStories(c.slug);}).map(function(c){ var lead = expFlags[c.slug] ? '<span class="country-flag" role="img" aria-label="' + esc(c.name) + ' flag" style="width:19px;height:19px;flex:0 0 19px;font-size:15px">' + expFlags[c.slug] + '</span>' : navIcon(c.slug==="sport" ? "sports" : c.slug); return '<a class="btn small' + (cat&&cat.slug===c.slug?'':' ghost') + '" href="/explore/?cat=' + c.slug + '">' + lead + esc(c.short) + '</a>';}).join("") + '</nav>';
   if(cat){
     var list = catArticles(cat.slug);
     h += '<div class="section-head"><h2><span class="bar">|</span> ' + esc(cat.name) + '</h2><a href="/section/' + cat.slug + '">Open the ' + esc(cat.short) + ' section \u2192</a></div>';
@@ -2230,18 +2261,38 @@ function viewArticle(id){
 }
 function authorRole(name){ for(var i=0;i<AUTHORS.length;i++) if(AUTHORS[i].name===name) return AUTHORS[i].role; return "Newsroom"; }
 
+/* Search engine shared by the overlay and the results page: every
+   word must match somewhere (title, excerpt, tags, section), title
+   matches rank first, then newest. */
+function searchArticles(q){
+  var terms = (q || "").toLowerCase().split(/\s+/).filter(Boolean);
+  if(!terms.length) return [];
+  return published().map(function(a){
+    var title = plain(a.title).toLowerCase();
+    var hay = title + " " + plain(a.excerpt).toLowerCase() + " " + a.tags.join(" ").toLowerCase() + " " + catName(a.cat).toLowerCase();
+    var score = 0;
+    for(var i=0;i<terms.length;i++){
+      if(hay.indexOf(terms[i]) < 0) return null;
+      if(title.indexOf(terms[i]) >= 0) score += 3;
+      if(catName(a.cat).toLowerCase().indexOf(terms[i]) >= 0) score += 1;
+    }
+    return {a:a, score:score};
+  }).filter(Boolean).sort(function(x,y){ return y.score - x.score || pubTime(y.a) - pubTime(x.a); }).map(function(x){ return x.a; });
+}
+var SEARCH_TOPICS = ["AI","USA","Canada","UK","China","World","Business","Sport","Trending"];
 function viewSearch(q){
   q = (q || "").trim();
-  var res = [];
-  if(q){
-    var ql = q.toLowerCase();
-    res = published().filter(function(a){
-      return (a.title + " " + a.excerpt + " " + a.tags.join(" ") + " " + catName(a.cat)).toLowerCase().indexOf(ql) >= 0;
-    });
-  }
-  var h = '<div class="page"><h1>Search Results</h1><p style="color:var(--ink-2)">' + (q ? (res.length + (res.length===1 ? ' story matches' : ' stories match') + ' \u201c' + esc(q) + '\u201d') : 'Type a keyword above to search Our News.') + '</p></div>';
+  var res = q ? searchArticles(q) : [];
+  var h = '<div class="page"><h1>Search Our News</h1>' +
+    '<form class="search-page-form" action="/search/" method="get" role="search"><label class="sr-only" for="searchPageInput">Search news</label><input type="search" id="searchPageInput" name="q" value="' + esc(q) + '" placeholder="Search news, topics and sections\u2026" autocomplete="off"><button type="submit" class="btn">Search</button></form>' +
+    '<div class="search-topics" aria-label="Popular searches">' + SEARCH_TOPICS.map(function(t){ return '<a href="/search/?q=' + encodeURIComponent(t) + '">' + esc(t) + '</a>'; }).join("") + '</div>' +
+    '<p style="color:var(--ink-2);margin-top:10px" role="status">' + (q ? (res.length + (res.length===1 ? ' story matches' : ' stories match') + ' \u201c' + esc(q) + '\u201d \u2014 best matches first.') : 'Type a keyword to search every Our News story, or pick a topic above.') + '</p></div>';
   if(res.length) h += '<div class="grid c3 stack" style="margin-top:14px">' + res.map(function(a){ return cardHTML(a); }).join("") + '</div>';
-  else if(q) h += '<div class="panel" style="margin-top:14px"><h2>Nothing found</h2><p style="color:var(--ink-2)">Try a different keyword \u2014 for example \u201cAI\u201d, \u201cBig Ben\u201d, \u201cPremier League\u201d or \u201cToronto\u201d.</p></div>';
+  else if(q){
+    h += '<div class="panel" style="margin-top:14px"><h2>Nothing found for \u201c' + esc(q) + '\u201d</h2><p style="color:var(--ink-2)">Check the spelling, try fewer words, or browse the latest stories below.</p></div>';
+    var latest = published().slice().sort(function(x,y){ return pubTime(y)-pubTime(x); }).slice(0,6);
+    if(latest.length) h += '<div class="section-head" style="margin-top:24px"><h2><span class="bar">|</span> Latest Stories</h2></div><div class="grid c3" style="margin-top:14px">' + latest.map(function(a){ return cardHTML(a); }).join("") + '</div>';
+  }
   return h;
 }
 
@@ -2552,6 +2603,7 @@ function centerIn(box, el){
 }
 function setActiveNav(route){
   if(!route || typeof route !== "object") route = parseRoute();
+  document.body.classList.toggle("route-home", route.type === "home");
   var topPath = "/";
   if(route.type === "category") topPath = "/section/" + route.slug;
   else if(route.type === "categories") topPath = "/categories";
@@ -2572,6 +2624,7 @@ function setActiveNav(route){
   document.querySelectorAll(".bottomnav a").forEach(function(a){
     var n = a.getAttribute("data-nav");
     var on = (n === "home" && (route.type === "home" || route.type === "article")) ||
+             (n === "explore" && route.type === "categories") ||
              (n === "ai" && route.type === "category" && route.slug === "ai") ||
              (n === "category/latest" && route.type === "category" && route.slug === "latest");
     a.classList.toggle("active", on);
@@ -2765,24 +2818,46 @@ function render(keepScroll){
   var sInput = document.getElementById("searchOverlayInput");
   var sResults = document.getElementById("searchResults");
   var bnSearch = document.getElementById("bnSearch");
-  function srRow(a){
-    return '<a class="sr-item" href="/news/' + a.id + '"><img loading="lazy" decoding="async" width="58" height="44" src="' + sizedImg(a.img, 320) + '" alt=""><span><span class="sr-t">' + plain(a.title) + '</span><span class="sr-m">' + esc(catName(a.cat)) + ' \u00b7 ' + esc(a.dateLabel) + '</span></span></a>';
+  function srHighlight(text, q){
+    var out = esc(plain(text));
+    (q || "").split(/\s+/).filter(Boolean).forEach(function(t){
+      var safe = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      out = out.replace(new RegExp("(" + safe + ")", "ig"), "<mark>$1</mark>");
+    });
+    return out;
+  }
+  function recentSearches(){
+    try { var r = JSON.parse(localStorage.getItem("ourNewsRecentSearches") || "[]"); return Array.isArray(r) ? r.slice(0,5) : []; } catch(e){ return []; }
+  }
+  function saveRecentSearch(q){
+    q = (q || "").trim(); if(!q) return;
+    try {
+      var r = recentSearches().filter(function(x){ return x.toLowerCase() !== q.toLowerCase(); });
+      r.unshift(q);
+      localStorage.setItem("ourNewsRecentSearches", JSON.stringify(r.slice(0,5)));
+    } catch(e){}
+  }
+  function srRow(a, q){
+    return '<a class="sr-item" href="/news/' + a.id + '"><img loading="lazy" decoding="async" width="58" height="44" src="' + sizedImg(a.img, 320) + '" alt=""><span><span class="sr-t">' + srHighlight(a.title, q) + '</span><span class="sr-m">' + esc(catName(a.cat)) + ' \u00b7 ' + esc(a.dateLabel) + '</span></span></a>';
   }
   function renderSearchResults(){
     var q = sInput.value.trim();
     if(!q){
+      var recents = recentSearches();
+      var html = "";
+      if(recents.length) html += '<div class="sr-head">Recent searches</div><div class="sr-chips">' + recents.map(function(r){ return '<button type="button" class="sr-chip recent" data-q="' + esc(r) + '">' + esc(r) + '</button>'; }).join("") + '<button type="button" class="sr-clear" id="srClear">Clear</button></div>';
+      html += '<div class="sr-head">Popular topics</div><div class="sr-chips">' + SEARCH_TOPICS.map(function(t){ return '<button type="button" class="sr-chip" data-q="' + esc(t) + '">' + esc(t) + '</button>'; }).join("") + '</div>';
       var top = published().slice().sort(function(x,y){ return y.trend - x.trend; }).slice(0,5);
-      sResults.innerHTML = '<div class="sr-head">Trending now</div>' + top.map(srRow).join("");
+      html += '<div class="sr-head">Trending now</div>' + top.map(function(a){ return srRow(a, ""); }).join("");
+      sResults.innerHTML = html;
       return;
     }
-    var ql = q.toLowerCase();
-    var res = published().filter(function(a){
-      return (a.title + " " + a.excerpt + " " + a.tags.join(" ") + " " + catName(a.cat)).toLowerCase().indexOf(ql) >= 0;
-    }).slice(0,8);
+    var all = searchArticles(q);
+    var res = all.slice(0,8);
     sResults.innerHTML = (res.length
-      ? '<div class="sr-head">' + res.length + (res.length===1 ? ' story' : ' stories') + ' matching \u201c' + esc(q) + '\u201d</div>' + res.map(srRow).join("")
-      : '<div class="sr-empty">No stories match \u201c' + esc(q) + '\u201d yet. Try \u201cAI\u201d, a country name, or a broader keyword.</div>') +
-      '<a class="sr-all" href="/search?q=' + encodeURIComponent(q) + '">See all results for \u201c' + esc(q) + '\u201d \u2192</a>';
+      ? '<div class="sr-head">' + all.length + (all.length===1 ? ' story' : ' stories') + ' matching \u201c' + esc(q) + '\u201d</div>' + res.map(function(a){ return srRow(a, q); }).join("")
+      : '<div class="sr-empty">No stories match \u201c' + esc(q) + '\u201d yet. Try fewer words, \u201cAI\u201d, or a country name.</div>') +
+      '<a class="sr-all" href="/search/?q=' + encodeURIComponent(q) + '">See all results for \u201c' + esc(q) + '\u201d \u2192</a>';
   }
   function openSearch(){
     renderSearchResults();
@@ -2805,12 +2880,27 @@ function render(keepScroll){
   document.getElementById("searchClose").addEventListener("click", closeSearch);
   document.getElementById("searchBackdrop").addEventListener("click", closeSearch);
   sInput.addEventListener("input", renderSearchResults);
-  sResults.addEventListener("click", function(e){ if(e.target.closest && e.target.closest("a")) closeSearch(); });
+  sResults.addEventListener("click", function(e){
+    var chip = e.target.closest && e.target.closest(".sr-chip");
+    if(chip){ sInput.value = chip.getAttribute("data-q") || ""; renderSearchResults(); sInput.focus(); return; }
+    if(e.target.id === "srClear"){ try{ localStorage.removeItem("ourNewsRecentSearches"); }catch(err){} renderSearchResults(); return; }
+    if(e.target.closest && e.target.closest("a")){ saveRecentSearch(sInput.value); closeSearch(); }
+  });
+  sOverlay.addEventListener("keydown", function(e){
+    if(e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    var items = Array.prototype.slice.call(sResults.querySelectorAll(".sr-item"));
+    if(!items.length) return;
+    e.preventDefault();
+    var idx = items.indexOf(document.activeElement);
+    var next = e.key === "ArrowDown" ? Math.min(idx + 1, items.length - 1) : Math.max(idx - 1, 0);
+    items[next].focus();
+  });
   document.getElementById("searchOverlayForm").addEventListener("submit", function(e){
     e.preventDefault();
     var q = sInput.value.trim();
+    saveRecentSearch(q);
     closeSearch();
-    if(q) navigateTo("/search?q=" + encodeURIComponent(q));
+    if(q) navigateTo("/search/?q=" + encodeURIComponent(q));
   });
   document.addEventListener("keydown", function(e){
     if(e.key === "Escape") closeSearch();
