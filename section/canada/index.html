@@ -855,7 +855,7 @@ a:not(.active):hover .nav-icon .ic-f,button:not(.active):hover .nav-icon .ic-f{o
 </header>
 
 <main>
-  <div class="wrap" id="app" tabindex="-1"></div>
+  <div class="wrap" id="app" tabindex="-1"><!--HOME-STATIC-START--><div class="page"><h1>Canada News</h1><p>Latest news from Canada: politics, trade, business and national stories, reported for readers in Canada, the United States and the United Kingdom.</p><h2>Latest stories</h2><ul><li><a href="/news/alberta-data-breach-350000-what-to-do/">Alberta Data Breach May Affect 350,000 People: What Residents Should Do Now</a> — Alberta says about 350,000 people may be affected by a government systems breach involving social insurance and health numbers, and warns residents about scams.</li><li><a href="/news/canada-supreme-court-random-traffic-stops-racial-profiling-ruling/">Canada Supreme Court Strikes Down Quebec Random Traffic Stop Law Over Racial Profiling Risk</a> — Canada&#x27;s Supreme Court struck down Quebec&#x27;s random traffic-stop law on 18 December 2026, ruling it violates rights against arbitrary detention and to equality. Similar laws in other provinces remain on the books for now.</li><li><a href="/news/canada-us-tariff-deal-almost-there-january-1-50-percent-auto-tariff/">Canada-US Tariff Deal &#x27;Almost There&#x27; as 1 January 50% Auto Tariff Threat Looms</a> — Mark Carney says a Canada-US tariff deal is almost there but may not be final until the new year, leaving a threatened 50% tariff on Canadian vehicles from 1 January hanging over talks.</li><li><a href="/news/mark-carney-canada-brazil-free-trade-talks-g20-us-tariffs/">Mark Carney Opens Canada-Brazil Free Trade Talks at G20 as US Tariff Risk Lingers</a> — Canada and Brazil have launched free trade negotiations and a wider framework with Mexico, while a Korea AI deal was also signed. But Prime Minister Mark Carney said no progress was made with Washington on tariffs.</li><li><a href="/news/mark-carney-g20-miami-trump-trade-deals-canada/">Mark Carney Arrives at G20 Miami With Trade Deals in Hand — and a US Negotiation Unfinished</a> — Canada has concluded deals with India and China and could become the EU&#x27;s first associate member. In Miami, Mark Carney&#x27;s harder problem is the unfinished trade negotiation with the United States, which still buys about 70% of Canada&#x27;s goods exports.</li><li><a href="/news/india-canada-cepa-trade-deal-concluded-what-gets-cheaper/">India-Canada CEPA Trade Deal Concluded: What Gets Cheaper, What Stays Protected and When It Starts</a> — India and Canada have concluded negotiations on a trade pact cutting tariffs on over 95% of traded goods. But concluded is not in force: legal review, signing and approvals come first, with entry targeted for mid-2027.</li><li><a href="/news/us-bar-canada-military-exercises-arctic/">US Moves to Bar Canada From Selected Military Exercises as McGuinty Sets Out Arctic Roadmap</a> — The Pentagon moved to exclude Canadian forces from selected US-hosted military exercises in December 2026, deepening tensions as Ottawa unveiled more than C$35 billion in Arctic defence investment.</li><li><a href="/news/canada-extortion-crackdown-167-removed/">Canada Removes 167 in Extortion Crackdown Targeting Gangs Preying on Businesses</a> — Canada removed 167 foreign nationals with suspected links to extortion networks and issued 245 removal orders as of 26 November 2026, the CBSA said, as a crackdown on gangs targeting business owners intensified.</li><li><a href="/news/canada-ai-hack-125000-documents-global-safety-board/">Canada Says AI-Assisted Hack Hit 125,000 Documents as Ottawa Calls for a Global AI Safety Board</a> — Ottawa said an AI-enabled breach of its export-permit system affected about 125,000 documents and roughly 4,600 people and organisations, and its AI minister called for a world safety board to be set up very quickly.</li></ul></div><!--HOME-STATIC-END--></div>
 </main>
 
 <footer>
@@ -1896,11 +1896,11 @@ function viewHome(){
   /* Most popular = highest reader interest (trend), hero stories excluded */
   var popular = published().filter(function(a){ return heroPool.indexOf(a) < 0; }).sort(function(x,y){ return y.trend - x.trend; });
   if(!popular.length) popular = published().filter(function(a){ return a.id !== lead.id; }).sort(function(x,y){ return y.trend - x.trend; });
-  var h = '';
+  var h = '<h1 class="sr-only">Latest USA, Canada, UK &amp; World News</h1>';
   h += '<section class="hero-carousel" id="heroCarousel" aria-label="Top stories" aria-roledescription="carousel">' +
     '<div class="hero-track" id="heroTrack">' +
     heroPool.map(function(a, idx){
-      var hTag = idx===0 ? 'h1' : 'h2';
+      var hTag = 'h2';
       return '<article class="hero-slide"><img class="bg" ' + (idx===0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"') + ' decoding="async" width="800" height="500" src="' + sizedImg(a.img, 720) + '" srcset="' + srcsetImg(a.img) + '" sizes="100vw" alt="' + esc(a.imgAlt) + '">' +
       '<div class="overlay"><span class="kicker"><span class="cat-tag" style="position:static;background:' + catColor(a.cat) + '">' + esc(catName(a.cat)) + '</span><span class="status-tag">' + (idx===0 ? 'Top Story' : 'Featured') + '</span></span>' +
       '<' + hTag + '><a href="/news/' + a.id + '" style="color:#fff">' + a.title + '</a></' + hTag + '>' + metaLine(a) +
@@ -2600,8 +2600,8 @@ function render(keepScroll){
     try { history.replaceState(null, "", route.cleanPath); route = parseRoute(); } catch(e){}
   }
   var html = "", a = null;
-  var DEFAULT_TITLE = "Our News \u2014 Latest USA, Canada, UK, World & AI News";
-  var DEFAULT_DESC = "Trusted international news for the USA, Canada and the UK: AI, politics, business, technology, sport and trending world stories, verified daily.";
+  var DEFAULT_TITLE = "World News Today: Latest USA, UK & AI News | Our News";
+  var DEFAULT_DESC = "World news today for the USA, Canada and UK: latest AI, politics, business, technology, sport and trending global stories, verified and updated daily.";
   var DEFAULT_IMG = "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80";
   var seo = {title: DEFAULT_TITLE, desc: DEFAULT_DESC, url: SITE_ORIGIN + "/", image: DEFAULT_IMG, ogType: "website", noindex: false};
   var prerenderedTitle = document.title;

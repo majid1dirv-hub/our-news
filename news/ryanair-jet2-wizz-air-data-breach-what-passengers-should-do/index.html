@@ -855,7 +855,7 @@ a:not(.active):hover .nav-icon .ic-f,button:not(.active):hover .nav-icon .ic-f{o
 </header>
 
 <main>
-  <div class="wrap" id="app" tabindex="-1"></div>
+  <div class="wrap" id="app" tabindex="-1"><!--HOME-STATIC-START--><!--HOME-STATIC-END--></div>
 </main>
 
 <footer>
@@ -1896,11 +1896,11 @@ function viewHome(){
   /* Most popular = highest reader interest (trend), hero stories excluded */
   var popular = published().filter(function(a){ return heroPool.indexOf(a) < 0; }).sort(function(x,y){ return y.trend - x.trend; });
   if(!popular.length) popular = published().filter(function(a){ return a.id !== lead.id; }).sort(function(x,y){ return y.trend - x.trend; });
-  var h = '';
+  var h = '<h1 class="sr-only">Latest USA, Canada, UK &amp; World News</h1>';
   h += '<section class="hero-carousel" id="heroCarousel" aria-label="Top stories" aria-roledescription="carousel">' +
     '<div class="hero-track" id="heroTrack">' +
     heroPool.map(function(a, idx){
-      var hTag = idx===0 ? 'h1' : 'h2';
+      var hTag = 'h2';
       return '<article class="hero-slide"><img class="bg" ' + (idx===0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"') + ' decoding="async" width="800" height="500" src="' + sizedImg(a.img, 720) + '" srcset="' + srcsetImg(a.img) + '" sizes="100vw" alt="' + esc(a.imgAlt) + '">' +
       '<div class="overlay"><span class="kicker"><span class="cat-tag" style="position:static;background:' + catColor(a.cat) + '">' + esc(catName(a.cat)) + '</span><span class="status-tag">' + (idx===0 ? 'Top Story' : 'Featured') + '</span></span>' +
       '<' + hTag + '><a href="/news/' + a.id + '" style="color:#fff">' + a.title + '</a></' + hTag + '>' + metaLine(a) +
@@ -2600,8 +2600,8 @@ function render(keepScroll){
     try { history.replaceState(null, "", route.cleanPath); route = parseRoute(); } catch(e){}
   }
   var html = "", a = null;
-  var DEFAULT_TITLE = "Our News \u2014 Latest USA, Canada, UK, World & AI News";
-  var DEFAULT_DESC = "Trusted international news for the USA, Canada and the UK: AI, politics, business, technology, sport and trending world stories, verified daily.";
+  var DEFAULT_TITLE = "World News Today: Latest USA, UK & AI News | Our News";
+  var DEFAULT_DESC = "World news today for the USA, Canada and UK: latest AI, politics, business, technology, sport and trending global stories, verified and updated daily.";
   var DEFAULT_IMG = "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80";
   var seo = {title: DEFAULT_TITLE, desc: DEFAULT_DESC, url: SITE_ORIGIN + "/", image: DEFAULT_IMG, ogType: "website", noindex: false};
   var prerenderedTitle = document.title;

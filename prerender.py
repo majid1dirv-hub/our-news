@@ -1,7 +1,7 @@
 import subprocess, json, html, os, re
 from datetime import datetime, timezone, timedelta
 REF="gtaqnajuueosfgqpanoh"; BASE="https://ournews.pages.dev"
-q="select title,slug,excerpt,body,hero_image_url,published_at,seo_title,seo_description from articles where status='published' order by published_at desc;"
+q="select title,slug,excerpt,body,hero_image_url,published_at,seo_title,seo_description,category_id from articles where status='published' order by published_at desc;"
 r=subprocess.run(["python3","/home/hatch/workspace/custom-connectors/custom.supabase/bin/supabase_api.py","POST",f"/v1/projects/{REF}/database/query",json.dumps({"query":q})],capture_output=True,text=True)
 arts=json.loads(r.stdout[r.stdout.index('['):])
 repo=os.path.expanduser("~/workspace/our-news-repo")
@@ -10,6 +10,48 @@ paths=["index.html","sw.js","sitemap.xml","robots.txt","feed.xml","news-sitemap.
 # SPA routes get real folders: Cloudflare Pages rewrites to /index.html
 # 308-redirect to / (clean-URL handling), so _redirects cannot serve them.
 def esc(s): return html.escape(s or "",quote=True)
+
+# --- Static homepage/section text (26 Dec 2026, Rankify audit) ---
+# The homepage shell used to ship an empty #app: H1 and headlines only
+# existed after JavaScript ran, so simple crawlers saw word count 0 and
+# no H1. Prerender now fills a marked static block in index.html with
+# the real H1, intro and latest headlines (title + excerpt + link).
+# The live JS replaces #app on load, so readers see the normal hero
+# homepage; crawlers/no-JS readers get genuine readable news text.
+# Every other prerendered page gets the block stripped (or its own
+# section list) so homepage text never leaks onto article pages.
+CAT_ID={1:"ai",2:"usa",3:"canada",4:"uk",5:"world",6:"business",7:"sport",8:"pakistan",9:"china",10:"trending"}
+def _static_items(items):
+    lis="".join(f'<li><a href="/news/{a["slug"]}/">{esc(a["title"])}</a> — {esc(a.get("excerpt") or "")}</li>' for a in items)
+    return f"<ul>{lis}</ul>"
+def _inject_static(page,block):
+    return re.sub(r"<!--HOME-STATIC-START-->.*?<!--HOME-STATIC-END-->",
+                  lambda m:"<!--HOME-STATIC-START-->"+block+"<!--HOME-STATIC-END-->",
+                  page,count=1,flags=re.S)
+def _home_block():
+    intro=("World news today from Our News: the latest headlines for readers in the USA, Canada and the "
+           "United Kingdom, covering artificial intelligence, politics, business, technology, sport and "
+           "the trending global stories people are searching for now. Every story is researched from "
+           "named, reputable sources, checked before publication and updated as verified facts change. "
+           "Start with the newest headlines below, or browse a section: AI news, USA news, Canada news, "
+           "UK news, world news, business and finance, sport, Pakistan, China and trending stories.")
+    links=('<p>Browse: <a href="/section/ai/">AI News</a> · <a href="/section/usa/">USA</a> · '
+           '<a href="/section/canada/">Canada</a> · <a href="/section/uk/">UK</a> · '
+           '<a href="/section/world/">World</a> · <a href="/section/business/">Business</a> · '
+           '<a href="/section/sport/">Sport</a> · <a href="/section/latest/">Latest News</a></p>')
+    return (f'<div class="page"><h1>Latest USA, Canada, UK &amp; World News</h1><p>{intro}</p>'
+            f'<h2>Latest headlines</h2>{_static_items(arts[:12])}{links}</div>')
+def _section_block(slug,title,desc):
+    name=title.split(":")[0].strip()
+    if slug in ("latest","explore","categories"):
+        items=arts[:12]
+    else:
+        items=[a for a in arts if CAT_ID.get(a.get("category_id"))==slug][:12]
+    if not items:
+        items=arts[:6]
+    return f'<div class="page"><h1>{esc(name)}</h1><p>{esc(desc)}</p><h2>Latest stories</h2>{_static_items(items)}</div>'
+open(os.path.join(repo,"index.html"),"w").write(_inject_static(shell,_home_block()))
+shell=_inject_static(shell,"")
 SPA_ROUTES={'latest': ('Latest News: USA, Canada, UK, World & AI Updates', 'The latest Our News stories from the USA, Canada, the UK and around the world, newest first, with AI, politics, business and trending coverage.'), 'explore': ('Explore All Sections: USA, Canada, UK & AI News', 'Explore every Our News section in one place: AI, USA, Canada, UK, China, world, business, sport, trending and latest stories, updated daily.'), 'categories': ('News Categories: AI, USA, Canada, UK & World News', 'Browse Our News by category: AI, USA, Canada, UK, China, world, business and finance, sport, Pakistan, trending and the latest stories daily.'), 'about': ('About Our News: Trusted USA, Canada & UK Coverage', 'About Our News: who we are, how stories are researched from named reputable sources, and our standards for accuracy, corrections and transparency.'), 'contact': ('Contact Our News: Tips, Corrections & Advertising', 'Contact Our News by email with news tips, corrections, feedback or advertising enquiries. We read every message and reply where a response is needed.'), 'editorial': ('Editorial Policy: Accuracy, Sources, Independence', 'Our News editorial policy: how we verify facts, attribute sources, separate news from opinion, handle allegations and keep coverage independent.'), 'corrections': ('Corrections Policy: How Our News Fixes Errors', 'How Our News corrects errors: report a mistake, what we check, how updates are labelled and how readers can see exactly what changed in a story.'), 'privacy': ('Privacy Policy: Data, Cookies and Analytics', 'Our News privacy policy: what data the site collects, how analytics and cookies are used, the current advertising status and how to contact us.'), 'terms': ('Terms & Conditions for Using the Our News Website', 'Terms for using Our News: acceptable use, copyright in our articles and images, external links, advertising enquiries and changes to these terms.'), 'faq': ('FAQ: About Our News, Sources & Corrections', 'Answers about Our News: what we cover, how stories are verified and sourced, how corrections work, advertising status and how to contact the newsroom.'), 'sitemap': ('Sitemap: All Our News Sections & Latest Articles', 'The Our News sitemap: every section and published article in one place, from AI, USA, Canada and UK news to world, business and sport coverage.'), 'search': ('Search Our News: Find USA, Canada, UK & AI News', 'Search Our News for stories on AI, the USA, Canada, the UK, China, world events, business, sport and trending topics, with newest results first.'), 'section/latest': ('Latest News: USA, Canada, UK, World & AI Updates', 'The latest Our News stories from the USA, Canada, the UK and around the world, newest first, with AI, politics, business and trending coverage.')}
 def set_meta(page,title,desc,url):
     page=re.sub(r"<title>.*?</title>",f"<title>{esc(title)} | Our News</title>",page,count=1,flags=re.S)
@@ -23,6 +65,8 @@ def set_meta(page,title,desc,url):
     return page
 for route,(title,desc) in SPA_ROUTES.items():
     page=set_meta(shell,title,desc,f"{BASE}/section/latest/" if route=="latest" else f"{BASE}/{route}/")
+    if route in ("latest","explore","categories","section/latest"):
+        page=_inject_static(page,_section_block("latest" if route in ("latest","section/latest") else route,title,desc))
     if route=="search":
         page=page.replace('content="index, follow, max-image-preview:large"','content="noindex, follow"',1)
     d=os.path.join(repo,route); os.makedirs(d,exist_ok=True)
@@ -106,6 +150,7 @@ for a in arts:
 SECTIONS={'ai': ('AI News: Models, Safety, Regulation & Companies', 'Latest artificial intelligence news: AI models, safety, regulation and the companies building them, covered for readers in the USA, Canada and UK.'), 'usa': ('USA News: Politics, Policy, Business & America', 'Latest news from the United States: politics, policy, business and the stories shaping America, reported clearly for an international audience.'), 'canada': ('Canada News: Politics, Trade, Business & National', 'Latest news from Canada: politics, trade, business and national stories, reported for readers in Canada, the United States and the United Kingdom.'), 'uk': ('UK News: Politics, Policy, Business, Sport & More', 'Latest news from the United Kingdom: politics, policy, business and sport, reported for readers in the UK, the United States and Canada daily.'), 'world': ('World News: Major International Stories & Context', 'Major world news and international developments, reported clearly with the context readers in the USA, Canada and the United Kingdom need most.'), 'business': ('Business & Finance News: Markets, Trade & Economy', 'Business and finance news: markets, companies, trade and the economy, explained without hype for readers in the USA, Canada and the United Kingdom.'), 'sport': ('Sport News: Results & Stories From UK, USA & More', 'Sports news and results from the UK, USA, Canada and around the world, with the key facts, context and what happens next in every story told.'), 'pakistan': ('Pakistan News: Politics, Business & Major Stories', 'News from Pakistan with international relevance: politics, business, technology and major national stories, reported with clear context for readers.'), 'china': ('China News: AI, Technology, Trade & Global Impact', 'News from China covering artificial intelligence, technology, trade and its impact on the USA, Canada and the United Kingdom, updated as it develops.'), 'trending': ('Trending News: Recent Stories, Newest First Daily', 'Recent stories from every Our News desk, newest first and ordered by publication time, covering AI, the USA, Canada, the UK and world events.')}
 for slug,(title,desc) in SECTIONS.items():
     page=set_meta(shell,title,desc,f"{BASE}/section/{slug}/")
+    page=_inject_static(page,_section_block(slug,title,desc))
     d=os.path.join(repo,"section",slug); os.makedirs(d,exist_ok=True)
     open(os.path.join(d,"index.html"),"w").write(page)
     paths.append(f"section/{slug}/index.html")
