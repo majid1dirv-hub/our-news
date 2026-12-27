@@ -5,17 +5,24 @@
 ## Main pages
 
 - [Homepage](https://ournews.pages.dev/): Latest headlines, trending stories and editors' picks.
+- [Explore](https://ournews.pages.dev/explore/): Every section in one place.
+- [Latest news](https://ournews.pages.dev/section/latest/): Newest stories first.
+- [AI news](https://ournews.pages.dev/section/ai/): Artificial intelligence coverage.
 - [Sitemap](https://ournews.pages.dev/sitemap.xml): Full list of published articles.
 - [RSS feed](https://ournews.pages.dev/feed.xml): Latest articles in RSS format.
 - [News sitemap](https://ournews.pages.dev/news-sitemap.xml): Recent articles for news crawlers.
 
 ## Latest articles
 
-- [ChatGPT Gets GPT-6.3 Astra: It Can Work for a Day on One Task — but Watch the Bill](https://ournews.pages.dev/news/chatgpt-gpt-6-3-astra-persistent-mode-price)
-- [Principal Financial 401(k) Outage: Is Your Money Safe, and What Should You Do Now?](https://ournews.pages.dev/news/principal-financial-401k-outage-what-to-do)
-- [Anthony Joshua Beats Tyson Fury on Points in Cardiff to Become Three-Time World Champion](https://ournews.pages.dev/news/anthony-joshua-beats-tyson-fury-majority-decision-cardiff)
-- [Anthropic Raised Its AI Risk Rating to 'Uncertain' — What It Means for Claude Users](https://ournews.pages.dev/news/anthropic-model-7-risk-uncertain-claude-users)
-- [Milwaukee Islamic Dawah Center Shooting: What We Know and What Is Still Unconfirmed](https://ournews.pages.dev/news/milwaukee-islamic-dawah-center-shooting-what-we-know)
-- [AI-Involved Cyberattacks Hit Unemployment Systems in at Least 17 States, Officials Say](https://ournews.pages.dev/news/ai-cyberattack-unemployment-systems-17-states)
-- [TIME Person of the Year 2026: Dario Amodei, the Anthropic Chief Warning About the AI He Is Building](https://ournews.pages.dev/news/time-person-of-the-year-2026-dario-amodei)
-- [Why Did Stocks Fall? Dow Drops 1,586 Points as AI Data Centre Debt Fears Meet Sticky Inflation](https://ournews.pages.dev/news/why-did-stocks-fall-ai-data-center-debt-nscale)
+- [US Moves at Least 22 Tankers to Florida as Trump Weighs Cuba Action](https://ournews.pages.dev/news/us-tankers-florida-cuba-trump-decision/)
+- [UK Train Disruption on 27 December: Strike and Refunds](https://ournews.pages.dev/news/uk-train-disruption-december-27-transpennine-refunds/)
+- [Nor'easter Monday: New York, Boston Flood and Travel Guide](https://ournews.pages.dev/news/noreaster-december-28-new-york-boston-flood-travel/)
+- [Russian Drone Crashes in Poland as Finland Probes Violation](https://ournews.pages.dev/news/poland-russian-drone-crash-finland-nato-airspace/)
+- [Trump AI Chip Bill Explained: What China Curbs Would Mean](https://ournews.pages.dev/news/trump-ai-chip-bill-china-curbs-explained/)
+- [Finland Says Downed Object Was Likely a Russian Kh-101 Missile](https://ournews.pages.dev/news/finland-likely-russian-kh101-missile-shot-down/)
+- [Kyiv Missile Attack Kills One as Christmas Ceasefire Ends](https://ournews.pages.dev/news/kyiv-missile-attack-christmas-ceasefire-ends-11-injured/)
+- [Burnham Tells Falklands They Will Remain British as Milei Bets on Trump](https://ournews.pages.dev/news/burnham-falklands-remain-british-milei-trump/)
+- [Christmas Storm Disrupts Travel: 6,400 Delays and Power Cuts After Peak Flight Day](https://ournews.pages.dev/news/christmas-storm-december-23-flights-travel-delays-what-to-know/)
+- [Ukraine Christmas Ceasefire Largely Holding After Strikes Kill at Least 20](https://ournews.pages.dev/news/ukraine-christmas-ceasefire-strikes-kill-20/)
+- [Emma Heming Willis: Bruce Willis and the FTD Registry Call](https://ournews.pages.dev/news/emma-heming-willis-bruce-willis-ftd-registry/)
+- [US-China Trade Truce Extended as Trump Backs AI Chip Curbs](https://ournews.pages.dev/news/us-china-trade-truce-extended-ai-chip-bill/)

@@ -1,12 +1,12 @@
 import subprocess, json, html, os, re
 from datetime import datetime, timezone, timedelta
 REF="gtaqnajuueosfgqpanoh"; BASE="https://ournews.pages.dev"
-q="select title,slug,excerpt,body,hero_image_url,published_at,seo_title,seo_description,category_id from articles where status='published' order by published_at desc;"
+q="select title,slug,excerpt,body,hero_image_url,published_at,updated_at,seo_title,seo_description,category_id from articles where status='published' order by published_at desc;"
 r=subprocess.run(["python3","/home/hatch/workspace/custom-connectors/custom.supabase/bin/supabase_api.py","POST",f"/v1/projects/{REF}/database/query",json.dumps({"query":q})],capture_output=True,text=True)
 arts=json.loads(r.stdout[r.stdout.index('['):])
 repo=os.path.expanduser("~/workspace/our-news-repo")
 shell=open(os.path.join(repo,"index.html")).read()
-paths=["index.html","sw.js","sitemap.xml","robots.txt","feed.xml","news-sitemap.xml","_redirects","_headers","llms.txt"]
+paths=["index.html","admin.js","og-image.jpg","sw.js","sitemap.xml","robots.txt","feed.xml","news-sitemap.xml","_redirects","_headers","llms.txt"]
 # SPA routes get real folders: Cloudflare Pages rewrites to /index.html
 # 308-redirect to / (clean-URL handling), so _redirects cannot serve them.
 def esc(s): return html.escape(s or "",quote=True)
@@ -63,6 +63,14 @@ def set_meta(page,title,desc,url):
     page=re.sub(r'(<meta name="twitter:title"[^>]*content=")[^"]*(")',lambda m:m.group(1)+esc(title)+" | Our News"+m.group(2),page,count=1)
     page=re.sub(r'(<meta name="twitter:description"[^>]*content=")[^"]*(")',lambda m:m.group(1)+esc(desc)+m.group(2),page,count=1)
     return page
+# Admin views split out (27 Dec 2026): public pages no longer carry the
+# ~23 KB admin templates; /admin/ loads /admin.js before the main script.
+_admin=set_meta(shell,"Newsroom Admin","Our News newsroom admin.",BASE+"/admin/")
+_admin=_admin.replace('content="index, follow, max-image-preview:large"','content="noindex, nofollow"',1)
+_admin=_admin.replace('<script>\n"use strict";','<script src="/admin.js"></script>\n<script>\n"use strict";',1)
+os.makedirs(os.path.join(repo,"admin"),exist_ok=True)
+open(os.path.join(repo,"admin","index.html"),"w").write(_admin)
+paths.append("admin/index.html")
 for route,(title,desc) in SPA_ROUTES.items():
     page=set_meta(shell,title,desc,f"{BASE}/section/latest/" if route=="latest" else f"{BASE}/{route}/")
     if route in ("latest","explore","categories","section/latest"):
@@ -91,10 +99,11 @@ for a in arts:
     page=re.sub(r'(<meta name="twitter:title"[^>]*content=")[^"]*(")',lambda m:m.group(1)+title+m.group(2),page,count=1)
     page=re.sub(r'(<meta name="twitter:description"[^>]*content=")[^"]*(")',lambda m:m.group(1)+desc+m.group(2),page,count=1)
     iso=(a.get("published_at") or "")[:19].replace(" ","T")+"Z"
-    page=page.replace("</head>",f'<meta property="article:published_time" content="{iso}" /><meta property="article:modified_time" content="{iso}" /><meta property="article:author" content="Our News Desk" /><meta name="twitter:image:alt" content="{title}" />'+(f'<link rel="preload" as="image" fetchpriority="high" href="{img}" />' if img else "")+'</head>',1)
+    iso_mod=((a.get("updated_at") or a.get("published_at") or "")[:19].replace(" ","T")+"Z")
+    page=page.replace("</head>",f'<meta property="article:published_time" content="{iso}" /><meta property="article:modified_time" content="{iso_mod}" /><meta property="article:author" content="Our News Desk" /><meta name="twitter:image:alt" content="{title}" />'+(f'<link rel="preload" as="image" fetchpriority="high" href="{img}" />' if img else "")+'</head>',1)
     _inline_urls=re.findall(r"^!\[[^\]]*\]\((https?://[^\s)]+)(?:\s+\"[^\"]*\")?\)\s*$",a.get("body") or "",re.M)[:3]
     _schema_imgs=([a["hero_image_url"]] if a.get("hero_image_url") else [])+[u for u in _inline_urls if u!=a.get("hero_image_url")]
-    schema={"@context":"https://schema.org","@type":"NewsArticle","headline":a["title"],"description":a.get("excerpt") or "","image":_schema_imgs,"datePublished":iso,"dateModified":iso,"author":{"@type":"Organization","name":"Our News Desk"},"publisher":{"@type":"NewsMediaOrganization","name":"Our News","logo":{"@type":"ImageObject","url":"https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png"}},"mainEntityOfPage":url,"url":url}
+    schema={"@context":"https://schema.org","@type":"NewsArticle","headline":a["title"],"description":a.get("excerpt") or "","image":_schema_imgs,"datePublished":iso,"dateModified":iso_mod,"author":{"@type":"Organization","name":"Our News Desk"},"publisher":{"@type":"NewsMediaOrganization","name":"Our News","logo":{"@type":"ImageObject","url":"https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png"}},"mainEntityOfPage":url,"url":url}
     # Note box + inline images (25 Dec 2026, compacted same day): a body
     # paragraph "Note on figures: ..." / "Editor's note: ..." /
     # "Note: Own title | ..." / "Note [Own title]: ..." renders as a
@@ -112,7 +121,7 @@ for a in arts:
             if pipe: head,text=pipe.group(1).strip(),pipe.group(2).strip()
         head=re.sub(r"[<>\"']","",head)[:80].strip() or "Editor\u2019s note"
         text=esc(text)
-        text=re.sub(r"\[([^\]]+)\]\((https?://[^\s)]+)\)",r'<a href="\2" target="_blank" rel="noopener">\1</a>',text)
+        text=re.sub(r"\[([^\]]+)\]\(((?:https?://|/)[^\s)]+)\)",lambda m:'<a href="'+m.group(2)+'"'+(' target="_blank" rel="noopener"' if m.group(2).startswith("http") else "")+'>'+m.group(1)+'</a>',text)
         return f'<aside class="note-box" role="note" aria-label="{esc(head)}"><h2>{esc(head)}</h2><p>{text}</p></aside>'
     _img_count=[0]
     def _inline_img(p):
@@ -124,7 +133,7 @@ for a in arts:
         return f'<figure class="inline-img"><img loading="lazy" decoding="async" width="800" height="450" src="{esc(m.group(2))}" alt="{esc(m.group(1).strip())}">{cap}</figure>'
     def _md(s):
         s=esc(s)
-        s=re.sub(r"\[([^\]]+)\]\((https?://[^\s)]+)\)",lambda m:'<a href="'+m.group(2).replace(chr(34),"%22")+'"'+(' target="_blank" rel="noopener"' if not m.group(2).startswith(BASE+"/") else "")+'>'+m.group(1)+'</a>',s)
+        s=re.sub(r"\[([^\]]+)\]\(((?:https?://|/)[^\s)]+)\)",lambda m:'<a href="'+m.group(2).replace(chr(34),"%22")+'"'+(' target="_blank" rel="noopener"' if m.group(2).startswith("http") and not m.group(2).startswith(BASE+"/") else "")+'>'+m.group(1)+'</a>',s)
         s=re.sub(r"\*\*([^*]+)\*\*",r"<strong>\1</strong>",s)
         return re.sub(r"\*([^*\n]+)\*",r"<em>\1</em>",s)
     def _para(p):
@@ -143,7 +152,10 @@ for a in arts:
     body_html="".join(_para(p) for p in (a.get("body") or "").split("\n\n") if p.strip())
     crumbs={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE+"/"},{"@type":"ListItem","position":2,"name":a["title"],"item":url}]}
     page=page.replace("</head>",f'<script type="application/ld+json">{json.dumps(schema)}</script><script type="application/ld+json">{json.dumps(crumbs)}</script></head>',1)
-    page=page.replace("</body>",f'<noscript><article><h1>{esc(a["title"])}</h1>{body_html}</article></noscript></body>',1)
+    _rel=[x for x in arts if x["slug"]!=a["slug"] and x.get("category_id")==a.get("category_id")][:4]
+    if len(_rel)<4: _rel+= [x for x in arts if x["slug"]!=a["slug"] and x not in _rel][:4-len(_rel)]
+    _rel_html='<nav aria-label="Related stories"><h2>Related stories</h2><ul>'+"".join(f'<li><a href="/news/{x["slug"]}/">{esc(x["title"])}</a></li>' for x in _rel)+"</ul></nav>"
+    page=_inject_static(page,f'<article class="page"><h1>{esc(a["title"])}</h1><p>{esc(a.get("excerpt") or "")}</p>{body_html}{_rel_html}</article>')
     d=os.path.join(repo,"news",a["slug"]); os.makedirs(d,exist_ok=True)
     open(os.path.join(d,"index.html"),"w").write(page)
     paths.append(f"news/{a['slug']}/index.html")
@@ -158,16 +170,18 @@ urls=[f"  <url><loc>{BASE}/{r}/</loc><changefreq>weekly</changefreq><priority>0.
 for slug in SECTIONS:
     urls.append(f"  <url><loc>{BASE}/section/{slug}/</loc><changefreq>daily</changefreq><priority>0.7</priority></url>")
 for a in arts:
-    urls.append(f"  <url><loc>{BASE}/news/{a['slug']}/</loc><lastmod>{(a.get('published_at') or '')[:10]}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>")
+    urls.append(f"  <url><loc>{BASE}/news/{a['slug']}/</loc><lastmod>{(a.get('updated_at') or a.get('published_at') or '')[:10]}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>")
 open(os.path.join(repo,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"\n".join(urls)+"\n</urlset>\n")
 items=""
 for a in arts:
     d=datetime.fromisoformat(a["published_at"].replace("Z","+00:00"))
     items+=f"<item><title>{esc(a['title'])}</title><link>{BASE}/news/{a['slug']}/</link><guid>{BASE}/news/{a['slug']}/</guid><description>{esc(a.get('excerpt'))}</description><pubDate>{d.strftime('%a, %d %b %Y %H:%M:%S GMT')}</pubDate><author>Our News Desk</author></item>\n"
 open(os.path.join(repo,"feed.xml"),"w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Our News</title><link>{BASE}/</link><description>Trusted News, Always</description><language>en</language>\n{items}</channel></rss>\n')
-cut=datetime.now(timezone.utc)-timedelta(hours=48)
-ns=[a for a in arts if datetime.fromisoformat(a["published_at"].replace("Z","+00:00"))>cut]
+cut=datetime.now(timezone.utc)-timedelta(hours=48)  # Google News: last 48 hours only
+ns=[a for a in arts if datetime.fromisoformat(a["published_at"].replace("Z","+00:00"))>=cut]
 nurls="\n".join(f"<url><loc>{BASE}/news/{a['slug']}/</loc><news:news><news:publication><news:name>Our News</news:name><news:language>en</news:language></news:publication><news:publication_date>{a['published_at'][:19].replace(' ','T')}Z</news:publication_date><news:title>{esc(a['title'])}</news:title></news:news></url>" for a in ns)
 open(os.path.join(repo,"news-sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n'+nurls+"\n</urlset>\n")
+_llms=["# Our News",""," > Our News is an international news website for readers in the USA, Canada and the UK, with a lead focus on artificial intelligence, plus trending world, business and sports stories explained clearly.".replace(" > ","> "),"","## Main pages","",f"- [Homepage]({BASE}/): Latest headlines, trending stories and editors' picks.",f"- [Explore]({BASE}/explore/): Every section in one place.",f"- [Latest news]({BASE}/section/latest/): Newest stories first.",f"- [AI news]({BASE}/section/ai/): Artificial intelligence coverage.",f"- [Sitemap]({BASE}/sitemap.xml): Full list of published articles.",f"- [RSS feed]({BASE}/feed.xml): Latest articles in RSS format.",f"- [News sitemap]({BASE}/news-sitemap.xml): Recent articles for news crawlers.","","## Latest articles",""]+[f"- [{a['title']}]({BASE}/news/{a['slug']}/)" for a in arts[:12]]+[""]
+open(os.path.join(repo,"llms.txt"),"w").write("\n".join(_llms))
 open("/tmp/ournews-paths","wb").write(b"\0".join(p.encode() for p in paths)+b"\0")
 print(len(arts),"articles prerendered,",len(ns),"in news sitemap")
