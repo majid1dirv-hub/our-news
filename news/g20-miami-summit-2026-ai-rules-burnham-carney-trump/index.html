@@ -868,6 +868,34 @@ body:not(.route-home) .navbar{display:none}
 .bottomnav .bn-item.active .nav-icon{color:#4c9aff}
 .bottomnav .bn-item.active .bn-label{color:#8fc2ff}
 }
+
+/* Notifications bell + bigger search (27 Dec 2026) */
+.mast-actions{position:relative}
+.searchbtn svg{width:23px;height:23px}
+.bellbtn{position:relative;width:52px;height:52px;min-height:52px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--navy);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;box-shadow:0 4px 12px rgba(10,42,94,.14);transition:transform .12s ease,border-color .18s ease}
+.bellbtn:hover{border-color:var(--blue)}
+.bellbtn:active{transform:scale(.94)}
+.bellbtn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bellbtn.on{color:#fff;background:linear-gradient(135deg,var(--blue),var(--blue-d));border-color:transparent}
+.bellbtn .bell-dot{position:absolute;top:9px;right:10px;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--card);display:none}
+.bellbtn.has-new .bell-dot{display:block}
+.notif-panel{position:absolute;top:calc(100% + 12px);right:0;width:min(380px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 70px rgba(4,14,34,.35);z-index:320;overflow:hidden}
+.notif-panel[hidden]{display:none}
+.notif-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px}
+.notif-head b{font-size:1.02rem}
+.notif-close{width:36px;height:36px;border:0;border-radius:50%;background:var(--chip);color:var(--ink-2);cursor:pointer;font-size:1rem}
+.notif-control{margin:0 14px 10px;background:linear-gradient(135deg,#eaf3ff,#e3efff);border:1px solid #c9defc;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center}
+.notif-control p{margin:0;flex:1;font-size:.87rem;font-weight:700;line-height:1.4;color:var(--ink)}
+.notif-toggle{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--blue),var(--blue-d));color:#fff;font-weight:800;cursor:pointer;flex:none}
+.notif-list{max-height:46vh;overflow-y:auto;padding:2px 8px 10px}
+.notif-item{display:flex;gap:11px;padding:11px 8px;border-radius:12px;text-decoration:none;color:inherit}
+.notif-item:hover{background:var(--chip)}
+.notif-item img{width:64px;height:48px;object-fit:cover;border-radius:9px;flex:none}
+.notif-item b{display:block;font-size:.92rem;line-height:1.35}
+.notif-item span{display:block;font-size:.83rem;color:var(--muted);line-height:1.4;margin-top:2px}
+.notif-empty{padding:16px;text-align:center;color:var(--muted);font-size:.9rem}
+@media(max-width:760px){.searchbtn{width:52px;height:52px;min-height:52px}.searchbtn svg{width:26px;height:26px}.bellbtn{width:52px;height:52px}}
+@media (prefers-color-scheme:dark){.bellbtn{color:#9db9ec}.notif-control{background:rgba(30,123,255,.16);border-color:rgba(76,154,255,.3)}}
 </style>
 <meta property="article:published_time" content="2026-12-14T04:43:34Z" /><meta property="article:modified_time" content="2026-12-14T04:43:34Z" /><meta property="article:author" content="Our News Desk" /><meta name="twitter:image:alt" content="G20 Miami 2026: Three AI Plans, Trump Holds Pen" /><link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1589083130544-0d6a2926e519?q=80&amp;w=1080" /><script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "G20 Miami Summit 2026: Burnham, Carney and Albanese Bring Three AI Plans \u2014 Trump Holds the Pen", "description": "Leaders met in Miami on 14\u201315 December 2026 with three rival plans for AI guardrails on the table and a host, Donald Trump, who has rejected most calls for new rules. This opening-day report explains each plan.", "image": ["https://images.unsplash.com/photo-1589083130544-0d6a2926e519?q=80&w=1080"], "datePublished": "2026-12-14T04:43:34Z", "dateModified": "2026-12-14T04:43:34Z", "author": {"@type": "Organization", "name": "Our News Desk"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Our News", "logo": {"@type": "ImageObject", "url": "https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png"}}, "mainEntityOfPage": "https://ournews.pages.dev/news/g20-miami-summit-2026-ai-rules-burnham-carney-trump/", "url": "https://ournews.pages.dev/news/g20-miami-summit-2026-ai-rules-burnham-carney-trump/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ournews.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "G20 Miami Summit 2026: Burnham, Carney and Albanese Bring Three AI Plans \u2014 Trump Holds the Pen", "item": "https://ournews.pages.dev/news/g20-miami-summit-2026-ai-rules-burnham-carney-trump/"}]}</script></head>
 <body>
@@ -896,11 +924,20 @@ body:not(.route-home) .navbar{display:none}
         </span>
       </a>
       <div class="mast-actions">
+        <button class="bellbtn" id="bellBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
+          <span class="bell-dot" aria-hidden="true"></span>
+        </button>
         <button class="searchbtn" id="searchOpen" type="button" aria-haspopup="dialog" aria-label="Search Our News">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8L19 20.5 20.5 19 15.5 14zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
           <span class="searchbtn-text">Search news…</span>
           <span class="searchbtn-key" aria-hidden="true">Ctrl K</span>
         </button>
+        <div class="notif-panel" id="notifPanel" hidden role="dialog" aria-label="Notifications">
+          <div class="notif-head"><b>Notifications</b><button class="notif-close" id="notifClose" type="button" aria-label="Close notifications">✕</button></div>
+          <div class="notif-control"><p id="notifControlText">Turn on news alerts — one short message when big news breaks.</p><button class="notif-toggle" id="notifToggle" type="button">Enable</button></div>
+          <div class="notif-list" id="notifList"><div class="notif-empty">Loading…</div></div>
+        </div>
       </div>
     </div>
   </div>
@@ -2406,7 +2443,7 @@ var STATIC_PAGES = {
     '<h2>Counting readers</h2>' +
     '<p>To know whether anyone is reading, each page view records the page address, the referring page (where you arrived from, if your browser shares it), your browser type, and a random session number that exists only in this browser tab and is deleted when the tab closes. No name, email address or account is attached to it, and it is used only to count total visits, visits per page and visits per day. The site also uses Google Analytics (GA4), which measures visits and engagement under Google\u2019s own privacy policy.</p>' +
     '<h2>Contacting us</h2>' +
-     '<p>You can contact Our News, including about advertising, at <a href="mailto:omazy.official@gmail.com">omazy.official@gmail.com</a>. The contact form opens your email app; the newsletter signup is not connected to a provider yet and does not collect addresses.</p><h2>Advertising and publishing systems</h2><p>Articles are researched from named, reputable sources and published through our publishing system (Supabase). Advertising on Our News is currently paused: no third-party advertising scripts, including Monetag ads, are running on our pages at present, so we are not currently earning revenue from ads shown to readers. A Monetag verification tag and service-worker file remain in place only so the connection can be restored later; they do not serve advertisements. If advertising returns, third-party ad services may set or read cookies and receive technical information under their own policies, advertising would help fund the site, and this policy will be updated to say so. Google Analytics is described above. We do not state a retention period here because none has been verified for publication.</p>' +
+     '<p>You can contact Our News, including about advertising, at <a href="mailto:omazy.official@gmail.com">omazy.official@gmail.com</a>. The contact form opens your email app; the newsletter signup is not connected to a provider yet and does not collect addresses.</p><h2>Notifications</h2><p>If you tap the bell and allow notifications, your browser creates a push subscription (a delivery address and keys, with your browser type) which we store only to send you news alerts. You can turn alerts off anytime from the bell or your browser settings, and the subscription is removed.</p><h2>Advertising and publishing systems</h2><p>Articles are researched from named, reputable sources and published through our publishing system (Supabase). Advertising on Our News is currently paused: no third-party advertising scripts, including Monetag ads, are running on our pages at present, so we are not currently earning revenue from ads shown to readers. A Monetag verification tag and service-worker file remain in place only so the connection can be restored later; they do not serve advertisements. If advertising returns, third-party ad services may set or read cookies and receive technical information under their own policies, advertising would help fund the site, and this policy will be updated to say so. Google Analytics is described above. We do not state a retention period here because none has been verified for publication.</p>' +
     '<h2>Sharing buttons</h2>' +
     '<p>Share buttons link out to X, Facebook, WhatsApp and LinkedIn. If you use them, those services handle your information under their own privacy policies.</p>' +
     '<h2>Changes to this policy</h2>' +
@@ -3009,6 +3046,90 @@ function render(keepScroll){
   if(window.requestIdleCallback) requestIdleCallback(function(){ loadFromSupabase(); }, {timeout:1500});
   else setTimeout(function(){ loadFromSupabase(); }, 60);
 })();
+
+/* ================= Our News notifications (27 Dec 2026) =================
+   Bell beside search: panel with latest site_notifications + Enable/Turn off.
+   Push subscriptions in Supabase via subscribe_push RPC; admin sends from
+   the admin panel through the send-push Edge Function. */
+(function(){
+  var VAPID_PUBLIC_KEY = "BHufvkMrrmmpeXSSUv_wyaVlOnxt6_QmzCZG6ZBKS1EZ01WWhp7kcBsLiHemDHwUXcCjOUtdwmyl9dR_kooOtQE";
+  var supported = ("serviceWorker" in navigator) && ("PushManager" in window) && ("Notification" in window);
+  var btn = document.getElementById("bellBtn"), panel = document.getElementById("notifPanel");
+  if(!btn || !panel) return;
+  function esc2(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function rpc2(name, body){
+    return fetch(SB_URL + "/rest/v1/rpc/" + name, {method:"POST",
+      headers:{"apikey":SB_ANON_KEY,"Authorization":"Bearer "+SB_ANON_KEY,"Content-Type":"application/json"},
+      body:JSON.stringify(body||{})});
+  }
+  function urlB64(b64){var pad="=".repeat((4-b64.length%4)%4);var raw=atob((b64+pad).replace(/-/g,"+").replace(/_/g,"/"));var out=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out;}
+  function keyB64(buf){var b=new Uint8Array(buf),bin="";b.forEach(function(x){bin+=String.fromCharCode(x);});return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+  function subscribe(){
+    return navigator.serviceWorker.register("/sw.js").then(function(reg){
+      return navigator.serviceWorker.ready.then(function(){return reg;});
+    }).then(function(reg){
+      return reg.pushManager.getSubscription().then(function(ex){
+        return ex || reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:urlB64(VAPID_PUBLIC_KEY)});
+      });
+    }).then(function(sub){
+      return rpc2("subscribe_push",{p_endpoint:sub.endpoint,p_p256dh:keyB64(sub.getKey("p256dh")),p_auth:keyB64(sub.getKey("auth")),p_user_agent:navigator.userAgent.slice(0,200)})
+        .then(function(r){ if(!r.ok) throw new Error("save failed"); return sub; });
+    });
+  }
+  function unsubscribe(){
+    return navigator.serviceWorker.getRegistration("/").then(function(reg){ return reg ? reg.pushManager.getSubscription() : null; })
+      .then(function(sub){ if(!sub) return null; var ep=sub.endpoint; return sub.unsubscribe().then(function(){ return rpc2("unsubscribe_push",{p_endpoint:ep}); }); });
+  }
+  function renderControl(){
+    var t=document.getElementById("notifControlText"), tg=document.getElementById("notifToggle");
+    var on = supported && Notification.permission==="granted";
+    btn.classList.toggle("on", !!on);
+    if(!supported){ t.textContent="Push notifications need a supported browser (on iPhone, add Our News to your Home Screen first)."; tg.style.display="none"; return; }
+    tg.style.display="";
+    if(on){ t.textContent="News alerts are ON for this device."; tg.textContent="Turn off"; }
+    else if(Notification.permission==="denied"){ t.textContent="Notifications are blocked in your browser settings for Our News."; tg.style.display="none"; }
+    else { t.textContent="Turn on news alerts — one short message when big news breaks."; tg.textContent="Enable"; }
+  }
+  function loadList(){
+    fetch(SB_URL+"/rest/v1/site_notifications?select=title,body,url,image,created_at&order=created_at.desc&limit=8",
+      {headers:{"apikey":SB_ANON_KEY,"Authorization":"Bearer "+SB_ANON_KEY}})
+    .then(function(r){return r.ok?r.json():[];}).then(function(rows){
+      var list=document.getElementById("notifList");
+      if(!rows || !rows.length){ list.innerHTML='<div class="notif-empty">No notifications yet. Turn on alerts and new stories will appear here.</div>'; return; }
+      var seen=""; try{seen=localStorage.getItem("ournews-notif-seen")||"";}catch(e){}
+      if(rows[0].created_at && rows[0].created_at>seen) btn.classList.add("has-new");
+      list.innerHTML=rows.map(function(n){
+        var url=(typeof n.url==="string"&&(n.url.charAt(0)==="/"||n.url.indexOf("https://ournews.pages.dev/")===0))?n.url:"/";
+        var img=(typeof n.image==="string"&&/^https:\/\//.test(n.image))?'<img src="'+esc2(n.image)+'" alt="" loading="lazy">':"";
+        return '<a class="notif-item" href="'+esc2(url)+'">'+img+'<span style="margin:0"><b>'+esc2(n.title)+'</b><span>'+esc2(n.body)+'</span></span></a>';
+      }).join("");
+    }).catch(function(){});
+  }
+  function openPanel(){
+    panel.hidden=false; btn.setAttribute("aria-expanded","true"); renderControl(); loadList();
+    btn.classList.remove("has-new");
+    try{localStorage.setItem("ournews-notif-seen", new Date().toISOString());}catch(e){}
+  }
+  function closePanel(){ panel.hidden=true; btn.setAttribute("aria-expanded","false"); }
+  btn.addEventListener("click",function(e){ e.stopPropagation(); panel.hidden?openPanel():closePanel(); });
+  document.getElementById("notifClose").addEventListener("click",closePanel);
+  document.addEventListener("click",function(e){ if(!panel.hidden && !panel.contains(e.target)) closePanel(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") closePanel(); });
+  document.getElementById("notifToggle").addEventListener("click",function(){
+    if(supported && Notification.permission==="granted"){
+      unsubscribe().then(function(){ try{localStorage.removeItem("ournews-notif-on");}catch(e){} renderControl(); });
+    } else if(supported){
+      Notification.requestPermission().then(function(perm){
+        if(perm!=="granted"){ renderControl(); return; }
+        subscribe().then(function(){ try{localStorage.setItem("ournews-notif-on","1");}catch(e){} renderControl(); })
+          .catch(function(){ document.getElementById("notifControlText").textContent="Could not turn on notifications. Please try again."; });
+      });
+    }
+  });
+  renderControl(); loadList();
+  if(supported && Notification.permission==="granted"){ subscribe().catch(function(){}); }
+})();
+
 </script>
 <noscript><article><h1>G20 Miami Summit 2026: Burnham, Carney and Albanese Bring Three AI Plans — Trump Holds the Pen</h1><aside class="note-box" role="note" aria-label="Editor’s note"><h2>Editor’s note</h2><p>this report was published on 14 December 2026, the opening day of the G20 summit in Miami (14–15 December). It describes the positions leaders brought to the summit, not the final outcome; later coverage is linked at the end.</p></aside><p>The G20 leaders&#x27; summit opened in Miami on Monday, 14 December, with artificial intelligence at the centre of an unusually open disagreement. Three visiting leaders arrived with three different plans for governing the technology. The host, US President Donald Trump, has rejected most calls for new AI rules. What survives into Tuesday&#x27;s final communiqué will show whose argument carried.</p><h2>Three plans, one table</h2><p>Britain&#x27;s Prime Minister Andy Burnham, whose country takes the G20 presidency after Miami and hosts leaders in Manchester next November, is seeking backing for frontier AI safety standards with a global deal targeted for 2027. His case rests on four principles: human control at every level, transparency from developers, independent verification, and using AI for good. Britain&#x27;s AI Security Institute has drafted standards covering how to detect when a system goes wrong and step in, transparency about the pace of development, and checking and documenting risks.</p><p>Canada&#x27;s Prime Minister Mark Carney arrived on Sunday pushing international cooperation on AI security and regulation. His proposal is institutional: a Technology Stability Board modelled on the Financial Stability Board, though no mandate, membership or structure has been published. Carney met Anthropic chief executive Dario Amodei and OpenAI chief executive Sam Altman on Sunday.</p><p>Australia&#x27;s Prime Minister Anthony Albanese brought the most immediate demand. After a wave of cyberattacks on major Australian companies, he told Altman, Amodei and Alphabet chief executive Sundar Pichai that AI firms must be, in his words, a solution and not an accelerant, and asked for government access to frontier models for defence and said Australia will legislate AI safety standards in 2027.</p><h2>The host&#x27;s position</h2><p>Trump has opposed regulation that could slow American AI growth, arguing the United States must not fall behind China. But he has also signalled openness to some safeguards, telling CBS&#x27;s 60 Minutes last month that he does not mind guardrails.</p><p>The most concrete sign of movement is in the drafting. A Canadian government official said the AI security language in the draft joint communiqué had strengthened considerably over the previous 24 hours. That is not an agreement: the wording can still change before the statement expected on Tuesday, and whether the United States signs anything beyond voluntary language remains the open question.</p><h2>What are the G20 AI principles being proposed?</h2><p>There is no single agreed set. Burnham&#x27;s four principles are human control, developer transparency, independent verification and AI for good, backed by draft technical standards from Britain&#x27;s AI Security Institute. Carney proposes a Technology Stability Board. Albanese asked for government access to frontier models for defence and said Australia will legislate AI safety standards in 2027. None has been adopted by the G20.</p><h2>Why does Trump oppose AI regulation?</h2><p>Trump has argued that rules would slow American AI development and help China in the race for leadership. He has rejected most proposals for regulating AI development and use, while leaving room for limited safeguards.</p><h2>What was at stake in the final communiqué?</h2><p>As published on 14 December, the test was the final communiqué expected on Tuesday: whether AI security got specific commitments, whether human control language appeared, and whether the United States accepted anything binding or only voluntary wording. A draft strengthened in private is not the same as a signed deal. Later summit coverage is linked below.</p><h2>Background &amp; context</h2><ul><li><a href="https://ournews.pages.dev/news/g20-miami-final-day-burnham-ai-warning-manchester-compact/">G20 Miami Final Day: Burnham Warns Dangerous AI Incident Could Be Weeks Away</a></li><li><a href="https://ournews.pages.dev/news/andy-burnham-g20-miami-ai-guardrails-manchester-compact/">Andy Burnham Heads to G20 Miami With AI Guardrails Plan: Humans Must Remain in Control</a></li><li><a href="https://ournews.pages.dev/news/australia-cyberattacks-woolworths-albanese-ai-chiefs/">Australia Cyberattacks: Woolworths Counts A$180 Million in Lost Sales as Albanese Presses AI Chiefs</a></li></ul><p>Sources: Reuters and AP reporting from Miami, 13–14 December 2026; <a href="https://ai-security-observatory.org/en/brief/editions/2026-12-14/" target="_blank" rel="noopener">ai-security-observatory.org</a>; <a href="https://dailyasianage.com/news/361211/ai-giants-urged-to-deliver-cyber-attacks-solution" target="_blank" rel="noopener">dailyasianage.com</a>; <a href="https://www.thedailystar.net/news/technology/news/g20-leaders-press-ai-rules-trump-backs-industry-self-policing-4362386" target="_blank" rel="noopener">thedailystar.net</a>; <a href="https://ppc.land/australia-to-legislate-6-ai-safety-duties-in-2027-albanese-tells-ai-chiefs/" target="_blank" rel="noopener">ppc.land</a></p></article></noscript></body>
 </html>
