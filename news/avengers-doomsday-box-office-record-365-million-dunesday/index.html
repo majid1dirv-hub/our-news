@@ -831,6 +831,41 @@ body:not(.route-home) .navbar{display:none}
 .search-topics{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
 .search-topics a{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:7px 13px;font-size:.82rem;font-weight:700;min-height:36px;display:inline-flex;align-items:center}
 
+
+/* Blue navigation theme (Majid, 27 Dec 2026, from his shopping-app
+   reference): idle icons are clean outlines, the active icon is the
+   same shape solid-filled in blue — top bar, chips and bottom bar. */
+:root{--blue:#1e7bff;--blue-d:#0b5ed7;--blue-soft:#e3efff}
+@media (prefers-color-scheme:dark){:root{--blue:#4c9aff;--blue-d:#8fc2ff;--blue-soft:#1b2f57}}
+.nav-icon .ic-o{stroke-width:1.9}
+.nav-icon .ic-f{fill:currentColor;fill-opacity:1;stroke:currentColor;stroke-width:1.9}
+.navbar a.active .nav-icon{color:var(--blue-d)}
+.navbar a.ai-link{color:#cfe4ff}
+.navbar a.ai-link .nav-icon{color:#7db8ff}
+.navbar a.ai-link.active{background:linear-gradient(135deg,#eaf3ff,#cfe4ff);color:var(--navy)}
+.navbar a.ai-link.active .nav-icon{color:var(--blue-d)}
+.navbar a:focus-visible,.nav-more-btn:focus-visible,.bottomnav .bn-item:focus-visible{outline-color:var(--blue)}
+.chiprow a.ai{border-color:var(--blue);color:var(--blue-d)}
+.chiprow a.active,.chiprow a.ai.active{background:linear-gradient(135deg,var(--blue-d),var(--blue));border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(30,123,255,.30)}
+.chiprow a.active .nav-icon{color:#fff}
+.filterrow a:not(.ghost) .nav-icon{color:var(--blue)}
+@media(max-width:760px){
+.bottomnav{background:color-mix(in srgb,#fff 94%,transparent);border:1px solid rgba(30,123,255,.14);box-shadow:0 18px 40px rgba(11,94,215,.18),inset 0 1px 0 #fff}
+.bottomnav .bn-item{color:#667085}
+.bottomnav .bn-item .nav-icon,.bottomnav .bn-item[data-nav="ai"] .nav-icon,.bottomnav .bn-item[data-nav="explore"] .nav-icon{color:#667085}
+.bottomnav .bn-item.active{background:var(--blue-soft);color:var(--blue-d);box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
+.bottomnav .bn-item.active .nav-icon{color:var(--blue);filter:drop-shadow(0 2px 5px rgba(30,123,255,.35))}
+.bottomnav .bn-item.active .bn-label{color:var(--blue-d)}
+.searchbtn{background:linear-gradient(135deg,var(--blue),var(--blue-d));border-color:transparent;box-shadow:0 6px 16px rgba(30,123,255,.35)}
+}
+@media(max-width:760px) and (prefers-color-scheme:dark){
+.bottomnav{background:color-mix(in srgb,#0f1830 94%,transparent);border-color:rgba(76,154,255,.22)}
+.bottomnav .bn-item{color:#a5b4d4}
+.bottomnav .bn-item .nav-icon,.bottomnav .bn-item[data-nav="ai"] .nav-icon,.bottomnav .bn-item[data-nav="explore"] .nav-icon{color:#a5b4d4}
+.bottomnav .bn-item.active{background:rgba(30,123,255,.22);color:#8fc2ff;box-shadow:none}
+.bottomnav .bn-item.active .nav-icon{color:#4c9aff}
+.bottomnav .bn-item.active .bn-label{color:#8fc2ff}
+}
 </style>
 <meta property="article:published_time" content="2026-12-21T04:46:50Z" /><meta property="article:modified_time" content="2026-12-21T04:46:50Z" /><meta property="article:author" content="Our News Desk" /><meta name="twitter:image:alt" content="Avengers: Doomsday Sets $365 Million Record" /><link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1608170825938-a8ea0305d46c?q=80&amp;w=1080" /><script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Avengers: Doomsday Sets $365.3 Million Record as Dunesday Breaks Box Office History", "description": "Avengers: Doomsday opened to a final $365.3 million in North America and Dune: Part Three to $78 million, in the biggest domestic box office weekend on record.", "image": ["https://images.unsplash.com/photo-1608170825938-a8ea0305d46c?q=80&w=1080"], "datePublished": "2026-12-21T04:46:50Z", "dateModified": "2026-12-21T04:46:50Z", "author": {"@type": "Organization", "name": "Our News Desk"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Our News", "logo": {"@type": "ImageObject", "url": "https://gtaqnajuueosfgqpanoh.supabase.co/storage/v1/object/public/brand/our-news-logo.png"}}, "mainEntityOfPage": "https://ournews.pages.dev/news/avengers-doomsday-box-office-record-365-million-dunesday/", "url": "https://ournews.pages.dev/news/avengers-doomsday-box-office-record-365-million-dunesday/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ournews.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Avengers: Doomsday Sets $365.3 Million Record as Dunesday Breaks Box Office History", "item": "https://ournews.pages.dev/news/avengers-doomsday-box-office-record-365-million-dunesday/"}]}</script></head>
 <body>
@@ -925,10 +960,10 @@ body:not(.route-home) .navbar{display:none}
 </footer>
 
 <nav class="bottomnav" aria-label="Mobile navigation">
-  <a class="bn-item" href="/" data-nav="home" aria-label="Home"><span class="nav-icon" aria-hidden="true"><svg class="ic-o" viewBox="0 0 24 24"><path d="M2.8 10.6 12 2.8l9.2 7.8"/><path d="M5.2 8.8V19a1.6 1.6 0 0 0 1.6 1.6h10.4A1.6 1.6 0 0 0 18.8 19V8.8"/><path d="M9.7 20.6v-5.4a2.3 2.3 0 0 1 4.6 0v5.4"/></svg><svg class="ic-f" viewBox="0 0 24 24"><path d="M2.8 10.6 12 2.8l9.2 7.8"/><path d="M5.2 8.8V19a1.6 1.6 0 0 0 1.6 1.6h10.4A1.6 1.6 0 0 0 18.8 19V8.8"/><path d="M9.7 20.6v-5.4a2.3 2.3 0 0 1 4.6 0v5.4"/></svg></span><span class="bn-label">Home</span></a>
-  <a class="bn-item" href="/explore/" data-nav="explore" aria-label="Explore"><span class="nav-icon" aria-hidden="true"><svg class="ic-o" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="m15.8 8.2-1.9 5.7-5.7 1.9 1.9-5.7Z"/><circle cx="12" cy="12" r=".8"/></svg><svg class="ic-f" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="m15.8 8.2-1.9 5.7-5.7 1.9 1.9-5.7Z"/><circle cx="12" cy="12" r=".8"/></svg></span><span class="bn-label">Explore</span></a>
+  <a class="bn-item" href="/" data-nav="home" aria-label="Home"><span class="nav-icon" aria-hidden="true"><svg class="ic-o" viewBox="0 0 24 24"><path d="M2.8 10.6 12 2.8l9.2 7.8"/><path d="M5.2 8.8V19a1.6 1.6 0 0 0 1.6 1.6h10.4A1.6 1.6 0 0 0 18.8 19V8.8"/><path d="M9.7 20.6v-5.4a2.3 2.3 0 0 1 4.6 0v5.4"/></svg><svg class="ic-f" viewBox="0 0 24 24"><path d="M3 10.8c0-.7.3-1.3.8-1.7l6.7-5.7a2.3 2.3 0 0 1 3 0l6.7 5.7c.5.4.8 1 .8 1.7V19a2 2 0 0 1-2 2h-3.5v-4.5a3.5 3.5 0 0 0-7 0V21H5a2 2 0 0 1-2-2Z"/></svg></span><span class="bn-label">Home</span></a>
+  <a class="bn-item" href="/explore/" data-nav="explore" aria-label="Explore"><span class="nav-icon" aria-hidden="true"><svg class="ic-o" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="m15.8 8.2-1.9 5.7-5.7 1.9 1.9-5.7Z"/><circle cx="12" cy="12" r=".8"/></svg><svg class="ic-f" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path style="fill:#fff;stroke:none" d="m15.8 8.2-1.9 5.7-5.7 1.9 1.9-5.7Z"/></svg></span><span class="bn-label">Explore</span></a>
   <a class="bn-item" href="/section/ai/" data-nav="ai" aria-label="AI News"><span class="nav-icon" aria-hidden="true"><svg class="ic-o" viewBox="0 0 24 24"><path d="M10.5 3c.5 4.6 2.9 7 7.5 7.5-4.6.5-7 2.9-7.5 7.5-.5-4.6-2.9-7-7.5-7.5C7.6 10 10 7.6 10.5 3z"/><path d="M18.5 14.6c.22 2.05 1.13 2.96 3.18 3.18-2.05.22-2.96 1.13-3.18 3.18-.22-2.05-1.13-2.96-3.18-3.18 2.05-.22 2.96-1.13 3.18-3.18z"/></svg><svg class="ic-f" viewBox="0 0 24 24"><path d="M10.5 3c.5 4.6 2.9 7 7.5 7.5-4.6.5-7 2.9-7.5 7.5-.5-4.6-2.9-7-7.5-7.5C7.6 10 10 7.6 10.5 3z"/><path d="M18.5 14.6c.22 2.05 1.13 2.96 3.18 3.18-2.05.22-2.96 1.13-3.18 3.18-.22-2.05-1.13-2.96-3.18-3.18 2.05-.22 2.96-1.13 3.18-3.18z"/></svg></span><span class="bn-label">AI News</span></a>
-  <a class="bn-item" href="/section/latest/" data-nav="category/latest" aria-label="Latest News"><span class="nav-icon" aria-hidden="true"><svg class="ic-o" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 7.2V12l3.4 2.1"/></svg><svg class="ic-f" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 7.2V12l3.4 2.1"/></svg></span><span class="bn-label">Latest</span></a>
+  <a class="bn-item" href="/section/latest/" data-nav="category/latest" aria-label="Latest News"><span class="nav-icon" aria-hidden="true"><svg class="ic-o" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 7.2V12l3.4 2.1"/></svg><svg class="ic-f" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path style="fill:none;stroke:#fff;stroke-width:2" d="M12 7.2V12l3.4 2.1"/></svg></span><span class="bn-label">Latest</span></a>
 </nav>
 
 <div class="search-overlay" id="searchOverlay" hidden>
@@ -987,9 +1022,23 @@ var ICON_PATHS={
   history:'<path d="M4.5 12a7.5 7.5 0 1 1 2.2 5.3"/><path d="M4.5 17.5v-5h5"/><path d="M12 8v4.4l3 1.8"/>',
   external:'<path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M19 13.5V19a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 19V7a1.5 1.5 0 0 1 1.5-1.5H11"/>'
 };
+
+var ICON_FILLED={
+  home:'<path d="M3 10.8c0-.7.3-1.3.8-1.7l6.7-5.7a2.3 2.3 0 0 1 3 0l6.7 5.7c.5.4.8 1 .8 1.7V19a2 2 0 0 1-2 2h-3.5v-4.5a3.5 3.5 0 0 0-7 0V21H5a2 2 0 0 1-2-2Z"/>',
+  travel:'<circle cx="12" cy="12" r="8.8"/><path style="fill:#fff;stroke:none" d="m15.8 8.2-1.9 5.7-5.7 1.9 1.9-5.7Z"/>',
+  latest:'<circle cx="12" cy="12" r="8.8"/><path style="fill:none;stroke:#fff;stroke-width:2" d="M12 7.2V12l3.4 2.1"/>',
+  world:'<circle cx="12" cy="12" r="8.8"/><path style="fill:none;stroke:#fff;stroke-width:1.7" d="M3.2 12h17.6M12 3.2c2.45 2.55 3.65 5.55 3.65 8.8S14.45 18.25 12 20.8c-2.45-2.55-3.65-5.55-3.65-8.8S9.55 5.75 12 3.2Z"/>',
+  entertainment:'<circle cx="12" cy="12" r="8.8"/><path style="fill:#fff;stroke:none" d="m10 8.7 5.4 3.3L10 15.3Z"/>',
+  usa:'<rect x="3" y="5" width="18" height="14" rx="2"/><path style="fill:none;stroke:#fff;stroke-width:1.7" d="M3 9.5h18M3 14h18M10 5v9"/>',
+  uk:'<rect x="3" y="5" width="18" height="14" rx="2"/><path style="fill:none;stroke:#fff;stroke-width:1.7" d="M12 5v14M3 12h18M5 5l14 14M19 5 5 19"/>',
+  business:'<rect x="3" y="7.5" width="18" height="12.5" rx="2.2"/><path style="fill:none;stroke:#fff;stroke-width:1.7" d="M9 7.5V5.4A1.9 1.9 0 0 1 10.9 3.5h2.2A1.9 1.9 0 0 1 15 5.4v2.1M3 12.6h18"/>',
+  technology:'<rect x="6" y="6" width="12" height="12" rx="2"/><rect style="fill:#fff;stroke:none" x="10" y="10" width="4" height="4" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
+  health:'<path d="M12 20.5C6.8 16.8 3.5 13.7 3.5 9.9A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 3.3c0 3.8-3.3 6.9-8.5 10.6Z"/><path style="fill:none;stroke:#fff;stroke-width:1.8" d="M6.8 12h3l1.4-2.6 2 4.4 1.2-1.8h2.8"/>'
+};
 function navIcon(name){
   var p = ICON_PATHS[name] || ICON_PATHS.latest;
-  return '<span class="nav-icon" aria-hidden="true"><svg class="ic-o" viewBox="0 0 24 24">' + p + '</svg><svg class="ic-f" viewBox="0 0 24 24">' + p + '</svg></span>';
+  var f = ICON_FILLED[name] || p;
+  return '<span class="nav-icon" aria-hidden="true"><svg class="ic-o" viewBox="0 0 24 24">' + p + '</svg><svg class="ic-f" viewBox="0 0 24 24">' + f + '</svg></span>';
 }
 
 /* ================= Data ================= */
