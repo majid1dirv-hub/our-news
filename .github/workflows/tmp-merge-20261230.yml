@@ -1,4 +1,4 @@
-# phase1 list
+# phase2 deploy
 name: tmp-merge-20261230
 on:
   push:
