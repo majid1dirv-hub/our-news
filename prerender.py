@@ -6,7 +6,7 @@ r=subprocess.run(["python3","/home/hatch/workspace/custom-connectors/custom.supa
 arts=json.loads(r.stdout[r.stdout.index('['):])
 repo=os.path.expanduser("~/workspace/our-news-repo")
 shell=open(os.path.join(repo,"index.html")).read()
-paths=["index.html","admin.js","og-image.jpg","sw.js","sitemap.xml","robots.txt","feed.xml","news-sitemap.xml","_redirects","_headers","llms.txt"]
+paths=["index.html","admin.js","fallback.js","og-image.jpg","sw.js","sitemap.xml","robots.txt","feed.xml","news-sitemap.xml","_redirects","_headers","llms.txt"]
 # SPA routes get real folders: Cloudflare Pages rewrites to /index.html
 # 308-redirect to / (clean-URL handling), so _redirects cannot serve them.
 def esc(s): return html.escape(s or "",quote=True)
