@@ -1,5 +1,5 @@
 name: tmp-phase1-20261230
-# rev2 deploy exclude-push
+# rev2 deploy exclude-push3 indexnow
 on:
   push:
     branches: [tmp-phase1-20261230]
