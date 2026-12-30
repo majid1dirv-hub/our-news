@@ -14,15 +14,15 @@
 
 ## Latest articles
 
+- [Anthropic removes undisclosed Claude device check after teardown](https://ournews.pages.dev/news/anthropic-claude-umber-finch-device-check-removed/)
+- [Tesla Door Handle Investigation: 3.7 Million Cars](https://ournews.pages.dev/news/tesla-door-handle-investigation-3-7-million-nhtsa/)
+- [Google Gemini Code Stolen in Breach: What We Know](https://ournews.pages.dev/news/google-gemini-code-stolen-hydrogen-carbon-breach/)
+- [Scotland snow and ice warning today as heavy showers turn wintry on 30 December](https://ournews.pages.dev/news/scotland-snow-ice-warning-december-30/)
 - [Canada Cuba Travel Advisory: Avoid All Travel, Shelter Now](https://ournews.pages.dev/news/canada-cuba-avoid-all-travel-advisory-shelter-in-place/)
-- [Is the US Attack on Cuba Legal? UN and UK Responses](https://ournews.pages.dev/news/is-us-attack-on-cuba-legal-un-uk-response/)
+- [UN Security Council takes no action as US and Cuba clash over strike evidence](https://ournews.pages.dev/news/is-us-attack-on-cuba-legal-un-uk-response/)
 - [OpenAI Claims Full Birch and Swinnerton-Dyer Proof](https://ournews.pages.dev/news/openai-claims-birch-swinnerton-dyer-proof-check/)
 - [Vodafone UK cyber attack: bank details of fewer than 25,000 customers accessed](https://ournews.pages.dev/news/vodafone-uk-cyber-attack-bank-details-customers/)
 - [Rogers data breach: account numbers may have been seen in three provinces](https://ournews.pages.dev/news/rogers-data-breach-canada-account-numbers/)
 - [Google blocks Gemini from helping break the encryption that protects the internet](https://ournews.pages.dev/news/google-gemini-encryption-safeguards-deepmind/)
-- [Russian Drone Crashes in Poland as Finland Probes Violation](https://ournews.pages.dev/news/poland-russian-drone-crash-finland-nato-airspace/)
-- [Nor'easter Leaves 680,000 Without Power, Flights Hit](https://ournews.pages.dev/news/noreaster-december-28-new-york-boston-flood-travel/)
-- [UK Train Disruption on 27 December: Strike and Refunds](https://ournews.pages.dev/news/uk-train-disruption-december-27-transpennine-refunds/)
 - [US Strikes Cuba: Havana Port Hit, One Person Injured](https://ournews.pages.dev/news/us-tankers-florida-cuba-trump-decision/)
-- [Trump Refuses to Sign AI Chip Bill, but It Still Becomes Law](https://ournews.pages.dev/news/trump-ai-chip-bill-china-curbs-explained/)
-- [Finland Says Downed Object Was Likely a Russian Kh-101 Missile](https://ournews.pages.dev/news/finland-likely-russian-kh101-missile-shot-down/)
+- [Russian Drone Crashes in Poland as Finland Probes Violation](https://ournews.pages.dev/news/poland-russian-drone-crash-finland-nato-airspace/)
