@@ -1,3 +1,9 @@
 # SPA routes (/latest, /explore, /about, ...) are real folders generated
 # by prerender.py. Rewrites to /index.html 308-redirect to / on Cloudflare
 # Pages, so no rewrite rules here. Unknown URLs serve 404.html.
+/news/meta-15-million-teen-accounts-removed-australia-ban/ /news/meta-1-536-million-teen-accounts-removed-australia-ban/ 301
+/news/meta-15-million-teen-accounts-removed-australia-ban /news/meta-1-536-million-teen-accounts-removed-australia-ban/ 301
+/news/ai-labs-encryption-weaknesses-washington-rules/ /news/ai-encryption-scare-bank-account-safe-explained/ 301
+/news/ai-labs-encryption-weaknesses-washington-rules /news/ai-encryption-scare-bank-account-safe-explained/ 301
+/news/altman-washington-will-oversee-ai-cryptography-research/ /news/ai-encryption-scare-bank-account-safe-explained/ 301
+/news/altman-washington-will-oversee-ai-cryptography-research /news/ai-encryption-scare-bank-account-safe-explained/ 301
