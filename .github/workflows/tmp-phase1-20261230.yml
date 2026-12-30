@@ -1,5 +1,5 @@
 name: tmp-phase1-20261230
-# rev1 list-check
+# rev2 deploy exclude-push
 on:
   push:
     branches: [tmp-phase1-20261230]
@@ -135,7 +135,7 @@ jobs:
           git config user.email 'majid1dirv@users.noreply.github.com'
           git fetch origin main
           git checkout -B main origin/main
-          rsync -a --exclude='.git/' --exclude='.github/' "$SRC"/ ./
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='.push/' "$SRC"/ ./
           git add -A
           git status --short | head -n 250
           echo '--- diff stat ---'
