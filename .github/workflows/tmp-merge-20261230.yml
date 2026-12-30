@@ -1,0 +1,119 @@
+# phase1 list
+name: tmp-merge-20261230
+on:
+  push:
+    branches: [tmp-merge-20261230]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          set -e
+          echo "MSG=$MSG"
+          if [[ "$MSG" == *"[indexnow]"* ]]; then
+            git fetch origin main
+            python3 - <<'PY'
+          import json, re, subprocess, time, urllib.request, urllib.error
+          from urllib.parse import urljoin
+          BASE='https://ournews.pages.dev'
+          HOST='ournews.pages.dev'
+          class NoRedir(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**k): return None
+          opener=urllib.request.build_opener(NoRedir)
+          def fetch(url, data=None):
+              req=urllib.request.Request(url, data=data, headers={'User-Agent':'Mozilla/5.0','Content-Type':'application/json'})
+              try:
+                  with opener.open(req, timeout=30) as r: return r.status, r.headers, r.read().decode('utf-8','ignore')
+              except urllib.error.HTTPError as e:
+                  return e.code, e.headers, e.read().decode('utf-8','ignore')
+          red=subprocess.check_output(['git','show','origin/main:_redirects'],text=True)
+          print('--- _redirects on main ---'); print(red)
+          rules=[]
+          for line in red.splitlines():
+              p=line.split()
+              if len(p)>=2 and not line.strip().startswith('#') and '*' not in p[0]:
+                  st=int(p[2]) if len(p)>2 and p[2].isdigit() else 302
+                  if st==301: rules.append((p[0],p[1]))
+          print('301 rules:',rules)
+          assert len(rules)>=3, f'expected at least 3 old 301 rules, got {len(rules)}'
+          ok=False
+          for attempt in range(1,21):
+              print(f'--- verify attempt {attempt} ---')
+              ok=True
+              s,h,b=fetch(BASE+'/'); print('HOME',s); ok &= (s==200)
+              for old,new in rules:
+                  ou=urljoin(BASE+'/',old.lstrip('/')); nu=urljoin(BASE+'/',new.lstrip('/')) if not new.startswith('http') else new
+                  s,h,b=fetch(ou); loc=h.get('Location','')
+                  print('OLD',ou,s,'Location:',loc)
+                  s2,h2,b2=fetch(nu); print('NEW',nu,s2)
+                  ok &= (s==301 and s2==200)
+              if ok: break
+              time.sleep(15)
+          assert ok, 'redirect/home verification failed'
+          print('VERIFY OK: old 301, new 200, home 200')
+          urls=[]
+          for sm in ['/sitemap.xml','/sitemap-index.xml']:
+              s,h,b=fetch(BASE+sm); print('SITEMAP',sm,s,len(b))
+              if s==200:
+                  locs=re.findall(r'<loc>\s*([^<]+?)\s*</loc>',b)
+                  for loc in locs:
+                      if loc.endswith('.xml'):
+                          s2,h2,b2=fetch(loc); print('SUBSITEMAP',loc,s2)
+                          urls += re.findall(r'<loc>\s*([^<]+?)\s*</loc>',b2)
+                      else: urls.append(loc)
+          for old,new in rules:
+              nu=urljoin(BASE+'/',new.lstrip('/')) if not new.startswith('http') else new
+              if nu not in urls: urls.append(nu)
+          urls=sorted(set(u for u in urls if HOST in u))
+          print('URLS',len(urls)); print(urls[:20])
+          names=subprocess.check_output(['git','ls-tree','--name-only','origin/main'],text=True).splitlines()
+          key=None
+          for n in names:
+              if n.endswith('.txt'):
+                  c=subprocess.check_output(['git','show',f'origin/main:{n}'],text=True).strip()
+                  if re.fullmatch(r'[A-Za-z0-9-]{8,128}',c):
+                      key=c; print('KEYFILE',n); break
+          assert key, 'IndexNow key not found in main root txt files'
+          payload=json.dumps({'host':HOST,'key':key,'keyLocation':f'{BASE}/{key}.txt','urlList':urls}).encode()
+          s,h,b=fetch('https://api.indexnow.org/indexnow',data=payload)
+          print('INDEXNOW',s,b[:500])
+          assert s in (200,202), f'IndexNow failed {s}'
+          print('INDEXNOW OK',len(urls),'urls')
+          PY
+            exit 0
+          fi
+          ls -lh our-news-merge-2026-12-30.zip
+          rm -rf /tmp/site && mkdir -p /tmp/site
+          unzip -o -q our-news-merge-2026-12-30.zip -d /tmp/site
+          if [ -f /tmp/site/index.html ]; then SRC=/tmp/site; else SRC=$(find /tmp/site -mindepth 1 -maxdepth 1 -type d | head -1); fi
+          echo "SRC=$SRC"
+          echo "FILES=$(find "$SRC" -type f | wc -l)"
+          ls -la "$SRC" | head -60
+          echo '--- _redirects in zip ---'
+          cat "$SRC/_redirects" || echo 'NO _redirects'
+          echo '--- top files ---'
+          find "$SRC" -maxdepth 1 -type f | sort
+          if [[ "$MSG" != *"[deploy]"* ]]; then echo 'LIST ONLY'; exit 0; fi
+          test -f "$SRC/index.html"
+          test -f "$SRC/_redirects"
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git fetch origin main
+          git checkout -B main origin/main
+          echo '--- .github before rsync ---'; ls -la .github/workflows 2>/dev/null || echo 'no .github on main'
+          rsync -a --delete --exclude='.git/' --exclude='.github/' "$SRC"/ ./
+          echo '--- .github after rsync (preserved) ---'; ls -la .github/workflows 2>/dev/null || echo 'no .github on main'
+          git add -A
+          echo "CHANGED=$(git diff --cached --name-only | wc -l)"
+          git diff --cached --name-status | head -120
+          if git diff --cached --quiet; then echo 'NO CHANGES'; exit 0; fi
+          git commit -m 'Deploy merge 2026-12-30'
+          git push origin main
+          echo "MAIN_HEAD=$(git rev-parse HEAD)"
