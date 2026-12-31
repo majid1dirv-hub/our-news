@@ -1,0 +1,55 @@
+name: tmp-deploy-20261231
+on:
+  push:
+    branches: [tmp-deploy-20261231]
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Inspect or deploy
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          set -e
+          ls -lh our-news-2026-12-31.zip
+          unzip -l our-news-2026-12-31.zip | head -n 80
+          rm -rf /tmp/src && mkdir -p /tmp/src
+          unzip -q our-news-2026-12-31.zip -d /tmp/src
+          echo "--- top level ---"
+          ls -la /tmp/src | head -n 100
+          echo "--- file count ---"
+          find /tmp/src -type f | wc -l
+          echo "--- CNAME / index ---"
+          cat /tmp/src/CNAME 2>/dev/null || echo no-CNAME
+          ls -lh /tmp/src/index.html /tmp/src/sitemap.xml 2>/dev/null || true
+          echo "--- IndexNow files in zip ---"
+          find /tmp/src -maxdepth 2 -iname '*indexnow*' -print -exec cat {} \; -exec echo \; || true
+          ls /tmp/src/*.txt 2>/dev/null || true
+          for f in /tmp/src/*.txt; do [ -f "$f" ] && echo "== $f" && head -c 300 "$f" && echo; done
+          echo "--- IndexNow refs ---"
+          grep -R -i -n -m 5 'indexnow' /tmp/src --include='*.html' --include='*.txt' --include='*.xml' --include='*.json' 2>/dev/null | head -n 50 || true
+          echo "--- new sitemap URLs vs current branch ---"
+          grep -o '<loc>[^<]*</loc>' sitemap.xml 2>/dev/null | sort -u > /tmp/old.txt || true
+          grep -o '<loc>[^<]*</loc>' /tmp/src/sitemap.xml 2>/dev/null | sort -u > /tmp/new.txt || true
+          comm -13 /tmp/old.txt /tmp/new.txt | tee /tmp/added.txt | head -n 200
+          echo "added count:"; wc -l < /tmp/added.txt
+          echo "removed count:"; comm -23 /tmp/old.txt /tmp/new.txt | wc -l
+          if ! echo "$MSG" | grep -q '\[deploy\]'; then echo LIST-ONLY; exit 0; fi
+          test -f /tmp/src/index.html
+          test -f /tmp/src/CNAME
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git checkout -B main origin/main
+          rsync -a --delete --exclude .git --exclude .github --exclude our-news-2026-12-31.zip /tmp/src/ ./
+          git add -A
+          git status --short | head -n 100
+          git diff --cached --stat | tail -n 20
+          if git diff --cached --quiet; then echo NO-CHANGES; exit 0; fi
+          git commit -m "Deploy 2026-12-31 build"
+          git push origin main
+          echo DEPLOYED
