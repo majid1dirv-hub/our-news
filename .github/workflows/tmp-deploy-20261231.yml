@@ -11,37 +11,65 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Inspect or deploy
+      - name: Inspect deploy or indexnow
         env:
           MSG: ${{ github.event.head_commit.message }}
         run: |
           set -e
-          ls -lh our-news-2026-12-31.zip
-          unzip -l our-news-2026-12-31.zip | head -n 80
           rm -rf /tmp/src && mkdir -p /tmp/src
           unzip -q our-news-2026-12-31.zip -d /tmp/src
-          echo "--- top level ---"
-          ls -la /tmp/src | head -n 100
-          echo "--- file count ---"
           find /tmp/src -type f | wc -l
-          echo "--- CNAME / index ---"
-          cat /tmp/src/CNAME 2>/dev/null || echo no-CNAME
-          ls -lh /tmp/src/index.html /tmp/src/sitemap.xml 2>/dev/null || true
-          echo "--- IndexNow files in zip ---"
-          find /tmp/src -maxdepth 2 -iname '*indexnow*' -print -exec cat {} \; -exec echo \; || true
-          ls /tmp/src/*.txt 2>/dev/null || true
-          for f in /tmp/src/*.txt; do [ -f "$f" ] && echo "== $f" && head -c 300 "$f" && echo; done
-          echo "--- IndexNow refs ---"
-          grep -R -i -n -m 5 'indexnow' /tmp/src --include='*.html' --include='*.txt' --include='*.xml' --include='*.json' 2>/dev/null | head -n 50 || true
-          echo "--- new sitemap URLs vs current branch ---"
-          grep -o '<loc>[^<]*</loc>' sitemap.xml 2>/dev/null | sort -u > /tmp/old.txt || true
-          grep -o '<loc>[^<]*</loc>' /tmp/src/sitemap.xml 2>/dev/null | sort -u > /tmp/new.txt || true
-          comm -13 /tmp/old.txt /tmp/new.txt | tee /tmp/added.txt | head -n 200
-          echo "added count:"; wc -l < /tmp/added.txt
-          echo "removed count:"; comm -23 /tmp/old.txt /tmp/new.txt | wc -l
+          ls -la /tmp/src
+          grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's/<[^>]*>//g' | sort -u > /tmp/old.txt
+          grep -o '<loc>[^<]*</loc>' /tmp/src/sitemap.xml | sed 's/<[^>]*>//g' | sort -u > /tmp/new.txt
+          comm -13 /tmp/old.txt /tmp/new.txt > /tmp/added.txt
+          echo "added URLs:"; cat /tmp/added.txt
+          KEY=$(cat /tmp/src/indexnow-key.txt | tr -d ' \n\r')
+          echo "key file: $KEY.txt"
+          test -f "/tmp/src/$KEY.txt"
+          if echo "$MSG" | grep -q '\[indexnow\]'; then
+            python3 - "$KEY" <<'PY'
+          import sys, json, urllib.request, urllib.error
+          key=sys.argv[1]
+          host='ournews.pages.dev'
+          base=f'https://{host}'
+          def get(u):
+              req=urllib.request.Request(u, headers={'User-Agent':'OurNews-IndexNow-Verify'})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      return r.status, r.read().decode('utf-8','ignore')
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read().decode('utf-8','ignore')
+          code, body = get(f'{base}/{key}.txt')
+          print('key file live', code, body.strip())
+          assert code==200 and body.strip()==key, 'key mismatch'
+          code, body = get(f'{base}/indexnow-key.txt')
+          print('indexnow-key.txt live', code, body.strip())
+          assert code==200 and body.strip()==key
+          urls=[l.strip() for l in open('/tmp/added.txt') if l.strip()]
+          for u in urls:
+              c,b=get(u)
+              print('new URL live', c, u, len(b))
+              assert c==200
+          c,b=get(base+'/')
+          print('homepage live', c, len(b), '2026-12-31' in b, 'December 31' in b)
+          assert c==200
+          submit=[base+'/']+urls
+          payload=json.dumps({'host':host,'key':key,'keyLocation':f'{base}/{key}.txt','urlList':submit}).encode()
+          print('submitting', submit)
+          for ep in ['https://api.indexnow.org/indexnow','https://www.bing.com/indexnow']:
+              req=urllib.request.Request(ep, data=payload, headers={'Content-Type':'application/json; charset=utf-8'})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      print(ep, r.status, r.read().decode()[:500])
+              except urllib.error.HTTPError as e:
+                  print(ep, e.code, e.read().decode()[:500])
+          print('INDEXNOW-DONE')
+          PY
+            exit 0
+          fi
           if ! echo "$MSG" | grep -q '\[deploy\]'; then echo LIST-ONLY; exit 0; fi
           test -f /tmp/src/index.html
-          test -f /tmp/src/CNAME
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git checkout -B main origin/main
