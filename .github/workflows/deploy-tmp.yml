@@ -1,0 +1,50 @@
+name: tmp-deploy
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack, validate and deploy zip
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/site
+          unzip -q our-news-2027-01-01-excerpt-fix.zip -d /tmp/site
+          echo "Top level of zip:"
+          ls -la /tmp/site
+          SRC=/tmp/site
+          if [ ! -f "$SRC/sitemap.xml" ]; then
+            FOUND=$(find /tmp/site -maxdepth 3 -name sitemap.xml | head -n 1)
+            test -n "$FOUND"
+            SRC=$(dirname "$FOUND")
+          fi
+          echo "SRC=$SRC"
+          ls -la "$SRC"
+          test -f "$SRC/index.html"
+          test -f "$SRC/feed.xml"
+          test -f "$SRC/sitemap.xml"
+          COUNT=$(find "$SRC" -type f | wc -l)
+          SITEMAP=$(grep -o '<loc>' "$SRC/sitemap.xml" | wc -l)
+          FEED=$(grep -o '<item>' "$SRC/feed.xml" | wc -l)
+          echo "files=$COUNT sitemap_loc=$SITEMAP feed_items=$FEED"
+          test "$COUNT" -ge 120
+          test "$SITEMAP" -ge 100
+          test "$FEED" -ge 50
+          ARTICLE="$SRC/news/california-storm-rose-parade-postponed-new-year/index.html"
+          test -f "$ARTICLE"
+          if grep -qi 'see under byline above' "$ARTICLE"; then echo 'OLD EXCERPT STILL PRESENT'; exit 1; fi
+          if grep -qi 'Note on disputed figures' "$ARTICLE"; then echo 'OLD NOTE STILL PRESENT'; exit 1; fi
+          echo 'CALIFORNIA_OLD_TEXT_ABSENT'
+          rsync -a --delete --exclude='.git/' "$SRC"/ ./
+          rm -f our-news-2027-01-01-excerpt-fix.zip .github/workflows/deploy-tmp.yml
+          find .github -type d -empty -delete 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Deploy Our News 2027-01-01 excerpt fix"
+          git push origin HEAD:main
+          echo "DEPLOY_COMMIT=$(git rev-parse HEAD)"
