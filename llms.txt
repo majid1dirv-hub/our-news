@@ -14,15 +14,15 @@
 
 ## Latest articles
 
-- [California Storm Postpones Rose Parade, Floods Coast](https://ournews.pages.dev/news/california-storm-rose-parade-postponed-new-year/)
-- [DWP Benefits Due 1 January Are Being Paid Early Today](https://ournews.pages.dev/news/dwp-payment-dates-new-year-december-31/)
+- [UK Tobacco Ban for Anyone Born From 2009 Starts Today](https://ournews.pages.dev/news/uk-tobacco-ban-born-after-2009-smoke-free-generation/)
+- [UK Energy Price Cap Rises to £2,166 From 1 January 2027](https://ournews.pages.dev/news/uk-energy-price-cap-january-2027-2166/)
+- [Trump Signs 15-Year Chinese Car Ban in the United States](https://ournews.pages.dev/news/trump-chinese-car-ban-15-years-connected-vehicle-act/)
+- [Trump Raises Canada Auto Tariffs to 35%: What Changes](https://ournews.pages.dev/news/trump-canada-auto-tariffs-35-percent/)
 - [Report: SpaceX Used Claude to Train Grok, Musk Disputes Account](https://ournews.pages.dev/news/spacex-claude-grok-distillation-report-musk/)
+- [California Storm Flooding: Rose Parade Moves to Jan 2](https://ournews.pages.dev/news/california-storm-rose-parade-postponed-new-year/)
+- [DWP Benefits Due 1 January Are Being Paid Early Today](https://ournews.pages.dev/news/dwp-payment-dates-new-year-december-31/)
 - [Anthropic removes undisclosed Claude device check after teardown](https://ournews.pages.dev/news/anthropic-claude-umber-finch-device-check-removed/)
 - [Tesla Door Handle Investigation: 3.7 Million Cars](https://ournews.pages.dev/news/tesla-door-handle-investigation-3-7-million-nhtsa/)
 - [Anthropic Foiled Hacking Attempts Around Time Google Gemini Code Was Stolen](https://ournews.pages.dev/news/google-gemini-code-stolen-hydrogen-carbon-breach/)
 - [Storm Eric to bring New Year's Day snow risk after Hogmanay snow and ice in Scotland](https://ournews.pages.dev/news/scotland-snow-ice-warning-december-30/)
 - [OpenAI Claims Full Birch and Swinnerton-Dyer Proof](https://ournews.pages.dev/news/openai-claims-birch-swinnerton-dyer-proof-check/)
-- [Canada Cuba Travel Advisory: Avoid All Travel, Shelter Now](https://ournews.pages.dev/news/canada-cuba-avoid-all-travel-advisory-shelter-in-place/)
-- [UN Security Council takes no action as US and Cuba clash over strike evidence](https://ournews.pages.dev/news/is-us-attack-on-cuba-legal-un-uk-response/)
-- [Vodafone UK cyber attack: bank details of fewer than 25,000 customers accessed](https://ournews.pages.dev/news/vodafone-uk-cyber-attack-bank-details-customers/)
-- [Rogers data breach: account numbers may have been seen in three provinces](https://ournews.pages.dev/news/rogers-data-breach-canada-account-numbers/)
