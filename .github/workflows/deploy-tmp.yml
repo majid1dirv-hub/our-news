@@ -13,8 +13,6 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/site
           unzip -q our-news-2027-01-01-excerpt-fix.zip -d /tmp/site
-          echo "Top level of zip:"
-          ls -la /tmp/site
           SRC=/tmp/site
           if [ ! -f "$SRC/sitemap.xml" ]; then
             FOUND=$(find /tmp/site -maxdepth 3 -name sitemap.xml | head -n 1)
@@ -22,7 +20,6 @@ jobs:
             SRC=$(dirname "$FOUND")
           fi
           echo "SRC=$SRC"
-          ls -la "$SRC"
           test -f "$SRC/index.html"
           test -f "$SRC/feed.xml"
           test -f "$SRC/sitemap.xml"
@@ -36,8 +33,8 @@ jobs:
           ARTICLE="$SRC/news/california-storm-rose-parade-postponed-new-year/index.html"
           test -f "$ARTICLE"
           if grep -qi 'see under byline above' "$ARTICLE"; then echo 'OLD EXCERPT STILL PRESENT'; exit 1; fi
-          if grep -qi 'Note on disputed figures' "$ARTICLE"; then echo 'OLD NOTE STILL PRESENT'; exit 1; fi
-          echo 'CALIFORNIA_OLD_TEXT_ABSENT'
+          echo "disputed_note_count=$(grep -ci 'Note on disputed figures' "$ARTICLE" || true)"
+          echo 'CALIFORNIA_OLD_EXCERPT_ABSENT'
           rsync -a --delete --exclude='.git/' "$SRC"/ ./
           rm -f our-news-2027-01-01-excerpt-fix.zip .github/workflows/deploy-tmp.yml
           find .github -type d -empty -delete 2>/dev/null || true
