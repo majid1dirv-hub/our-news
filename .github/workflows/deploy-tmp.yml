@@ -1,0 +1,36 @@
+name: tmp-deploy
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack and commit
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/unpacked && mkdir -p /tmp/unpacked
+          unzip -q our-news-2027-01-02.zip -d /tmp/unpacked
+          SRC=$(find /tmp/unpacked -name index.html -printf '%h\n' | awk '{print length, $0}' | sort -n | head -1 | cut -d' ' -f2-)
+          echo "SRC=$SRC"
+          test -f "$SRC/index.html"
+          test -f "$SRC/sitemap.xml"
+          test -f "$SRC/feed.xml"
+          FILES=$(find "$SRC" -type f | wc -l)
+          NEWS=$(find "$SRC/news" -mindepth 2 -name index.html | wc -l)
+          LOCS=$(grep -c '<loc>' "$SRC/sitemap.xml" || true)
+          echo "files=$FILES news=$NEWS sitemap=$LOCS"
+          [ "$NEWS" -eq 116 ]
+          [ "$LOCS" -eq 137 ]
+          rsync -a --delete --exclude='.git/' --exclude='.push/' "$SRC"/ ./
+          rm -f our-news-2027-01-02.zip .github/workflows/deploy-tmp.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy site update 2027-01-02 (116 news, sitemap 137)"
+          git push
